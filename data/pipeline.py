@@ -1,0 +1,216 @@
+"""CASCADE ground truth -> fixed-rate (dF/F, spike-rate) sequences, split by neuron.
+
+Research guide, Step 2. Usage (from the repo root):
+
+    python -m data.pipeline --raw data/raw/Ground_truth --out data/processed
+
+Writes:
+    cascade_30hz.npz   every recording resampled to FS_TARGET, with its target rate
+    manifest.csv       one row per neuron: dataset, noise level, noise bin, split
+    meta.json          every choice that affects the data (rate, sigma, cut-offs, scale, seed)
+"""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import numpy as np
+from scipy.io import loadmat
+from scipy.ndimage import gaussian_filter1d
+
+FS_TARGET = 30.0          # Hz, the paper's real-time frame rate
+SIGMA_S = 0.2             # s, std of the Gaussian that smooths binned spikes into a rate
+EPHYS_RATE = 1e4          # Hz, CASCADE stores events_AP in ephys samples at 10 kHz
+NOISE_BINS = ("low", "medium", "high")
+SPLITS = ("train", "val", "test")
+
+
+def load_cascade_file(path):
+    """Return the recordings in one CASCADE ground-truth .mat file (one neuron).
+
+    Each recording is a dict with fluo_time (s), dff (dF/F) and spike_times (s).
+    """
+    mat = loadmat(path, squeeze_me=True, struct_as_record=False)
+    recs = np.atleast_1d(mat["CAttached"])
+    out = []
+    for rec in recs:
+        fluo_time = np.asarray(rec.fluo_time, dtype=np.float64).ravel()
+        dff = np.asarray(rec.fluo_mean, dtype=np.float64).ravel()
+        events = np.asarray(rec.events_AP, dtype=np.float64).ravel()
+        events = events[~np.isnan(events)]
+        ok = ~np.isnan(dff) & ~np.isnan(fluo_time)
+        if ok.sum() < 2:
+            continue
+        out.append({
+            "fluo_time": fluo_time[ok],
+            "dff": dff[ok],
+            "spike_times": events / EPHYS_RATE,
+        })
+    return out
+
+
+def resample_recording(rec, fs=FS_TARGET, sigma_s=SIGMA_S):
+    """Put dF/F and the spike-rate target on one fs grid.
+
+    Downsampling averages the samples inside each frame, like a camera
+    integrating over its exposure; upsampling interpolates linearly.
+    """
+    t, dff = rec["fluo_time"], rec["dff"]
+    orig_rate = 1.0 / np.median(np.diff(t))
+    n = int(np.floor((t[-1] - t[0]) * fs))
+    edges = t[0] + np.arange(n + 1) / fs
+    centers = edges[:-1] + 0.5 / fs
+
+    if orig_rate > fs:
+        idx = np.digitize(t, edges) - 1
+        keep = (idx >= 0) & (idx < n)
+        sums = np.bincount(idx[keep], weights=dff[keep], minlength=n)
+        counts = np.bincount(idx[keep], minlength=n)
+        filled = counts > 0
+        dff_rs = np.interp(centers, centers[filled], sums[filled] / counts[filled])
+    else:
+        dff_rs = np.interp(centers, t, dff)
+
+    spikes, _ = np.histogram(rec["spike_times"], bins=edges)
+    rate = gaussian_filter1d(spikes.astype(np.float64) * fs, sigma=sigma_s * fs, mode="constant")
+    return dff_rs.astype(np.float32), rate.astype(np.float32), float(orig_rate)
+
+
+def noise_level(dff, fs=FS_TARGET):
+    """CASCADE's standardized noise level, in % / sqrt(Hz)."""
+    return float(np.nanmedian(np.abs(np.diff(dff))) / np.sqrt(fs) * 100)
+
+
+def assign_splits(neuron_ids, datasets, seed, fractions=(0.70, 0.15, 0.15), holdout_datasets=()):
+    """Split by neuron so no neuron appears in two partitions.
+
+    Neurons from holdout_datasets all go to test, so the test set also has
+    indicators and brain regions the model never saw.
+    """
+    rng = np.random.default_rng(seed)
+    split = {}
+    pool = []
+    for nid, ds in zip(neuron_ids, datasets):
+        if ds in holdout_datasets:
+            split[nid] = "test"
+        else:
+            pool.append(nid)
+    pool = sorted(pool)
+    rng.shuffle(pool)
+    n_train = int(round(fractions[0] * len(pool)))
+    n_val = int(round(fractions[1] * len(pool)))
+    for i, nid in enumerate(pool):
+        split[nid] = "train" if i < n_train else "val" if i < n_train + n_val else "test"
+    return split
+
+
+def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datasets=()):
+    raw_dir, out_dir = Path(raw_dir), Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    recordings = []   # (neuron_id, dataset, dff, rate, orig_rate)
+    for mat_path in sorted(raw_dir.glob("*/*.mat")):
+        dataset = mat_path.parent.name
+        neuron_id = f"{dataset}/{mat_path.stem}"
+        for rec in load_cascade_file(mat_path):
+            dff, rate, orig_rate = resample_recording(rec, fs, sigma_s)
+            if len(dff) < 2:
+                continue
+            recordings.append((neuron_id, dataset, dff, rate, orig_rate))
+    if not recordings:
+        raise SystemExit(f"no recordings found under {raw_dir} (expected <dataset>/<neuron>.mat)")
+
+    neurons = {}
+    for nid, ds, dff, _, orig_rate in recordings:
+        info = neurons.setdefault(nid, {"dataset": ds, "noise": [], "frames": 0, "rates": []})
+        info["noise"].append(noise_level(dff, fs))
+        info["frames"] += len(dff)
+        info["rates"].append(orig_rate)
+    for info in neurons.values():
+        info["noise_level"] = float(np.median(info["noise"]))
+
+    # Noise bins from terciles of the per-neuron noise level.
+    cutoffs = np.quantile([v["noise_level"] for v in neurons.values()], [1 / 3, 2 / 3])
+    for info in neurons.values():
+        info["noise_bin"] = NOISE_BINS[int(np.searchsorted(cutoffs, info["noise_level"], side="right"))]
+
+    ids = sorted(neurons)
+    split = assign_splits(ids, [neurons[i]["dataset"] for i in ids], seed, holdout_datasets=holdout_datasets)
+
+    # One global input scale from training frames only, so inference stays causal.
+    train_dff = np.concatenate([r[2] for r in recordings if split[r[0]] == "train"])
+    input_scale = float(np.std(train_dff))
+
+    lengths = np.array([len(r[2]) for r in recordings])
+    np.savez_compressed(
+        out_dir / "cascade_30hz.npz",
+        dff=np.concatenate([r[2] for r in recordings]),
+        rate=np.concatenate([r[3] for r in recordings]),
+        offsets=np.concatenate([[0], np.cumsum(lengths)]),
+        neuron_id=np.array([r[0] for r in recordings]),
+        dataset=np.array([r[1] for r in recordings]),
+        noise_level=np.array([noise_level(r[2], fs) for r in recordings], dtype=np.float32),
+        noise_bin=np.array([neurons[r[0]]["noise_bin"] for r in recordings]),
+        split=np.array([split[r[0]] for r in recordings]),
+    )
+
+    with open(out_dir / "manifest.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["neuron_id", "dataset", "n_recordings", "n_frames", "orig_rate_hz", "noise_level", "noise_bin", "split"])
+        for nid in ids:
+            v = neurons[nid]
+            w.writerow([nid, v["dataset"], len(v["noise"]), v["frames"], f"{np.median(v['rates']):.2f}",
+                        f"{v['noise_level']:.3f}", v["noise_bin"], split[nid]])
+
+    meta = {
+        "fs": fs,
+        "sigma_s": sigma_s,
+        "ephys_rate": EPHYS_RATE,
+        "noise_cutoffs": [float(c) for c in cutoffs],
+        "input_scale": input_scale,
+        "seed": seed,
+        "holdout_datasets": list(holdout_datasets),
+        "n_neurons": {s: sum(split[i] == s for i in ids) for s in SPLITS},
+        "n_recordings": len(recordings),
+    }
+    (out_dir / "meta.json").write_text(json.dumps(meta, indent=2))
+    return meta
+
+
+def load_processed(path):
+    """Read cascade_30hz.npz back as a list of recording dicts, plus meta.json."""
+    path = Path(path)
+    z = np.load(path)
+    meta = json.loads((path.parent / "meta.json").read_text())
+    off = z["offsets"]
+    recs = []
+    for i in range(len(off) - 1):
+        recs.append({
+            "neuron_id": str(z["neuron_id"][i]),
+            "dataset": str(z["dataset"][i]),
+            "dff": z["dff"][off[i]:off[i + 1]],
+            "rate": z["rate"][off[i]:off[i + 1]],
+            "noise_level": float(z["noise_level"][i]),
+            "noise_bin": str(z["noise_bin"][i]),
+            "split": str(z["split"][i]),
+        })
+    return recs, meta
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--raw", default="data/raw/Ground_truth", help="CASCADE Ground_truth folder")
+    p.add_argument("--out", default="data/processed")
+    p.add_argument("--fs", type=float, default=FS_TARGET)
+    p.add_argument("--sigma", type=float, default=SIGMA_S, help="target smoothing std in seconds")
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--holdout-datasets", default="", help="comma-separated dataset folders sent wholly to test")
+    a = p.parse_args()
+    holdout = tuple(d for d in a.holdout_datasets.split(",") if d)
+    meta = build(a.raw, a.out, a.fs, a.sigma, a.seed, holdout)
+    print(json.dumps(meta, indent=2))
+
+
+if __name__ == "__main__":
+    main()
