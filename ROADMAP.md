@@ -15,8 +15,9 @@ Condensed from the research guide (Nov 2, 2026). Each step has an exit check: do
 | 0 | Toolchain | 5 | All | — | [VERSIONS.md](VERSIONS.md) | Everyone trains a toy model, synthesizes a toy kernel, runs a bitstream on the board |
 | 1 | Literature + bibliography | 5 | Aidan | All | [paper/](paper/) | Paper compiles with every citation resolved; one notes page per paper |
 | 2 | Data pipeline | 5–6 | Aidan | Ben | [data/](data/) | Plot of 3 test neurons (one per noise bin); `manifest.csv` with every neuron's split |
+| 2.5 | Architecture selection (side track) | 7 | — | — | [below](#step-25-architecture-selection) | Speed-up table for every cell; smallest passing H per cell; one cell chosen for HLS by Mon Nov 23 under the winner rule |
 | 3 | Float GRU + sweep H ∈ {8, 16, 32, 64} | 6 | Aidan | Yue | [train/](train/) | H × noise-bin table (3 seeds, mean ± std); chosen H justified by the accuracy knee |
-| 4 | Quantize + bit-exact reference | 6–7 | Yue / Aidan | Ben | [quant/](quant/), [hls/include/gru_ref.h](hls/include/gru_ref.h) | Format → correlation table; float vs. fixed drop (hypothesis: 16-bit + LUTs loses < 0.01) |
+| 4 | Quantize + bit-exact reference | 6–7 | Yue / Aidan | Ben | [quant/](quant/), [hls/include/gru_ref.h](hls/include/gru_ref.h) | Format → correlation table, including 3-segment PWL activations and weights narrower than activations (e.g. 10-bit); float vs. fixed drop (hypothesis: 16-bit + LUTs loses < 0.01) |
 | 5 | HLS kernel | 7 | Ben | Yue | [hls/](hls/) | Zero co-sim mismatches on all test neurons; synthesis report with latency per frame and II |
 | 6 | Design space | 7–8 | Ben | Yue | [hls/](hls/) | Pareto plot of N_max vs. DSPs (colored by W) from post-implementation numbers; one chosen design |
 | 7 | KR260 integration | 8 | Areeb | Ben | [hw/](hw/), [host/](host/) | Board outputs bit-exact; end-to-end frame time < 33.3 ms at the chosen N |
@@ -31,7 +32,64 @@ Condensed from the research guide (Nov 2, 2026). Each step has an exit check: do
 - Noise bins: CASCADE's noise level, cut at the **terciles** of per-neuron noise; cut-offs saved in `data/processed/meta.json`.
 - Split: **70 / 15 / 15 by neuron**, seed 0; `--holdout-datasets` sends whole datasets to test.
 - Input normalization: one global scale (std of training ΔF/F); the host divides by it before sending samples.
-- Model: input 1 → unidirectional GRU(H) → Linear(H, 1) → ReLU. Parameters: 3H² + 9H + H + 1 (H = 32: 3,393).
+- Model: input 1 → unidirectional GRU(H) → Linear(H, 1) → ReLU. Parameters: 3H² + 9H + H + 1 (H = 32: 3,393). This is the **baseline and fallback**; Step 2.5 may replace the cell by Nov 23.
+
+## Step 2.5: architecture selection
+
+Runs beside Steps 2–3; the plain GRU path keeps going. Goal: pick the one cell to implement in HLS that gives the **largest HLS speed-up** over the GRU without losing accuracy.
+
+### Candidates
+
+| Cell | Matrix MACs per neuron-step | State per neuron | Nonlinearities | Source |
+|---|---|---|---|---|
+| GRU (baseline) | 3H² | H | σ, tanh | Cho et al. 2014 |
+| MGU | 2H² | H | σ, tanh | Zhou et al. 2016 |
+| Li-GRU, clipped ReLU | 2H² | H | σ, clip | Ravanelli et al. 2018 |
+| minGRU, 2 layers | 2H² (layer 2 only; layer 1 is element-wise) | 2H | σ | Feng et al. 2024 |
+| MiRU-2 (fixed λ, β; also a learned-per-unit variant) | H² | H | tanh | Zyarah & Kudithipudi 2025 |
+| RGRU (training ablation only, `--freeze-recurrent`, no HLS) | 3H² | H | σ, tanh | Hameed & Zyarah 2026 |
+
+Out of scope: causal TCN and LSTM (more state per neuron), spiking networks (related work only), delta networks / EdgeDRNN (data-dependent frame time; future work).
+
+Neurons are interleaved and each neuron's h(t−1) is ready a whole frame before it is needed, so there is no intra-frame recurrence bottleneck: per-neuron cost is set by **total** MACs, nonlinearities and state traffic, not by which matrices sit on the recurrent path.
+
+### Speed-up definition
+
+S = T_GRU / T_cell, where T is kernel cycles per frame for N neurons:
+
+- at the **same DSP budget** as the GRU design it is compared with (iso-DSP),
+- each cell at its **smallest H that passes the accuracy guardrail** (accuracy-matched, not H-matched; equal-H numbers are reported too),
+- with neurons pipelined back to back, so the per-neuron pipeline depth is paid once per frame, not once per neuron.
+
+The GRU reference is the GRU built under the same method, not the 57 cycles/neuron of the current sequential kernel.
+
+### Screening methods (cheapest first)
+
+| # | Method | What it gives | Cost | Applied to |
+|---|---|---|---|---|
+| S1 | Analytical op count: matrix + vector MACs, nonlinearity calls, state and weight bits per neuron-step | Predicted cycles ≈ ⌈MACs / DSP budget⌉ + fixed per-neuron work; first speed-up ranking | Minutes, Python | All cells, H ∈ {8, 16, 32, 64} |
+| S2 | Bound model: S = min of compute bound (MACs ÷ DSPs), state-port bound (H·W bits read + written per step ÷ BRAM/URAM port width × banks), weight-port bound, and fixed overhead (Amdahl) | Catches cells whose MAC savings are capped by memory ports or fixed per-neuron work | Minutes, Python | All cells |
+| S3 | HLS micro-kernel: just the per-neuron step function per cell, same `ap_fixed` types and activation functions, C synthesis only (no testbench, no AXI) | HLS-estimated II, depth, DSP, LUT, BRAM per cell | ~Minutes per run | Top 3 from S1–S2 |
+| S4 | Unroll / DSP sweep on the S3 micro-kernels | Cycles-vs-DSP curve per cell; S read at the GRU's DSP count and at the full-device budget | ~1 hour per cell | Top 2 |
+| S5 | Accuracy-matched re-rank: float training per cell (matched state bits, 3 seeds, per noise bin) gives each cell's smallest passing H; recompute S at that H | The decisive number; a cell that needs a larger H loses its MAC advantage quadratically | Training time | Every cell still in the running |
+
+Rejected as screens: CPU/PyTorch timing (does not predict HLS cycles); hls4ml (supports GRU/LSTM, not the custom cells; usable only as a GRU cross-check).
+
+Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 2-layer minGRU (~1.5×), then GRU and RGRU (1×). S2–S5 decide whether that survives fixed overhead, memory ports and accuracy.
+
+### Winner rule (fixed before any numbers come in)
+
+1. Mean test correlation within **0.01 of the knee-chosen GRU in every noise bin** (mean over 3 seeds, same split).
+2. Among cells that pass, the **largest iso-DSP, accuracy-matched speed-up S** wins.
+3. Tie-break (S within 10%): larger max N at 30 Hz, with hidden state allowed ≤ 80% of the BRAM + URAM left after the kernel's other memory.
+
+### Rules and dates
+
+- All cells use the same 16-bit format with LUT activations during screening; the Step 4 format sweep runs on the winner only.
+- Code: one `--cell {gru,mgu,ligru,mingru,miru}` option through train, quant and export; the winning cell enters HLS behind a compile-time `CELL` macro, leaving the GRU kernel untouched.
+- Li-GRU trains with a clipped ReLU, min(max(x, 0), c), c from range profiling; dropped if clipping costs > 0.01 correlation.
+- CPU / Arm baselines (Step 8) cover only the GRU and the final design.
+- **Fri Nov 20**: S1–S3 done. **Mon Nov 23**: S4–S5 done, one cell chosen. **Mon Nov 30**: if the chosen cell's kernel does not pass co-sim, ship the GRU and report the alternative from S1–S5 and float accuracy only.
 
 ## Known gaps and risks
 
@@ -40,6 +98,7 @@ Condensed from the research guide (Nov 2, 2026). Each step has an exit check: do
 | Overleaf uses `\bibliography{sample-base}`; cited keys don't exist | Use [paper/refs.bib](paper/refs.bib) and `\bibliography{refs}` |
 | Intro claim about real-time imaging FPGA systems has no citation | Find and cite 1–2 such systems (Step 1) |
 | CASCADE's window includes future frames; our GRU is causal | Report CASCADE's number as context, compare against a causal baseline |
+| A cell's MAC savings can vanish behind fixed per-neuron work or state-memory ports | Screen with S2's bound model before writing any HLS (Step 2.5) |
 | N may be limited by state memory, not compute | State is N × H × W bits (10,000 × 32 × 16 = 5.1 Mb); size BRAM/URAM early in Step 6 |
 | Per-frame DMA overhead can dominate kernel time | Measure kernel-only and end-to-end time separately (Step 7) |
 | Week 8 is overloaded | Step 9 is optional; HLS starts on random weights in Week 6 |

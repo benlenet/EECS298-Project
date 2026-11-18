@@ -29,3 +29,6 @@ hw/*/
 *.hwh
 *.xsa
 *.xclbin
+
+# Copyrighted papers: cite by DOI, keep PDFs local
+paper/*.pdf
