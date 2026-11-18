@@ -20,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
+from quant.cells_numpy import cell_of
 from quant.fixed import parse_fmt, to_raw
 from quant.gru_numpy import forward, load_weights, random_weights
 
@@ -62,7 +63,7 @@ def test_inputs(args, scale):
     return (x + 0.1 * rng.standard_normal((T, N))).astype(np.float32)
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument("--weights", help="weights.npz written by train/train.py")
@@ -77,9 +78,12 @@ def main():
     p.add_argument("--seed", type=int, default=0)
     for name, default in FORMATS.items():
         p.add_argument(f"--{name}-fmt", default=default, help=f"W,I of {name}_t (default {default})")
-    a = p.parse_args()
+    a = p.parse_args(argv)
 
     w = load_weights(a.weights) if a.weights else random_weights(a.random_hidden, a.seed)
+    if cell_of(w) != "gru":
+        raise SystemExit(f"{a.weights}: cell {cell_of(w)!r} has no HLS kernel yet; the kernel implements the GRU "
+                         "(RGRU runs export as GRU). Step 2.5 adds the chosen cell behind a CELL macro.")
     H = int(w["hidden"])
     scale = float(w.get("input_scale", 1.0))
     fmts = {k: parse_fmt(getattr(a, f"{k}_fmt")) for k in FORMATS}

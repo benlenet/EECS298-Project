@@ -1,4 +1,4 @@
-"""Software baseline: the same GRU streamed frame by frame on a CPU (research guide, Step 8).
+"""Software baseline: the same model streamed frame by frame on a CPU (research guide, Step 8).
 
 Runs on the desktop and on the KR260's Arm cores (wherever PyTorch is installed):
 
@@ -20,21 +20,19 @@ import numpy as np
 import torch
 
 from quant.gru_numpy import load_weights, random_weights
-from train.model import SpikeGRU
+from train.model import SpikeRNN, n_state_layers
 
 FRAME_BUDGET_MS = 1000.0 / 30.0
 
 
 def build_model(w):
-    model = SpikeGRU(int(w["hidden"]), str(w["out_act"]))
-    model.load_state_dict({k: torch.from_numpy(np.asarray(w[k])) for k in model.state_dict()})
-    return model.eval()
+    return SpikeRNN.from_weights(w)
 
 
 @torch.no_grad()
 def time_frames(model, n_neurons, frames, warmup=20):
     x = torch.randn(frames + warmup, n_neurons, 1)
-    h = torch.zeros(1, n_neurons, model.hidden)
+    h = torch.zeros(n_state_layers(model.cell_name), n_neurons, model.hidden)
     times = []
     for t in range(frames + warmup):
         t0 = time.perf_counter_ns()
@@ -60,7 +58,8 @@ def main():
     model = build_model(load_weights(a.weights) if a.weights else random_weights(a.random_hidden))
     info = {
         "host": platform.node(), "cpu": platform.processor() or platform.machine(),
-        "threads": torch.get_num_threads(), "torch": torch.__version__, "hidden": model.hidden,
+        "threads": torch.get_num_threads(), "torch": torch.__version__, "cell": model.cell_name,
+        "hidden": model.hidden,
     }
     print(info)
 

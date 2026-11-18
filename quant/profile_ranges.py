@@ -8,7 +8,8 @@ import argparse
 import numpy as np
 
 from data.pipeline import load_processed
-from quant.gru_numpy import forward, load_weights
+from quant.cells_numpy import forward
+from quant.gru_numpy import load_weights
 
 
 def int_bits(lo, hi):
@@ -33,8 +34,9 @@ def main():
         ranges.setdefault("input", (np.inf, -np.inf))
         ranges["input"] = (min(ranges["input"][0], x.min()), max(ranges["input"][1], x.max()))
         forward(w, x, record=ranges)
-    for k in ("gru.weight_ih_l0", "gru.weight_hh_l0", "gru.bias_ih_l0", "gru.bias_hh_l0", "out.weight", "out.bias"):
-        ranges[k] = (float(w[k].min()), float(w[k].max()))
+    for k, v in w.items():   # every weight tensor, whatever the cell
+        if v.ndim >= 1 and np.issubdtype(v.dtype, np.floating):
+            ranges[k] = (float(v.min()), float(v.max()))
 
     print(f"{'value':20s} {'min':>10s} {'max':>10s} {'int bits':>8s}")
     for k, (lo, hi) in ranges.items():

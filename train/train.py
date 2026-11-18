@@ -1,7 +1,9 @@
-"""Train one float GRU on the processed CASCADE data (research guide, Step 3).
+"""Train one float model on the processed CASCADE data (research guide, Steps 2.5 and 3).
 
     python -m train.train --data data/processed/cascade_30hz.npz --hidden 32 --seed 0
     python -m train.train --hidden 32 --noise-bin low      # noise-specialized model
+    python -m train.train --cell miru --hidden 16           # Step 2.5 candidate cell
+    python -m train.train --freeze-recurrent                # RGRU ablation: recurrent weights stay random
 
 Writes runs/<name>/: model.pt, weights.npz (for quant/export_hls.py), metrics.json, log.csv.
 Every model is evaluated on every noise bin, so the general-vs-specialized
@@ -19,7 +21,7 @@ import torch
 
 from data.pipeline import NOISE_BINS, load_processed
 from train.metrics import pearson, per_neuron, summarize
-from train.model import SpikeGRU
+from train.model import CELLS, SpikeRNN
 
 
 def sample_windows(recs, n, length, rng):
@@ -62,6 +64,19 @@ def evaluate(model, recs, scale, warmup, device):
     return out
 
 
+def run_name(args):
+    """runs/<name>: GRU runs keep the Step 3 names (H32_all_s0); other cells get a prefix."""
+    if args.name:
+        return args.name
+    prefix = args.cell
+    if args.cell == "miru" and args.miru_learn:
+        prefix += "-learn"
+    if args.freeze_recurrent:
+        prefix = "rgru" if args.cell == "gru" else prefix + "-frozen"
+    base = f"H{args.hidden}_{args.noise_bin}_s{args.seed}"
+    return base if prefix == "gru" else f"{prefix}_{base}"
+
+
 def run(args):
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
@@ -77,9 +92,11 @@ def run(args):
     if not train_recs:
         raise SystemExit("no training recordings longer than one window")
 
-    model = SpikeGRU(args.hidden, args.out_act).to(device)
-    opt = torch.optim.Adam(model.parameters(), lr=args.lr)
-    name = args.name or f"H{args.hidden}_{args.noise_bin}_s{args.seed}"
+    model = SpikeRNN(args.hidden, args.out_act, cell=args.cell, freeze_recurrent=args.freeze_recurrent,
+                     clip=args.clip, miru_lambda=args.miru_lambda, miru_beta=args.miru_beta,
+                     miru_learn=args.miru_learn).to(device)
+    opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=args.lr)
+    name = run_name(args)
     out_dir = Path(args.out) / name
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -132,6 +149,13 @@ def parser():
     p.add_argument("--out", default="runs")
     p.add_argument("--name", default="")
     p.add_argument("--hidden", type=int, default=32)
+    p.add_argument("--cell", choices=CELLS, default="gru", help="recurrent cell (Step 2.5); equations in train/model.py")
+    p.add_argument("--freeze-recurrent", action="store_true", help="keep h -> gate matrices at random init (RGRU ablation; not mingru)")
+    p.add_argument("--clip", type=float, default=1.0,
+                   help="ligru: candidate clipped to [0, clip]; set from quant.profile_ranges' pre_n, or inf for plain ReLU")
+    p.add_argument("--miru-lambda", type=float, default=0.7, help="miru: state retention (initial value if learned)")
+    p.add_argument("--miru-beta", type=float, default=0.55, help="miru: recurrent scale (initial value if learned)")
+    p.add_argument("--miru-learn", action="store_true", help="miru: learn lambda and beta per unit")
     p.add_argument("--out-act", choices=("relu", "softplus"), default="relu")
     p.add_argument("--noise-bin", choices=("all",) + NOISE_BINS, default="all")
     p.add_argument("--seed", type=int, default=0)

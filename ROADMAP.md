@@ -68,10 +68,12 @@ The GRU reference is the GRU built under the same method, not the 57 cycles/neur
 | # | Method | What it gives | Cost | Applied to |
 |---|---|---|---|---|
 | S1 | Analytical op count: matrix + vector MACs, nonlinearity calls, state and weight bits per neuron-step | Predicted cycles ≈ ⌈MACs / DSP budget⌉ + fixed per-neuron work; first speed-up ranking | Minutes, Python | All cells, H ∈ {8, 16, 32, 64} |
-| S2 | Bound model: S = min of compute bound (MACs ÷ DSPs), state-port bound (H·W bits read + written per step ÷ BRAM/URAM port width × banks), weight-port bound, and fixed overhead (Amdahl) | Catches cells whose MAC savings are capped by memory ports or fixed per-neuron work | Minutes, Python | All cells |
+| S2 | Bound model: S = min of compute bound (MACs ÷ DSPs), LUT-port bound (σ/tanh lookups ÷ table ports), state-port bound (H·W bits read + written per step ÷ BRAM/URAM port width × banks), weight-port bound, and fixed overhead (Amdahl) | Catches cells whose MAC savings are capped by memory ports or fixed per-neuron work | Minutes, Python | All cells |
 | S3 | HLS micro-kernel: just the per-neuron step function per cell, same `ap_fixed` types and activation functions, C synthesis only (no testbench, no AXI) | HLS-estimated II, depth, DSP, LUT, BRAM per cell | ~Minutes per run | Top 3 from S1–S2 |
 | S4 | Unroll / DSP sweep on the S3 micro-kernels | Cycles-vs-DSP curve per cell; S read at the GRU's DSP count and at the full-device budget | ~1 hour per cell | Top 2 |
-| S5 | Accuracy-matched re-rank: float training per cell (matched state bits, 3 seeds, per noise bin) gives each cell's smallest passing H; recompute S at that H | The decisive number; a cell that needs a larger H loses its MAC advantage quadratically | Training time | Every cell still in the running |
+| S5 | Accuracy-matched re-rank: float training per cell (matched state bits, 3 seeds, per noise bin) gives each cell's smallest passing H; recompute S at that H | The decisive number. MACs grow with H², but with the GRU's 3 LUT ports small cells become lookup-bound, so S grows only linearly as H shrinks unless tables are replicated | Training time | Every cell still in the running |
+
+Code: S1–S2 are `python -m screen.cost_model` (add `--cell-hidden miru=16 ...` for S5); training per cell is `python -m train.sweep --cells ... --match-state`.
 
 Rejected as screens: CPU/PyTorch timing (does not predict HLS cycles); hls4ml (supports GRU/LSTM, not the custom cells; usable only as a GRU cross-check).
 
