@@ -61,7 +61,7 @@ S = T_GRU / T_cell, where T is kernel cycles per frame for N neurons:
 - each cell at its **smallest H that passes the accuracy guardrail** (accuracy-matched, not H-matched; equal-H numbers are reported too),
 - with neurons pipelined back to back, so the per-neuron pipeline depth is paid once per frame, not once per neuron.
 
-The GRU reference is the GRU built under the same method, not the 57 cycles/neuron of the current sequential kernel.
+The GRU reference is the GRU built under the same method, not the 57 cycles/neuron (Vitis 2025.1 estimate) of the current sequential kernel.
 
 ### Screening methods (cheapest first)
 
