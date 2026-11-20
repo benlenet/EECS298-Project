@@ -1,0 +1,61 @@
+# Resource fit: GRU kernel vs. hidden size
+
+How much of the KR260's chip the GRU kernel uses at each hidden size H, and how long it takes per frame.
+Feeds Step 2.5 / Step 6 in [ROADMAP.md](../../ROADMAP.md).
+
+## Setup
+
+- Vitis HLS 2026.2, part `xck26-sfvc784-2LV-c`, 4 ns clock (250 MHz), default 27% clock uncertainty.
+- Kernel from `base-scaffolding` (`e12a7d5`), N_MAX = 1024 neurons, random weights:
+  `python -m quant.export_hls --random-hidden H`, then C simulation and C synthesis with [hls/hls_config.cfg](../../hls/hls_config.cfg).
+- C simulation: **0 mismatches** against the bit-exact reference at every size (8 neurons x 200 frames).
+- All numbers are C-synthesis estimates. Not yet checked with co-simulation or a Vivado build.
+
+## Results
+
+Chip totals: 1,248 DSP, 288 BRAM_18K, 117,120 LUT, 234,240 FF.
+
+| H | DSP | BRAM_18K | LUT | FF | Cycles per neuron | Time for 1,024 neurons |
+|---|---|---|---|---|---|---|
+| 16 | 71 (6%) | 20 (7%) | 9,317 (8%) | 8,530 (4%) | 42 | 0.17 ms |
+| 32 | 135 (11%) | 36 (13%) | 15,337 (13%) | 14,375 (6%) | 59 | 0.24 ms |
+| 64, original | 263 (21%) | **269 (93%)** | 25,022 (21%) | 21,972 (9%) | 90 | 0.37 ms |
+| 64, `w_hh` in LUTRAM | 263 (21%) | **77 (27%)** | 28,096 (24%) | 25,044 (11%) | 90 | 0.37 ms |
+
+- Cycles per neuron = one pass of the `NEURON` loop. Neurons run one after another.
+- Time for 1,024 neurons = cycles x 1,024 at 250 MHz. The budget is 33.3 ms per frame (30 frames/s).
+- Every build reports -0.47 ns slack (estimated Fmax 295 MHz). The slow path is one subtract + multiply in
+  `gru_math.h` line 35, the same at every H. 295 MHz is still above the 250 MHz target.
+
+## What the numbers say
+
+**Rules of thumb (N_MAX = 1024):**
+
+- DSP ≈ 4H + 6: about 3H + 6 for the gate-row loop plus H for the rest of the step.
+- BRAM_18K ≈ H + 4: one block per hidden unit for the hidden state (1,024 neurons x 16 bits fills one block),
+  plus 4 for the memory interface and the step function. At H = 64 the 9 input-weight and bias arrays
+  also land in BRAM, giving H + 13 = 77.
+- Cycles per neuron ≈ H + 26.
+
+**Compute is not the limit.** Even at H = 64, 1,024 neurons take about 1% of the frame budget and 21% of the DSPs.
+
+**Memory is the limit, and at H = 64 the original kernel wasted it.** `ARRAY_PARTITION` splits `w_hh` into
+3 x H small arrays so the row loop can read a whole row per cycle. At H = 16 and 32, Vitis put them in LUTRAM.
+At H = 64 it gave each one its own BRAM: 192 blocks, each about 6% full, holding ~200 kb of weights.
+That left almost no BRAM for hidden state, so N_MAX could not grow.
+
+**Fix (this branch):** in `hls/src/gru_kernel.cpp`,
+
+```cpp
+#pragma HLS BIND_STORAGE variable=w_hh type=ram_1p impl=lutram
+```
+
+BRAM 269 -> 77 for +3,074 LUTs (2.6% of the chip). Same cycles, still 0 mismatches.
+The H = 16 and 32 rows were built before the fix; they already used LUTRAM, so they should not change.
+
+## Next
+
+- [ ] H = 8.
+- [ ] Larger N_MAX (`--n-max`) at H = 32 and 64, to find where hidden state runs out of BRAM.
+      The kernel uses no UltraRAM yet; moving `h_state` there is the next lever.
+- [ ] Co-simulation at each size.
