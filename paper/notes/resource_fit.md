@@ -15,12 +15,15 @@ Feeds Step 2.5 / Step 6 in [ROADMAP.md](../../ROADMAP.md).
 
 Chip totals: 1,248 DSP, 288 BRAM_18K, 117,120 LUT, 234,240 FF.
 
-| H | DSP | BRAM_18K | LUT | FF | Cycles per neuron | Time for 1,024 neurons |
-|---|---|---|---|---|---|---|
-| 16 | 71 (6%) | 20 (7%) | 9,317 (8%) | 8,530 (4%) | 42 | 0.17 ms |
-| 32 | 135 (11%) | 36 (13%) | 15,337 (13%) | 14,375 (6%) | 59 | 0.24 ms |
-| 64, original | 263 (21%) | **269 (93%)** | 25,022 (21%) | 21,972 (9%) | 90 | 0.37 ms |
-| 64, `w_hh` in LUTRAM | 263 (21%) | **77 (27%)** | 28,096 (24%) | 25,044 (11%) | 90 | 0.37 ms |
+| H | `w_hh` in LUTRAM | DSP | BRAM_18K | LUT | FF | Cycles per neuron | Time for 1,024 neurons |
+|---|---|---|---|---|---|---|---|
+| 8 | yes | 39 (3%) | 12 (4%) | 6,696 (6%) | 5,624 (2%) | 33 | 0.14 ms |
+| 16 | no | 71 (6%) | 20 (7%) | 9,317 (8%) | 8,530 (4%) | 42 | 0.17 ms |
+| 32 | no | 135 (11%) | 36 (13%) | 15,337 (13%) | 14,375 (6%) | 59 | 0.24 ms |
+| 64 | no | 263 (21%) | **269 (93%)** | 25,022 (21%) | 21,972 (9%) | 90 | 0.37 ms |
+| 64 | yes | 263 (21%) | **77 (27%)** | 28,096 (24%) | 25,044 (11%) | 90 | 0.37 ms |
+
+`w_hh` in LUTRAM = built with the `BIND_STORAGE` line described below.
 
 - Cycles per neuron = one pass of the `NEURON` loop. Neurons run one after another.
 - Time for 1,024 neurons = cycles x 1,024 at 250 MHz. The budget is 33.3 ms per frame (30 frames/s).
@@ -37,6 +40,8 @@ Chip totals: 1,248 DSP, 288 BRAM_18K, 117,120 LUT, 234,240 FF.
   also land in BRAM, giving H + 13 = 77.
 - Cycles per neuron ≈ H + 26.
 
+**Small H stops paying off in time.** At H = 8, only 8 of the 33 cycles are the row loop; the rest is fixed per-neuron overhead.
+
 **Compute is not the limit.** Even at H = 64, 1,024 neurons take about 1% of the frame budget and 21% of the DSPs.
 
 **Memory is the limit, and at H = 64 the original kernel wasted it.** `ARRAY_PARTITION` splits `w_hh` into
@@ -51,11 +56,10 @@ That left almost no BRAM for hidden state, so N_MAX could not grow.
 ```
 
 BRAM 269 -> 77 for +3,074 LUTs (2.6% of the chip). Same cycles, still 0 mismatches.
-The H = 16 and 32 rows were built before the fix; they already used LUTRAM, so they should not change.
+H = 16 and 32 were built without the line; Vitis already used LUTRAM there, so they should not change.
 
 ## Next
 
-- [ ] H = 8.
 - [ ] Larger N_MAX (`--n-max`) at H = 32 and 64, to find where hidden state runs out of BRAM.
       The kernel uses no UltraRAM yet; moving `h_state` there is the next lever.
 - [ ] Co-simulation at each size.
