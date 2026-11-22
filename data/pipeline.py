@@ -2,7 +2,7 @@
 
 Research guide, Step 2. Usage (from the repo root):
 
-    python -m data.pipeline --raw data/raw/Ground_truth --out data/processed
+    python -m data.pipeline --raw data/raw/Cascade/Ground_truth --out data/processed
 
 Writes:
     cascade_30hz.npz   every recording resampled to FS_TARGET, with its target rate
@@ -24,27 +24,41 @@ SIGMA_S = 0.2             # s, std of the Gaussian that smooths binned spikes in
 EPHYS_RATE = 1e4          # Hz, CASCADE stores events_AP in ephys samples at 10 kHz
 NOISE_BINS = ("low", "medium", "high")
 SPLITS = ("train", "val", "test")
+REQUIRED_FIELDS = {"fluo_time", "fluo_mean", "events_AP"}
+# CASCADE's X- folders are outside its 35 ground-truth datasets: X-DS09..X-DS12 hold the
+# neurons of DS10..DS13 without neuropil correction (same neurons, so they would leak
+# across splits), X-DS00 is an older S1 set and X-NAOMi is simulated.
+SKIP_PREFIX = "X-"
 
 
 def load_cascade_file(path):
     """Return the recordings in one CASCADE ground-truth .mat file (one neuron).
 
     Each recording is a dict with fluo_time (s), dff (dF/F) and spike_times (s).
+    Handles the quirks of the real files: recordings with ephys only are skipped,
+    fluo_mean is cut to the length of fluo_time (as CASCADE's own loader does), and
+    repeated time stamps are dropped so time strictly increases.
     """
     mat = loadmat(path, squeeze_me=True, struct_as_record=False)
     recs = np.atleast_1d(mat["CAttached"])
     out = []
     for rec in recs:
+        if not REQUIRED_FIELDS <= set(rec._fieldnames):
+            continue
         fluo_time = np.asarray(rec.fluo_time, dtype=np.float64).ravel()
-        dff = np.asarray(rec.fluo_mean, dtype=np.float64).ravel()
+        dff = np.asarray(rec.fluo_mean, dtype=np.float64).ravel()[:len(fluo_time)]
+        fluo_time = fluo_time[:len(dff)]
         events = np.asarray(rec.events_AP, dtype=np.float64).ravel()
         events = events[~np.isnan(events)]
         ok = ~np.isnan(dff) & ~np.isnan(fluo_time)
-        if ok.sum() < 2:
+        fluo_time, dff = fluo_time[ok], dff[ok]
+        rising = np.concatenate([[True], fluo_time[1:] > np.maximum.accumulate(fluo_time)[:-1]])
+        fluo_time, dff = fluo_time[rising], dff[rising]
+        if len(fluo_time) < 2:
             continue
         out.append({
-            "fluo_time": fluo_time[ok],
-            "dff": dff[ok],
+            "fluo_time": fluo_time,
+            "dff": dff,
             "spike_times": events / EPHYS_RATE,
         })
     return out
@@ -110,8 +124,11 @@ def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datas
     out_dir.mkdir(parents=True, exist_ok=True)
 
     recordings = []   # (neuron_id, dataset, dff, rate, orig_rate)
+    skipped = sorted({p.parent.name for p in raw_dir.glob(f"{SKIP_PREFIX}*/*.mat")})
     for mat_path in sorted(raw_dir.glob("*/*.mat")):
         dataset = mat_path.parent.name
+        if dataset in skipped:
+            continue
         neuron_id = f"{dataset}/{mat_path.stem}"
         for rec in load_cascade_file(mat_path):
             dff, rate, orig_rate = resample_recording(rec, fs, sigma_s)
@@ -171,6 +188,8 @@ def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datas
         "input_scale": input_scale,
         "seed": seed,
         "holdout_datasets": list(holdout_datasets),
+        "datasets": sorted({v["dataset"] for v in neurons.values()}),
+        "skipped_datasets": skipped,
         "n_neurons": {s: sum(split[i] == s for i in ids) for s in SPLITS},
         "n_recordings": len(recordings),
     }
@@ -181,7 +200,8 @@ def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datas
 def load_processed(path):
     """Read cascade_30hz.npz back as a list of recording dicts, plus meta.json."""
     path = Path(path)
-    z = np.load(path)
+    with np.load(path) as npz:
+        z = {k: npz[k] for k in npz.files}   # each npz[k] decompresses the whole array: read once
     meta = json.loads((path.parent / "meta.json").read_text())
     off = z["offsets"]
     recs = []
@@ -200,7 +220,7 @@ def load_processed(path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--raw", default="data/raw/Ground_truth", help="CASCADE Ground_truth folder")
+    p.add_argument("--raw", default="data/raw/Cascade/Ground_truth", help="CASCADE Ground_truth folder")
     p.add_argument("--out", default="data/processed")
     p.add_argument("--fs", type=float, default=FS_TARGET)
     p.add_argument("--sigma", type=float, default=SIGMA_S, help="target smoothing std in seconds")

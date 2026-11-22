@@ -24,6 +24,7 @@ python -m data.plot_examples
 
 ## What the pipeline does
 
+0. Reads the 35 `DSxx-*` datasets and skips the `X-*` folders, which sit outside CASCADE's database: X-DS09…X-DS12 are the neurons of DS10…DS13 without neuropil correction (they would leak the same neuron across splits), X-DS00 is an older S1 set and X-NAOMi is simulated. Skipped folders are listed in `meta.json`. Quirks of the real files handled while loading: 3 DS03 recordings with ephys only (skipped), 2 recordings in DS04/DS05 with more `fluo_mean` samples than `fluo_time` stamps (cut to `fluo_time`, as CASCADE's loader does), and 37 recordings in DS24–DS27 that repeat their last time stamp (dropped).
 1. Resamples every recording to 30 Hz: frames are averaged when the original rate is higher (like a camera integrating over its exposure) and linearly interpolated when it is lower. The original rate is kept in `manifest.csv`.
 2. Bins spike times onto the same 30 Hz grid and smooths with a Gaussian (σ = 0.2 s) to get a rate in Hz.
 3. Computes CASCADE's noise level, `median(|ΔF/F[t+1] − ΔF/F[t]|) / sqrt(fs) × 100`, per recording; a neuron's level is the median over its recordings. Neurons are binned low / medium / high at the terciles.

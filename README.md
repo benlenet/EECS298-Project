@@ -34,7 +34,7 @@ pip install -r requirements.txt
 1. Get the data (see [data/README.md](data/README.md)), then build the 30 Hz dataset:
 
 ```bash
-python -m data.pipeline --raw data/raw/Ground_truth --out data/processed
+python -m data.pipeline --raw data/raw/Cascade/Ground_truth --out data/processed
 ```
 
 2. Train a float model (one GRU layer, H = 32):
@@ -65,7 +65,7 @@ vitis-run --mode hls --csim --config hls/hls_config.cfg --work_dir hls/build
 
 | Piece | State |
 |---|---|
-| Data pipeline, training, sweep | Written and run end to end on synthetic CASCADE-format files; not yet run on the real data |
+| Data pipeline, training, sweep | Pipeline run on the real CASCADE data (35 datasets, 515 neurons: 360 / 77 / 78); Step 2 plot made. Training smoke-tested on it (~28 s per epoch at H = 32 on CPU); sweep not yet run |
 | Step 2.5 cells + cost model | All five cells train, export and match their NumPy references (`python -m pytest`); S1–S2 cost model written; S3 HLS micro-kernels not started |
 | Export + HLS kernel + bit-exact reference | C-sim and C/RTL co-sim pass (0 mismatches) with random H = 32 weights; synthesizes for `xck26-sfvc784-2LV-c` |
 | Vivado block design, PYNQ host | Host skeleton only; block design not started |
