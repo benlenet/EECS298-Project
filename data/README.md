@@ -22,6 +22,12 @@ python -m data.pipeline --raw data/raw/Cascade/Ground_truth --out data/processed
 python -m data.plot_examples
 ```
 
+To keep only some datasets, pass DSxx ids or a preset. `gcamp-cortex` (DS09–DS16, DS29–DS32) is the proposed scope, chosen in [paper/notes/realtime_use_cases.md](../paper/notes/realtime_use_cases.md):
+
+```bash
+python -m data.pipeline --datasets gcamp-cortex --out data/processed/gcamp-cortex
+```
+
 ## What the pipeline does
 
 0. Reads the 35 `DSxx-*` datasets and skips the `X-*` folders, which sit outside CASCADE's database: X-DS09…X-DS12 are the neurons of DS10…DS13 without neuropil correction (they would leak the same neuron across splits), X-DS00 is an older S1 set and X-NAOMi is simulated. Skipped folders are listed in `meta.json`. Quirks of the real files handled while loading: 3 DS03 recordings with ephys only (skipped), 2 recordings in DS04/DS05 with more `fluo_mean` samples than `fluo_time` stamps (cut to `fluo_time`, as CASCADE's loader does), and 37 recordings in DS24–DS27 that repeat their last time stamp (dropped).

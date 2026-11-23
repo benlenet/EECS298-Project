@@ -29,6 +29,13 @@ REQUIRED_FIELDS = {"fluo_time", "fluo_mean", "events_AP"}
 # neurons of DS10..DS13 without neuropil correction (same neurons, so they would leak
 # across splits), X-DS00 is an older S1 set and X-NAOMi is simulated.
 SKIP_PREFIX = "X-"
+# Named dataset selections for --datasets. gcamp-cortex: GCaMP indicators in mouse cortex,
+# in vivo, excitatory neurons; the setting of the closed-loop studies the paper motivates
+# (paper/notes/realtime_use_cases.md).
+DATASET_PRESETS = {
+    "gcamp-cortex": ("DS09", "DS10", "DS11", "DS12", "DS13", "DS14", "DS15", "DS16",
+                     "DS29", "DS30", "DS31", "DS32"),
+}
 
 
 def load_cascade_file(path):
@@ -119,15 +126,25 @@ def assign_splits(neuron_ids, datasets, seed, fractions=(0.70, 0.15, 0.15), hold
     return split
 
 
-def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datasets=()):
+def dataset_id(folder):
+    """'DS09-GCaMP6f-m-V1' -> 'DS09'."""
+    return folder.split("-")[0]
+
+
+def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datasets=(), datasets=()):
+    """datasets: DSxx ids (or a DATASET_PRESETS name) to keep; empty keeps every DS folder."""
     raw_dir, out_dir = Path(raw_dir), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    keep = {d for name in datasets for d in DATASET_PRESETS.get(name, (name,))}
+    unknown = sorted(keep - {dataset_id(p.name) for p in raw_dir.iterdir() if p.is_dir()})
+    if unknown:
+        raise SystemExit(f"--datasets: no folder for {', '.join(unknown)} under {raw_dir}")
 
     recordings = []   # (neuron_id, dataset, dff, rate, orig_rate)
     skipped = sorted({p.parent.name for p in raw_dir.glob(f"{SKIP_PREFIX}*/*.mat")})
     for mat_path in sorted(raw_dir.glob("*/*.mat")):
         dataset = mat_path.parent.name
-        if dataset in skipped:
+        if dataset in skipped or (keep and dataset_id(dataset) not in keep):
             continue
         neuron_id = f"{dataset}/{mat_path.stem}"
         for rec in load_cascade_file(mat_path):
@@ -226,9 +243,12 @@ def main():
     p.add_argument("--sigma", type=float, default=SIGMA_S, help="target smoothing std in seconds")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--holdout-datasets", default="", help="comma-separated dataset folders sent wholly to test")
+    p.add_argument("--datasets", default="",
+                   help=f"comma-separated DSxx ids or presets ({', '.join(DATASET_PRESETS)}) to keep; default all")
     a = p.parse_args()
     holdout = tuple(d for d in a.holdout_datasets.split(",") if d)
-    meta = build(a.raw, a.out, a.fs, a.sigma, a.seed, holdout)
+    datasets = tuple(d for d in a.datasets.split(",") if d)
+    meta = build(a.raw, a.out, a.fs, a.sigma, a.seed, holdout, datasets)
     print(json.dumps(meta, indent=2))
 
 

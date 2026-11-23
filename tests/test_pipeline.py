@@ -3,6 +3,7 @@
 import json
 
 import numpy as np
+import pytest
 from scipy.io import savemat
 
 from data.pipeline import build, load_cascade_file, load_processed
@@ -80,3 +81,20 @@ def test_load_processed_reads_each_array_once(tmp_path):
     assert len(recs) == 12
     assert all(r["dff"].base is recs[0]["dff"].base for r in recs)
     assert all(r["rate"].base is recs[0]["rate"].base for r in recs)
+
+
+def test_build_keeps_only_requested_datasets(tmp_path):
+    # --datasets picks folders by their DSxx id, so the long folder names need not be typed.
+    raw = tmp_path / "raw"
+    for i in range(12):
+        write_neuron(raw / f"DS{i % 4 + 1:02d}-indicator-m-V1" / f"n{i}_mini.mat", recording(seed=i))
+    meta = build(raw, tmp_path / "out", datasets=("DS02", "DS04"))
+    assert meta["datasets"] == ["DS02-indicator-m-V1", "DS04-indicator-m-V1"]
+    assert sum(meta["n_neurons"].values()) == 6
+
+
+def test_build_refuses_unknown_dataset_ids(tmp_path):
+    raw = tmp_path / "raw"
+    write_neuron(raw / "DS01-indicator" / "n0_mini.mat", recording())
+    with pytest.raises(SystemExit, match="DS99"):
+        build(raw, tmp_path / "out", datasets=("DS01", "DS99"))

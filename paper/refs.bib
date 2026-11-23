@@ -4,8 +4,8 @@
 %   \bibliography{refs}
 % and upload this file next to it.
 %
-% TODO (Step 1): add 1-2 real-time calcium-imaging FPGA systems to support the
-% intro claim that existing systems "have not learned spike inference".
+% Real-time use cases and prior real-time systems: see paper/notes/realtime_use_cases.md
+% for what each paper supports and which details are still to be checked.
 
 @article{rupprecht2021cascade,
   author    = {Rupprecht, Peter and Carta, Stefano and Hoffmann, Adrian and Echizen, Mayumi and Blot, Antonin and Kwan, Alex C. and Dan, Yang and Hofer, Sonja B. and Kitamura, Kazuo and Helmchen, Fritjof and Friedrich, Rainer W.},
@@ -16,6 +16,101 @@
   pages     = {1324--1337},
   year      = {2021},
   doi       = {10.1038/s41593-021-00895-5}
+}
+
+% ---- Closed-loop experiments driven by calcium imaging (why inference must be real time) ----
+
+@article{clancy2014cabmi,
+  author  = {Clancy, Kelly B. and Koralek, Aaron C. and Costa, Rui M. and Feldman, Daniel E. and Carmena, Jose M.},
+  title   = {Volitional modulation of optically recorded calcium signals during neuroprosthetic learning},
+  journal = {Nature Neuroscience},
+  volume  = {17},
+  number  = {6},
+  pages   = {807--809},
+  year    = {2014},
+  doi     = {10.1038/nn.3712}
+}
+
+@article{prsa2017feedback,
+  author  = {Prsa, Mario and Gali{\~n}anes, Gregorio L. and Huber, Daniel},
+  title   = {Rapid Integration of Artificial Sensory Feedback during Operant Conditioning of Motor Cortex Neurons},
+  journal = {Neuron},
+  volume  = {93},
+  number  = {4},
+  pages   = {929--939.e6},
+  year    = {2017},
+  doi     = {10.1016/j.neuron.2017.01.023}
+}
+
+@article{zhang2018closedloop,
+  author  = {Zhang, Zihui and Russell, Lloyd E. and Packer, Adam M. and Gauld, Oliver M. and H{\"a}usser, Michael},
+  title   = {Closed-loop all-optical manipulation of neural circuits in vivo},
+  journal = {Nature Methods},
+  volume  = {15},
+  number  = {12},
+  pages   = {1037--1040},
+  year    = {2018},
+  doi     = {10.1038/s41592-018-0183-z}
+}
+
+@article{trautmann2021optbci,
+  author  = {Trautmann, Eric M. and O'Shea, Daniel J. and Sun, Xulu and Marshel, James H. and Crow, Ailey and Hsueh, Brian and Vesuna, Sam and Cofer, Lucas and Bohner, Gerg{\H{o}} and Allen, Will and Kauvar, Isaac and Quirin, Sean and MacDougall, Matthew and Chen, Yuzhi and Whitmire, Matthew P. and Ramakrishnan, Charu and Sahani, Maneesh and Seidemann, Eyal and Ryu, Stephen I. and Deisseroth, Karl and Shenoy, Krishna V.},
+  title   = {Dendritic calcium signals in rhesus macaque motor cortex drive an optical brain-computer interface},
+  journal = {Nature Communications},
+  volume  = {12},
+  pages   = {3689},
+  year    = {2021},
+  doi     = {10.1038/s41467-021-23884-5}
+}
+
+@article{hira2024closedloop,
+  author  = {Hira, Riichiro},
+  title   = {Closed-loop experiments and brain machine interfaces with multiphoton microscopy},
+  journal = {Neurophotonics},
+  volume  = {11},
+  number  = {3},
+  pages   = {033405},
+  year    = {2024},
+  doi     = {10.1117/1.NPh.11.3.033405}
+}
+
+% ---- Prior real-time calcium-imaging processing (FPGA and software) ----
+
+@article{chen2023decalcion,
+  author  = {Chen, Zhe and Blair, Garrett J. and Guo, Changliang and Zhou, Jim and Romero-Sosa, Juan-Luis and Izquierdo, Alicia and Golshani, Peyman and Cong, Jason and Aharoni, Daniel and Blair, Hugh T.},
+  title   = {A hardware system for real-time decoding of in vivo calcium imaging data},
+  journal = {eLife},
+  volume  = {12},
+  pages   = {e78344},
+  year    = {2023},
+  doi     = {10.7554/eLife.78344}
+}
+
+@misc{chen2022fpgadecode,
+  author        = {Chen, Zhe and Blair, Garrett J. and Cao, Chengdi and Zhou, Jim and Aharoni, Daniel and Golshani, Peyman and Blair, Hugh T. and Cong, Jason},
+  title         = {{FPGA}-Based In-Vivo Calcium Image Decoding for Closed-Loop Feedback Applications},
+  year          = {2022},
+  eprint        = {2212.04736},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2212.04736}
+}
+
+@article{friedrich2017oasis,
+  author  = {Friedrich, Johannes and Zhou, Pengcheng and Paninski, Liam},
+  title   = {Fast online deconvolution of calcium imaging data},
+  journal = {PLOS Computational Biology},
+  volume  = {13},
+  number  = {3},
+  pages   = {e1005423},
+  year    = {2017},
+  doi     = {10.1371/journal.pcbi.1005423}
+}
+
+@inproceedings{giovannucci2017onacid,
+  author    = {Giovannucci, Andrea and Friedrich, Johannes and Kaufman, Matt and Churchland, Anne and Chklovskii, Dmitri and Paninski, Liam and Pnevmatikakis, Eftychios A.},
+  title     = {{OnACID}: Online Analysis of Calcium Imaging Data in Real Time},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NIPS 2017)},
+  year      = {2017}
 }
 
 @misc{khoda2022hls4ml,

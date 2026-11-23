@@ -31,6 +31,7 @@ Condensed from the research guide (Nov 2, 2026). Each step has an exit check: do
 - Target: spikes binned at 30 Hz, smoothed with a Gaussian of **σ = 0.2 s** (`SIGMA_S`).
 - Noise bins: CASCADE's noise level, cut at the **terciles** of per-neuron noise; cut-offs saved in `data/processed/meta.json`.
 - Split: **70 / 15 / 15 by neuron**, seed 0; `--holdout-datasets` sends whole datasets to test.
+- Datasets: CASCADE's `X-` folders are always skipped. **Proposed Nov 22, pending team agreement:** the `gcamp-cortex` preset (GCaMP6f/6s/7f/8 in mouse cortex, in vivo, excitatory; 255 neurons), the setting of the closed-loop studies in [paper/notes/realtime_use_cases.md](paper/notes/realtime_use_cases.md).
 - Input normalization: one global scale (std of training ΔF/F); the host divides by it before sending samples.
 - Model: input 1 → unidirectional GRU(H) → Linear(H, 1) → ReLU. Parameters: 3H² + 9H + H + 1 (H = 32: 3,393). This is the **baseline and fallback**; Step 2.5 may replace the cell by Nov 23.
 
@@ -98,7 +99,8 @@ Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 
 | Issue | Fix |
 |---|---|
 | Overleaf uses `\bibliography{sample-base}`; cited keys don't exist | Use [paper/refs.bib](paper/refs.bib) and `\bibliography{refs}` |
-| Intro claim about real-time imaging FPGA systems has no citation | Find and cite 1–2 such systems (Step 1) |
+| Intro claim about real-time imaging FPGA systems has no citation | Cited: closed-loop studies and prior real-time systems in [paper/notes/realtime_use_cases.md](paper/notes/realtime_use_cases.md) |
+| DeCalciOn (the closest FPGA system) decoded better from raw calcium traces than from its threshold-based inferred spikes | Report the raw-ΔF/F baseline next to every model result; compare against OASIS as the causal baseline |
 | CASCADE's window includes future frames; our GRU is causal | Report CASCADE's number as context, compare against a causal baseline |
 | A cell's MAC savings can vanish behind fixed per-neuron work or state-memory ports | Screen with S2's bound model before writing any HLS (Step 2.5) |
 | N may be limited by state memory, not compute | State is N × H × W bits (10,000 × 32 × 16 = 5.1 Mb); size BRAM/URAM early in Step 6 |
