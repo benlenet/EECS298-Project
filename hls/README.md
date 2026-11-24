@@ -60,9 +60,19 @@ Deployed model `runs/H16_all_s1`, `--n-max 1024`, 4 ns target clock, Vitis 2026.
 | Estimated clock | 3.39 ns (295 MHz) | 3.39 ns (295 MHz) |
 | DSP / BRAM / LUT / FF | 71 (5%) / 20 (6%) / 9.3k (7%) / 8.5k (3%) | 56 (4%) / 20 (6%) / 9.8k (8%) / 9.3k (3%) |
 
-Both versions are flagged for timing: 3.39 ns plus HLS's 1.08 ns clock uncertainty exceeds the 4 ns target by 0.47 ns. The critical path is the `(1 - z) * n` term in `gru_row` ([include/gru_math.h](include/gru_math.h)), where HLS puts the subtraction in the DSP pre-adder in the same cycle as the multiply. Vivado's post-implementation timing decides whether 250 MHz holds. The interleaved kernel uses fewer DSPs because the output layer now takes one product per row instead of H at once.
+Both versions are flagged for timing: 3.39 ns plus HLS's 1.08 ns clock uncertainty exceeds the 4 ns target by 0.47 ns. The critical path is the `(1 - z) * n` term in `gru_row` ([include/gru_math.h](include/gru_math.h)), where HLS puts the subtraction in the DSP pre-adder in the same cycle as the multiply. Post-implementation timing (below) meets 250 MHz. The interleaved kernel uses fewer DSPs because the output layer now takes one product per row instead of H at once.
 
 At 64 µs per frame for 1,000 neurons, the kernel leaves ≈ 215 µs of the desktop PyTorch GRU's 0.28 ms p50 for DMA and the host. Compute alone allows 250e6 × 0.0333 / 16 ≈ 520k neurons per frame, so the 1,024-neuron state memory (`--n-max`) is the limit. The next lever is processing several gate rows of a neuron per cycle: H / U cycles per neuron for about U times the DSPs. Use post-implementation numbers from Vivado for the paper.
+
+Post-implementation (Vivado 2026.2 out-of-context place and route of the interleaved kernel alone, `vitis-run --mode hls --impl`, Nov 24):
+
+| Metric | Value |
+|---|---|
+| Timing at 4 ns (250 MHz) | **met**: WNS +0.147 ns, hold WHS +0.053 ns; post-route period 3.853 ns (≈ 260 MHz), post-synthesis 3.105 ns |
+| Worst path | a single-cycle 16 × 16 multiply in the `STEP` pipeline into an 11-level carry chain (2.1 ns logic, 1.7 ns route) |
+| LUT / FF / DSP / BRAM / URAM | 3,601 / 4,051 / 55 / 19 / 0 |
+
+So the HLS timing flag was pessimistic, but the margin is thin (0.15 ns). Out of context means without the DMA, interconnect and PS of the block design; recheck timing in the full Vivado build ([hw/](../hw/)).
 
 Earlier estimates on Vitis 2025.1 (not comparable across releases): sequential H = 32 with random weights, 57 cycles per neuron and 135 DSPs; sequential H = 16, 40 cycles per neuron and 71 DSPs; both at 2.92 ns estimated.
 
