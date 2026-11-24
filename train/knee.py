@@ -65,6 +65,9 @@ def main(argv=None):
     p.add_argument("csv", nargs="?", default="runs/sweep_results.csv")
     p.add_argument("--cell", default="gru", help="cell whose H the knee rule picks; the others get the guardrail")
     a = p.parse_args(argv)
+    if not Path(a.csv).exists():
+        raise SystemExit(f"{a.csv} not found: train.sweep writes it only after its last run finishes "
+                         "(finished runs are in runs/H*_all_s*/metrics.json)")
     with open(a.csv, newline="") as f:
         rows = list(csv.DictReader(f))
     k = knee(rows, a.cell)
