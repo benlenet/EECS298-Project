@@ -69,4 +69,4 @@ vitis-run --mode hls --csim --config hls/hls_config.cfg --work_dir hls/build
 | Step 2.5 cells + cost model | All five cells train, export and match their NumPy references (`python -m pytest`); S1–S2 cost model written; S3 HLS micro-kernels not started |
 | Export + HLS kernel + bit-exact reference | C-sim and C/RTL co-sim pass (0 mismatches) with random H = 32 weights; synthesizes for `xck26-sfvc784-2LV-c` |
 | Vivado block design, PYNQ host | Host skeleton only; block design not started |
-| Baselines | PyTorch frame-by-frame CPU benchmark written; OASIS accuracy run (test median 0.843 at D = 3); OASIS throughput ≈ 900k neurons per frame on one core (official package); PyTorch GRU H = 32: 100k neurons in 12 ms per frame on 8 threads |
+| Baselines | PyTorch frame-by-frame CPU benchmark written; OASIS accuracy run (test median 0.843 at D = 3); OASIS throughput ≈ 900k neurons per frame on one core (official package); PyTorch GRU at the chosen H = 16 (8 threads): 0.28 ms p50 / 0.49 ms p99 at 1,000 neurons, 100k neurons in 6.2 ms per frame |
