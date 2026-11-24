@@ -7,8 +7,8 @@ HLS results are not comparable across Vitis releases, so everyone uses the versi
 | AMD Vivado | 2026.2 | Block design and implementation ([hw/](hw/)); free Basic license, see below |
 | AMD Vitis (HLS) | 2026.2 | Unified flow: `vitis-run` / `v++ --mode hls` with [hls/hls_config.cfg](hls/hls_config.cfg) |
 | Target part | `xck26-sfvc784-2LV-c` | K26 SOM on the KR260 |
-| Board image | Kria Ubuntu | Chosen Nov 23; record the exact release when the board is flashed. Host path (PYNQ vs. XRT) still open |
-| PYNQ | TBD | If the PYNQ host path is chosen |
+| Board image | Kria Ubuntu | Chosen Nov 23; record the exact release when the board is flashed |
+| PYNQ | TBD (Kria-PYNQ on Kria Ubuntu) | Host path chosen Nov 23 ([host/run_pynq.py](host/run_pynq.py)); record the release when installed |
 | Python | ≥ 3.10 | Packages in [requirements.txt](requirements.txt) |
 
 Nov 19, 2026: Vivado and Vitis moved from 2025.1 to 2026.2 (released Nov 16, 2026). From 2026.1 on, Vivado no longer has a license-free Standard Edition: install the Design Edition and generate the free Basic license (node-locked, renewed yearly) for each machine on the AMD licensing site. Kria SOMs are listed as supported in every tier.

@@ -115,6 +115,18 @@ def test_holdout_must_be_a_kept_dataset(tmp_path):
         build(raw, tmp_path / "out", datasets=("DS01",), holdout_datasets=("DS02",))
 
 
+def test_build_drops_excluded_neurons(tmp_path):
+    # DS32 jGCaMP8s_472182_7 reaches dF/F ~ 460 and alone triples the input scale (dropped Nov 23).
+    raw = tmp_path / "raw"
+    for i in range(6):
+        write_neuron(raw / "DS32-GCaMP8s-m-V1" / f"n{i}_mini.mat", recording(seed=i))
+    write_neuron(raw / "DS32-GCaMP8s-m-V1" / "CAttached_jGCaMP8s_472182_7_mini.mat", recording(seed=9))
+    meta = build(raw, tmp_path / "out", holdout_datasets=())
+    assert sum(meta["n_neurons"].values()) == 6
+    assert meta["excluded_neurons"] == ["DS32-GCaMP8s-m-V1/CAttached_jGCaMP8s_472182_7_mini"]
+    assert "472182_7" not in (tmp_path / "out/manifest.csv").read_text()
+
+
 def test_build_refuses_unknown_dataset_ids(tmp_path):
     raw = tmp_path / "raw"
     write_neuron(raw / "DS01-indicator" / "n0_mini.mat", recording())

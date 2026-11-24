@@ -37,9 +37,14 @@ DATASET_PRESETS = {
     "gcamp-cortex": ("DS09", "DS10", "DS11", "DS12", "DS13", "DS14", "DS15", "DS16",
                      "DS29", "DS30", "DS31", "DS32"),
 }
-# Test set (decided Nov 23): whole datasets the model never trains on. DS10 (GCaMP6f) and
-# DS13 (GCaMP6s), 49 neurons: the two indicators of the closed-loop studies.
-HOLDOUT_DATASETS = ("DS10", "DS13")
+# Neurons left out of every build, as (DSxx id, file stem). Decided Nov 23:
+# DS32 jGCaMP8s_472182_7 reaches dF/F ~ 460 (std 46 in one recording, against <= 6 for
+# every other neuron) and alone moved the input scale from 0.73 to 2.44.
+EXCLUDED_NEURONS = {("DS32", "CAttached_jGCaMP8s_472182_7_mini")}
+# Test set (decided Nov 23): whole datasets the model never trains on. DS10 (GCaMP6f, the
+# closed-loop studies' indicator) and DS32 (GCaMP8s): 61 neurons, 21 low / 21 medium / 19 high
+# noise. The most even noise bins of any 15-25 % holdout that keeps every GCaMP generation in training.
+HOLDOUT_DATASETS = ("DS10", "DS32")
 
 
 def load_cascade_file(path):
@@ -155,11 +160,15 @@ def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datas
 
     recordings = []   # (neuron_id, dataset, dff, rate, orig_rate)
     skipped = sorted({p.parent.name for p in raw_dir.glob(f"{SKIP_PREFIX}*/*.mat")})
+    excluded = []
     for mat_path in sorted(raw_dir.glob("*/*.mat")):
         dataset = mat_path.parent.name
         if dataset in skipped or (keep and dataset_id(dataset) not in keep):
             continue
         neuron_id = f"{dataset}/{mat_path.stem}"
+        if (dataset_id(dataset), mat_path.stem) in EXCLUDED_NEURONS:
+            excluded.append(neuron_id)
+            continue
         for rec in load_cascade_file(mat_path):
             dff, rate, orig_rate = resample_recording(rec, fs, sigma_s)
             if len(dff) < 2:
@@ -220,6 +229,7 @@ def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datas
         "holdout_datasets": list(holdout_datasets),
         "datasets": sorted({v["dataset"] for v in neurons.values()}),
         "skipped_datasets": skipped,
+        "excluded_neurons": excluded,
         "n_neurons": {s: sum(split[i] == s for i in ids) for s in SPLITS},
         "n_recordings": len(recordings),
     }

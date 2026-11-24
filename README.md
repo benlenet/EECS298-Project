@@ -31,7 +31,7 @@ All Python commands run from the repository root.
 pip install -r requirements.txt
 ```
 
-1. Get the data (see [data/README.md](data/README.md)), then build the 30 Hz dataset (the `gcamp-cortex` preset, DS10 and DS13 held out as test):
+1. Get the data (see [data/README.md](data/README.md)), then build the 30 Hz dataset (the `gcamp-cortex` preset, DS10 and DS32 held out as test):
 
 ```bash
 python -m data.pipeline

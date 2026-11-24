@@ -29,14 +29,14 @@ Condensed from the research guide (Nov 2, 2026). Each step has an exit check: do
 - Frame rate: every trace resampled to **30 Hz** (`data/pipeline.py: FS_TARGET`).
 - Target: spikes binned at 30 Hz, smoothed with a Gaussian of **σ = 0.2 s** (`SIGMA_S`).
 - Noise bins: CASCADE's noise level, cut at the **terciles** of per-neuron noise; cut-offs saved in `data/processed/meta.json`.
-- Split (decided Nov 23): test is **whole held-out datasets, DS10 (GCaMP6f) and DS13 (GCaMP6s)**, 49 neurons the model never trains on. The other 206 neurons split 70 : 15 (≈ 82 / 18) into train and val by neuron, seed 0 (`HOLDOUT_DATASETS`; `--holdout-datasets none` gives the old random 70 / 15 / 15).
+- Split (decided Nov 23): test is **whole held-out datasets, DS10 (GCaMP6f) and DS32 (GCaMP8s)**, 61 neurons the model never trains on, 21 low / 21 medium / 19 high noise. They were picked as the most even noise bins of any 15–25 % holdout that includes a closed-loop indicator (GCaMP6f/6s) and keeps every GCaMP generation in training. The other 193 neurons split 70 : 15 (≈ 82 / 18) into train and val by neuron, seed 0 (`HOLDOUT_DATASETS`; `--holdout-datasets none` gives the old random 70 / 15 / 15).
 - Target delay (decided Nov 23): the output at frame t is scored against the spike rate at **t − 3 frames (100 ms)**, the internal-model feedback limit in hira2024closedloop (`--target-delay`, default 3). The raw-ΔF/F baseline is scored with the same delay.
 - Accuracy (decided Nov 23): Pearson correlation per neuron, reported as the **median across neurons, per noise bin**. H and the Step 2.5 cell are chosen on **validation**; test is reported once and never used for choices.
 - Headline N (decided Nov 23): N_max is the most neurons whose **end-to-end** frame time (DMA in, kernel, DMA out, host) stays under 33.3 ms. The kernel's state memory (`--n-max`) is sized to the K26's on-chip memory limit, not to a target N. The paper also reports the **maximum frame rate** at each N.
-- Board (decided Nov 23): **Kria Ubuntu** image.
+- Board (decided Nov 23): **Kria Ubuntu** image with **PYNQ** as the host path.
 - Baselines (decided Nov 23): the CPU and Arm baseline is PyTorch with all N neurons batched per frame ([bench/cpu_baseline.py](bench/cpu_baseline.py)). **OASIS** is the causal accuracy and throughput baseline.
 - Noise-specialized switching (former Step 9) was **dropped** Nov 23: the sweep trains general models only.
-- Datasets (decided Nov 23): the **`gcamp-cortex` preset** only (GCaMP6f/6s/7f/8 in mouse cortex, in vivo, excitatory; 255 neurons), the setting of the closed-loop studies in [paper/notes/realtime_use_cases.md](paper/notes/realtime_use_cases.md). It is the pipeline's default. CASCADE's `X-` folders are always skipped.
+- Datasets (decided Nov 23): the **`gcamp-cortex` preset** only (GCaMP6f/6s/7f/8 in mouse cortex, in vivo, excitatory; 255 neurons), the setting of the closed-loop studies in [paper/notes/realtime_use_cases.md](paper/notes/realtime_use_cases.md). It is the pipeline's default. CASCADE's `X-` folders are always skipped, and so is DS32 `jGCaMP8s_472182_7` (`EXCLUDED_NEURONS`): it reaches ΔF/F ≈ 460 and alone moved the input scale from 0.73 to 2.44.
 - Input normalization: one global scale (std of training ΔF/F); the host divides by it before sending samples.
 - Model: input 1 → unidirectional GRU(H) → Linear(H, 1) → ReLU. Parameters: 3H² + 9H + H + 1 (H = 32: 3,393). This is the **baseline and fallback**; Step 2.5 may replace the cell by Nov 23.
 
@@ -116,6 +116,4 @@ Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 
 
 - **Knee rule for H** (proposed Nov 23, pending): the smallest H whose median validation correlation (mean over 3 seeds) is within 0.01 of the best H's in every noise bin.
 - **Fixed-point bar** (proposed Nov 23, pending): the format "passes" if the float → fixed drop in median correlation is under 0.01 in every noise bin, same trained model, same neurons. On a miss, widen weights and activations first (free in DSPs up to the DSP48E2's 18 × 27-bit multiplier), the hidden state last (it sets N), and report N at both widths.
-- **Held-out test is unbalanced across noise bins**: DS10 + DS13 give 37 low / 9 medium / 3 high neurons, so the high-noise test median rests on 3 neurons. Accept and say so, or change the held-out datasets (the high-noise neurons are mostly in DS29–DS32).
-- **One outlier neuron sets the input scale**: DS32 `jGCaMP8s_472182_7` reaches ΔF/F ≈ 460; whether it is in train moves the scale 0.73 ↔ 2.44, and with it the fixed-point input range. Exclude it, or use a robust scale (e.g. a high percentile of |ΔF/F|).
 - No script yet measures float vs. fixed correlation (Step 4); it must apply the run's `target_delay` from `metrics.json`.

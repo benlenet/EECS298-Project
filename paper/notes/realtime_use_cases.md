@@ -41,7 +41,7 @@ For our output delay D: D = 3 frames (100 ms) fits the internal-model limit; D u
 
 ## Decision: which calcium imaging data to use
 
-**Decided Nov 23:** train and test on the `gcamp-cortex` preset in [data/pipeline.py](../../data/pipeline.py), the pipeline's default (`python -m data.pipeline`). Test is the whole of DS10 (GCaMP6f) and DS13 (GCaMP6s), the two indicators of the studies above; the output delay is D = 3 frames (100 ms). It contains GCaMP indicators in mouse cortex, in vivo, excitatory neurons only: the setting of every closed-loop study above.
+**Decided Nov 23:** train and test on the `gcamp-cortex` preset in [data/pipeline.py](../../data/pipeline.py), the pipeline's default (`python -m data.pipeline`). Test is the whole of DS10 (GCaMP6f, the studies' main indicator) and DS32 (GCaMP8s), chosen for even noise bins; the output delay is D = 3 frames (100 ms). It contains GCaMP indicators in mouse cortex, in vivo, excitatory neurons only: the setting of every closed-loop study above.
 
 | Group | CASCADE datasets | Neurons | Median ΔF/F lag behind spikes | In the preset? | Why |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@ For our output delay D: D = 3 frames (100 ms) fits the internal-model limit; D u
 | Interneurons in vivo | DS27, DS33 | 21 | 267–400 ms | No | Few neurons. CASCADE's excitatory models exclude interneurons, and Clancy excluded fast-spiking cells |
 | Spinal cord | DS40, DS41 | 44 | 900–1167 ms | No | No closed-loop use found; longest lags |
 
-Result of the build: 255 neurons (170 train / 36 val / 49 test) in 729 recordings; input scale 0.73. Test noise bins are 37 low / 9 medium / 3 high, because DS10 and DS13 are mostly low-noise; the high-noise bin's test median rests on 3 neurons. One DS32 neuron (`jGCaMP8s_472182_7`) reaches ΔF/F ≈ 460 and alone moves the input scale from 0.73 to 2.44 when it lands in train.
+Result of the build: 254 neurons (159 train / 34 val / 61 test); input scale 0.79. Test noise bins are 21 low / 21 medium / 19 high. DS10 + DS13 was tried first and gave 37 / 9 / 3, because the GCaMP6 datasets are mostly low-noise and the high-noise neurons sit in DS29–DS32. One DS32 neuron (`jGCaMP8s_472182_7`, ΔF/F up to ≈ 460) is excluded: it alone moved the input scale from 0.73 to 2.44.
 
 Consequences:
 
