@@ -64,6 +64,7 @@ void gru_kernel(hls::stream<axis_word> &in, hls::stream<axis_word> &out,
 #pragma HLS ARRAY_PARTITION variable=b_hh dim=1 complete
 #pragma HLS ARRAY_PARTITION variable=w_hh dim=1 complete
 #pragma HLS ARRAY_PARTITION variable=w_hh dim=3 complete
+#pragma HLS BIND_STORAGE variable=w_hh type=ram_1p impl=lutram
 #pragma HLS ARRAY_PARTITION variable=w_out complete
 #pragma HLS ARRAY_PARTITION variable=h_state dim=2 complete
 

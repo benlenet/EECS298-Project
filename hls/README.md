@@ -84,6 +84,7 @@ Earlier estimates on Vitis 2025.1 (not comparable across releases): sequential H
 | Word widths W, I | `--data-fmt`, `--weight-fmt`, `--state-fmt`, `--act-fmt`, `--out-fmt`, `--acc-fmt` on export |
 | Activation LUT size / range | `--lut-size`, `--lut-range` on export |
 | Neurons stored | `--n-max` on export |
+| `w_hh` storage | `BIND_STORAGE` on `w_hh` in `gru_kernel.cpp`: LUTRAM (from `aidan/resource-fit`; keeps H = 64 from spending ~190 BRAMs on weights, see [paper/notes/resource_fit.md](../paper/notes/resource_fit.md)) |
 | Unroll of the H × H product | `COL` loop in the `STEP` pipeline (fully unrolled today: one gate row per cycle) |
 | Clock | `clock=` in `hls_config.cfg` |
 | Rows per cycle | process U gate rows of a neuron per `STEP` iteration (not yet a knob): H / U cycles per neuron, about U times the DSPs |
