@@ -67,7 +67,7 @@ S = T_GRU / T_cell, where T is kernel cycles per frame for N neurons:
 - each cell at its **smallest H that passes the accuracy guardrail** (accuracy-matched, not H-matched; equal-H numbers are reported too),
 - with neurons pipelined back to back, so the per-neuron pipeline depth is paid once per frame, not once per neuron.
 
-The GRU reference is the GRU built under the same method, not the 57 cycles/neuron (Vitis 2025.1 estimate) of the current sequential kernel.
+The GRU reference is the GRU built under the same method: the current interleaved kernel, 16 cycles per neuron at H = 16 (Vitis 2026.2 estimate, Nov 24).
 
 ### Screening methods (cheapest first)
 
@@ -110,7 +110,7 @@ Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 
 | A cell's MAC savings can vanish behind fixed per-neuron work or state-memory ports | Screen with S2's bound model before writing any HLS (Step 2.5) |
 | N may be limited by state memory, not compute | State is N × H × W bits (10,000 × 32 × 16 = 5.1 Mb); size BRAM/URAM early in Step 6 |
 | Throughput alone will not beat the CPU baselines (Nov 23): OASIS handles ≈ 900k neurons per frame on one core, and the PyTorch GRU (H = 16, 8 threads) 100k neurons in 6.2 ms of the 33.3 ms frame (21 ms on one thread), while the K26's on-chip state memory caps the kernel at tens of thousands of neurons | Claim per-frame latency instead (decided Nov 23) |
-| The current kernel is slower per frame than the desktop at 10k neurons: 40 cycles per neuron at H = 16 (Vitis 2025.1 estimate; 57 at H = 32) at 250 MHz is 1.6 ms, against 0.93 ms for PyTorch (H = 16, 8 threads). At the 1,000-neuron reference it is 160 µs kernel-only against 0.28 ms PyTorch end to end, leaving ≈ 120 µs for DMA and the PYNQ host | Step 6 minimizes cycles per neuron: pipeline the NEURON loop and spend DSPs on the H × H products. At the K26's 1,248 DSPs a GRU step (3H² + 4H = 3,200 MACs at H = 32) needs ≈ 3 cycles, ≈ 120 µs per frame at 10k neurons. At the chosen H = 16 a step is 3H² + 4H = 832 MACs, fewer than the DSPs; the H = 16 build uses 71 |
+| The kernel's margin over the desktop depends on DMA and host time. With neurons interleaved (Nov 24) it is 16 cycles per neuron at H = 16 (Vitis 2026.2 estimate; 42 before interleaving): 64 µs kernel-only at the 1,000-neuron reference against 0.28 ms PyTorch end to end, leaving ≈ 215 µs for DMA and the PYNQ host; 0.64 ms at 10k against 0.93 ms | Measure DMA and PYNQ overhead on the board first. If more kernel speed is needed, process several gate rows per cycle: an H = 16 step is 3H² + 4H = 832 MACs and the interleaved build uses 56 of 1,248 DSPs |
 | PYNQ's Python DMA calls can add tens to hundreds of µs per frame, more than the kernel at small N | Time the host's share separately on the board (Step 7); if it dominates, drive the same DMA from C++ on the same image |
 | The output delay already spends the latency budget: D = 3 frames (100 ms) equals hira2024closedloop's 100 ms internal-model limit, and frame readout adds about one more frame | Report total feedback delay = acquisition + D + compute latency; compute latency matters for the claim, but the paper must not imply it alone sets the loop delay |
 | Per-frame DMA overhead can dominate kernel time | Measure kernel-only and end-to-end time separately (Step 7) |
@@ -154,3 +154,4 @@ Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 
   | 10,000 | 0.93 / 1.20 | 2.04 / 3.67 |
   | 100,000 | 6.2 / 8.6 | 21.4 / 32.3 |
 - **Kernel at H = 16** (Nov 24, Vitis 2025.1 HLS estimate, `runs/H16_all_s1` exported with `--neurons 1000`): C-sim bit-exact (0 mismatches, 1,000 neurons × 200 frames); 40 cycles per neuron, estimated Fmax 342 MHz; DSP 71 / BRAM 20 / LUT 9.4k / FF 8.4k. Kernel-only frame time at 250 MHz: 160 µs at 1,000 neurons. Details in [hls/README.md](hls/README.md).
+- **Neurons interleaved** (Nov 24, Vitis 2026.2): one II = 1 pipeline over every (neuron, gate row) pair. 16 cycles per neuron (42 for the sequential kernel on 2026.2), 64 µs kernel-only per frame at 1,000 neurons and 250 MHz; DSP 56 / BRAM 20 / LUT 9.8k / FF 9.3k. Bit-exact in C-sim. HLS flags both versions 0.47 ns over the 4 ns clock target (critical path: `(1 - z) * n` in `gru_row`); post-implementation timing decides.

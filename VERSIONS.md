@@ -15,11 +15,12 @@ Nov 19, 2026: Vivado and Vitis moved from 2025.1 to 2026.2 (released Nov 16, 202
 
 ## Verified so far
 
-Everything below was run on Vitis 2025.1 and has not yet been rerun on 2026.2. Rerun C-sim, synthesis and co-sim on 2026.2 and update these results before using them in the paper.
+Results before Nov 24 were run on Vitis 2025.1. From Nov 24 synthesis runs on 2026.2; C/RTL co-simulation has not yet been rerun on 2026.2.
 
 Base code checked on Windows 11 on Nov 2, 2026 with Vitis 2025.1, Python 3.14.7, PyTorch 2.15.0 (CPU), NumPy 2.5.4, SciPy 1.18.1, matplotlib 3.11.2, MinGW g++.
 
 - `quant/export_hls.py --random-hidden 32`, then C simulation (g++ and `vitis-run --csim`) and C/RTL co-simulation (`vitis-run --cosim`): 0 mismatches vs. the reference.
 - Data pipeline → training → sweep → export → g++ C-sim → CPU baseline, end to end on synthetic files in CASCADE's `.mat` format.
 - `v++ -c --mode hls`: synthesizes at a 4 ns clock (estimated Fmax 342 MHz), ROW loop II = 1, 57 cycles per neuron-step at H = 32 (HLS estimate, not post-implementation).
-- Nov 24, 2026, deployed H = 16 model (`runs/H16_all_s1`), Vitis 2025.1: g++ C-sim at 1,000 neurons × 200 frames, 0 mismatches vs. the reference; synthesis 40 cycles per neuron-step, estimated Fmax 342 MHz. 2026.2 stopped at `part=xck26-sfvc784-2LV-c` with HLS 200-1023 ("not supported ... or does not have an appropriate license"): that machine had no Basic license file yet.
+- Nov 24, 2026, deployed H = 16 model (`runs/H16_all_s1`), Vitis 2025.1: g++ C-sim at 1,000 neurons × 200 frames, 0 mismatches vs. the reference; synthesis 40 cycles per neuron-step, estimated Fmax 342 MHz. A first 2026.2 attempt stopped at `part=xck26-sfvc784-2LV-c` with HLS 200-1023 ("not supported ... or does not have an appropriate license"): before the machine's license was set up.
+- Nov 24, 2026, Vitis 2026.2, same model: sequential kernel 42 cycles per neuron; interleaved kernel (current) 16 cycles per neuron, STEP loop II = 1; both at 3.39 ns estimated, flagged 0.47 ns over the 4 ns target after HLS's 1.08 ns uncertainty. Interleaved kernel g++ C-sim at 1,000 neurons × 200 frames (synthetic traces): 0 mismatches. `tests/test_kernel_csim.py` repeats a small C-sim in the test suite.
