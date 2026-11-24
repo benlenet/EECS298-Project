@@ -22,3 +22,4 @@ Base code checked on Windows 11 on Nov 2, 2026 with Vitis 2025.1, Python 3.14.7,
 - `quant/export_hls.py --random-hidden 32`, then C simulation (g++ and `vitis-run --csim`) and C/RTL co-simulation (`vitis-run --cosim`): 0 mismatches vs. the reference.
 - Data pipeline → training → sweep → export → g++ C-sim → CPU baseline, end to end on synthetic files in CASCADE's `.mat` format.
 - `v++ -c --mode hls`: synthesizes at a 4 ns clock (estimated Fmax 342 MHz), ROW loop II = 1, 57 cycles per neuron-step at H = 32 (HLS estimate, not post-implementation).
+- Nov 24, 2026, deployed H = 16 model (`runs/H16_all_s1`), Vitis 2025.1: g++ C-sim at 1,000 neurons × 200 frames, 0 mismatches vs. the reference; synthesis 40 cycles per neuron-step, estimated Fmax 342 MHz. 2026.2 stopped at `part=xck26-sfvc784-2LV-c` with HLS 200-1023 ("not supported ... or does not have an appropriate license"): that machine had no Basic license file yet.

@@ -51,7 +51,7 @@ DSP (DSP48E2): a dedicated multiply-accumulate block. The K26 has 1,248.
 BRAM / URAM: on-chip memory blocks, about 23.6 Mb in total. Hidden state takes N × H × W bits, so memory, not compute, may cap the number of neurons.
 Interleaving neurons: the kernel processes neuron 1, then 2, and so on through N. One neuron's next step isn't needed until the next frame, so there's no waiting on the recurrence. Cost depends on total MACs, not on the length of the recurrent path.
 II (initiation interval): cycles between starting successive loop iterations. II = 1 means a new iteration starts every cycle.
-Cycles per neuron-step: currently 57 at H = 32 (Vitis 2025.1 estimate; not yet rerun on 2026.2). At 250 MHz the compute could handle about 146k neurons per frame, so the 1,024-neuron state memory is the real limit for now.
+Cycles per neuron-step: currently 40 at the chosen H = 16 (57 at H = 32; Vitis 2025.1 estimates, not yet rerun on 2026.2). At 250 MHz that is 160 µs per frame for 1,000 neurons, and the compute could handle about 208k neurons per frame, so the 1,024-neuron state memory is the real limit for now.
 N_max: the most neurons the design can serve within 33.3 ms.
 Bit-exact reference: a plain C++ model (gru_ref.h) whose output must match the hardware bit for bit. It's the source of truth.
 C-sim / co-sim: C simulation runs the C++ code. C/RTL co-simulation runs the generated hardware description against the same test vectors. "0 mismatches" means the two agree exactly.

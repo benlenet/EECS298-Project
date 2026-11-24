@@ -48,18 +48,18 @@ Without Vitis on the path, C-sim also builds with plain g++ against the Vitis he
 g++ -std=c++14 -O2 -Wno-unknown-pragmas -I<Vitis>/include -Ihls/include -Ihls/generated hls/tb/gru_tb.cpp hls/src/gru_kernel.cpp -o gru_csim && ./gru_csim hls/generated
 ```
 
-## Baseline synthesis (H = 32, random weights, HLS estimates)
+## Baseline synthesis (HLS estimates, Vitis 2025.1)
 
-These numbers are from Vitis 2025.1. Rerun synthesis on 2026.2 (see [VERSIONS.md](../VERSIONS.md)) before comparing new results against them.
+Both runs are on Vitis 2025.1. 2026.2 refuses the K26 part on a machine without the free Basic license (see [VERSIONS.md](../VERSIONS.md)); rerun on 2026.2 once it is installed.
 
-| Metric | Value |
-|---|---|
-| ROW loop | II = 1, depth 15 |
-| Cycles per neuron-step | 57 |
-| Estimated Fmax | 342 MHz (target 250 MHz) |
-| DSP / BRAM / LUT / FF | 135 (10%) / 36 (12%) / 15.4k (13%) / 14.0k (5%) |
+| Metric | H = 32, random weights (Nov 2) | H = 16, deployed model `runs/H16_all_s1` (Nov 24) |
+|---|---|---|
+| ROW loop | II = 1, depth 15 | II = 1, depth 14 |
+| Cycles per neuron-step | 57 | 40 |
+| Estimated Fmax | 342 MHz (target 250 MHz) | 342 MHz (2.92 ns at a 4 ns target) |
+| DSP / BRAM / LUT / FF | 135 (10%) / 36 (12%) / 15.4k (13%) / 14.0k (5%) | 71 (5%) / 20 (6%) / 9.4k (8%) / 8.4k (3%) |
 
-At 250 MHz that is 250e6 × 0.0333 / 57 ≈ 146k neurons per frame in compute, so the 1,024-neuron state memory (`--n-max`), not compute, is the current limit. Use post-implementation numbers from Vivado for the paper.
+At H = 16 and 250 MHz the kernel alone takes 40 × 1,000 / 250 MHz = 160 µs per frame at the 1,000-neuron reference N, against 0.28 ms p50 for the desktop PyTorch GRU end to end; DMA and host time must fit in the difference. Of the 40 cycles, 16 are the ROW loop's iterations and the rest is pipeline fill and per-neuron overhead, which interleaving neurons (Step 6) would hide. Compute alone allows 250e6 × 0.0333 / 40 ≈ 208k neurons per frame, so the 1,024-neuron state memory (`--n-max`) is the current limit. Use post-implementation numbers from Vivado for the paper.
 
 ## Design-space knobs (Step 6)
 
