@@ -1,12 +1,15 @@
-"""Target delay and median scoring in train.train / train.sweep, on a tiny synthetic dataset."""
+"""Target delay, median scoring, neuron weighting and R^2 in train.train / train.sweep, on tiny synthetic data."""
 
 import json
 
 import numpy as np
 import pytest
+import torch
 
+from train.metrics import r2
+from train.model import SpikeRNN
 from train.sweep import main as sweep_main
-from train.train import delay_target, parser, run
+from train.train import delay_target, neuron_weights, parser, predict, run, window_probs
 
 LAG = 3   # frames by which dF/F trails the rate in the synthetic data
 
@@ -68,3 +71,44 @@ def test_sweep_reports_median_per_noise_bin(lagged, tmp_path, monkeypatch):
     assert {c[3] for c in cols} == {"all"}                            # Step 9 dropped: no per-bin training
     assert {c[4] for c in cols} == {"val", "test"}                    # H is chosen on val, test is only reported
     assert {c[5] for c in cols} == {"all", "low", "medium", "high"}
+
+
+def test_neuron_weights_equalize_rate_variance():
+    rng = np.random.default_rng(0)
+    recs = [{"neuron_id": f"n{i}", "rate": rng.standard_normal(500).astype(np.float32) * s}
+            for i, s in enumerate([1.0, 1.0, 2.0, 10.0])]
+    recs.append({"neuron_id": "n3", "rate": rng.standard_normal(500).astype(np.float32) * 10.0})
+    w = neuron_weights(recs)
+    assert w[3] == w[4]                                 # one weight per neuron, not per recording
+    assert w[3] < w[2] < w[0]                           # louder neurons weigh less
+    assert w[3] == pytest.approx(w[0] / 100, rel=0.3)   # 1 / variance
+
+
+def test_window_probs_by_neuron_gives_each_neuron_equal_share():
+    recs = [{"neuron_id": "a", "dff": np.zeros(1000)}, {"neuron_id": "a", "dff": np.zeros(3000)},
+            {"neuron_id": "b", "dff": np.zeros(500)}]
+    p = window_probs(recs, 100, by="neuron")
+    assert p[0] + p[1] == pytest.approx(0.5) and p[2] == pytest.approx(0.5)
+    assert p[1] > p[0]                                  # within a neuron, by length
+    assert window_probs(recs, 100)[1] > 0.6             # by length, neuron a dominates
+
+
+def test_chunked_predict_matches_one_pass():
+    torch.manual_seed(0)
+    model = SpikeRNN(8).eval()
+    dff = np.random.default_rng(0).standard_normal(1000).astype(np.float32)
+    whole = predict(model, dff, 1.0, torch.device("cpu"), chunk=10**6)
+    np.testing.assert_allclose(predict(model, dff, 1.0, torch.device("cpu"), chunk=97), whole, atol=1e-5)
+
+
+def test_r2_is_one_for_exact_and_zero_for_the_mean():
+    t = np.array([1.0, 3.0, 2.0, 5.0])
+    assert r2(t, t) == pytest.approx(1.0)
+    assert r2(np.full(4, t.mean()), t) == pytest.approx(0.0)
+    assert r2(2 * t, t) < 0.5                           # correlation 1, wrong scale
+
+
+def test_neuron_weighted_run_reports_r2(lagged, tmp_path):
+    m = run(tiny(lagged, tmp_path, "--loss", "nmse", "--sample", "neuron"))
+    assert m["config"]["name"] == "H4_all_s0_nmse_byneuron"
+    assert {"r2", "r2_low", "r2_medium", "r2_high"} <= set(m["val"])
