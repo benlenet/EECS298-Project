@@ -6,12 +6,15 @@
     python -m train.train --freeze-recurrent                # RGRU ablation: recurrent weights stay random
     python -m train.train --target-delay 0                  # score output t against the rate at t, not t - 3
     python -m train.train --hidden 16 --loss nmse --sample neuron   # every neuron counts about equally
+    python -m train.train --hidden 16 --aug-noise 0,9 --val-noise 0,2,4,6,8   # CASCADE-style noise training
 
 Writes runs/<name>/: model.pt, weights.npz (for quant/export_hls.py), metrics.json, log.csv.
 Every model is evaluated on every noise bin. The output at frame t is scored against the
 spike rate at frame t - D (--target-delay, default 3 frames = 100 ms at 30 Hz): dF/F trails
 the spikes, so a causal model is allowed a fixed delay. The raw-dF/F baseline gets the same D.
 Accuracy is the median correlation across neurons; R^2 is reported next to it (r2, r2_<bin>).
+metrics.json also scores val and test with noise added to fixed levels (--eval-noise; val_noise,
+test_noise), since CASCADE's recordings are cleaner than typical population imaging.
 """
 
 import argparse
@@ -26,6 +29,7 @@ import torch
 from data.pipeline import NOISE_BINS, SPLITS, load_processed
 from train.metrics import r2_score, score
 from train.model import CELLS, SpikeRNN
+from train.noise import add_noise, noisy_copy
 
 
 def delay_target(rate, d):
@@ -119,6 +123,14 @@ def evaluate(model, recs, scale, warmup, device):
     return out
 
 
+def parse_noise_range(s):
+    """--aug-noise: "" (off), "4" (fixed target, a noise specialist) or "0,9" (uniform per window)."""
+    if not s:
+        return None
+    v = [float(x) for x in s.split(",")]
+    return (v[0], v[0]) if len(v) == 1 else (v[0], v[1])
+
+
 def run_name(args):
     """runs/<name>: GRU runs keep the Step 3 names (H32_all_s0); other cells get a prefix."""
     if args.name:
@@ -135,6 +147,9 @@ def run_name(args):
         base += f"_{args.loss}"
     if getattr(args, "sample", "length") != "length":
         base += f"_by{args.sample}"
+    aug = parse_noise_range(getattr(args, "aug_noise", ""))
+    if aug:
+        base += f"_nu{aug[0]:g}" if aug[0] == aug[1] else f"_aug{aug[0]:g}-{aug[1]:g}"
     return base if prefix == "gru" else f"{prefix}_{base}"
 
 
@@ -155,8 +170,13 @@ def run(args):
     train_recs = split["train"]
     if args.noise_bin != "all":
         train_recs = [r for r in train_recs if r["noise_bin"] == args.noise_bin]
+    aug = parse_noise_range(args.aug_noise)
+    if aug and args.exclude_noisier:   # CASCADE's rule: a trace noisier than the target cannot be brought to it
+        train_recs = [r for r in train_recs if r["noise_level"] <= aug[1]]
     if not train_recs:
         raise SystemExit("no training recordings longer than one window")
+    val_levels = [float(v) for v in args.val_noise.split(",")]
+    val_sets = {nu: noisy_copy(split["val"], nu) for nu in val_levels}
     probs = window_probs(train_recs, window, args.sample)
     weights = neuron_weights(train_recs) if args.loss == "nmse" else np.ones(len(train_recs), dtype=np.float32)
 
@@ -174,6 +194,9 @@ def run(args):
         t0, losses = time.time(), []
         for _ in range(args.steps_per_epoch):
             x, y, idx = sample_windows(train_recs, args.batch, window, rng, probs)
+            if aug:
+                nu_now = np.array([train_recs[i]["noise_level"] for i in idx])
+                x = add_noise(x, nu_now, rng.uniform(aug[0], aug[1], size=len(idx)), rng)
             x = torch.from_numpy(x / scale).to(device)
             y = torch.from_numpy(y).to(device)
             w = torch.from_numpy(weights[idx]).to(device).unsqueeze(1)
@@ -186,7 +209,9 @@ def run(args):
                 torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
             opt.step()
             losses.append(loss.item())
-        val = evaluate(model, split["val"], scale, args.warmup, device)["all"]["median"]
+        # Early stopping on the median validation correlation, averaged over the --val-noise levels.
+        val = float(np.mean([evaluate(model, val_sets[nu], scale, args.warmup, device)["all"]["median"]
+                             for nu in val_levels]))
         log.append({"epoch": epoch, "train_mse": float(np.mean(losses)), "val_corr": val, "sec": time.time() - t0})
         print(f"epoch {epoch:3d}  mse {log[-1]['train_mse']:.4f}  val corr {val:.4f}")
         score = val if np.isfinite(val) else -np.inf   # NaN when every prediction is constant
@@ -205,6 +230,9 @@ def run(args):
         "val": evaluate(model, split["val"], scale, args.warmup, device),
         "test": evaluate(model, split["test"], scale, args.warmup, device),
     }
+    for s in ("val", "test"):
+        metrics[f"{s}_noise"] = {str(nu): evaluate(model, noisy_copy(split[s], nu), scale, args.warmup, device)
+                                 for nu in (float(v) for v in args.eval_noise.split(",") if v) if split[s]}
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
     with open(out_dir / "log.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(log[0]))
@@ -244,6 +272,13 @@ def parser():
                    help="draw training windows in proportion to recording length, or equally per neuron")
     p.add_argument("--grad-clip", type=float, default=0.0, help="clip the gradient norm to this value (0: off)")
     p.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    p.add_argument("--aug-noise", default="",
+                   help="CASCADE-style noise on training windows (train/noise.py): target level 'nu' or range 'lo,hi'")
+    p.add_argument("--exclude-noisier", action="store_true",
+                   help="drop training recordings noisier than the top --aug-noise level (CASCADE's rule for specialists)")
+    p.add_argument("--val-noise", default="0", help="noise levels of the validation copies early stopping averages over")
+    p.add_argument("--eval-noise", default="0,2,4,6,8",
+                   help="noise levels reported in metrics.json (val_noise, test_noise); '' for none")
     p.add_argument("--batch", type=int, default=64)
     p.add_argument("--steps-per-epoch", type=int, default=200)
     p.add_argument("--epochs", type=int, default=100)

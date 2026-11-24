@@ -112,3 +112,10 @@ def test_neuron_weighted_run_reports_r2(lagged, tmp_path):
     m = run(tiny(lagged, tmp_path, "--loss", "nmse", "--sample", "neuron"))
     assert m["config"]["name"] == "H4_all_s0_nmse_byneuron"
     assert {"r2", "r2_low", "r2_medium", "r2_high"} <= set(m["val"])
+
+
+def test_noise_training_runs_and_reports_noisy_scores(lagged, tmp_path):
+    m = run(tiny(lagged, tmp_path, "--aug-noise", "0,6", "--val-noise", "0,4", "--eval-noise", "0,4"))
+    assert m["config"]["name"] == "H4_all_s0_aug0-6"
+    assert set(m["val_noise"]) == set(m["test_noise"]) == {"0.0", "4.0"}
+    assert m["val_noise"]["0.0"]["all"] == m["val"]["all"]           # level 0 is the clean set
