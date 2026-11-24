@@ -122,3 +122,27 @@ Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 
 - **Fixed-point pass rule** ([quant/accuracy.py](quant/accuracy.py)): a format passes if the float → fixed drop in median validation correlation is under 0.01 in every noise bin, same trained model, same neurons, measured on the bit-exact C++ reference. On a miss, widen in this order: weights to 18 bits, then data, activations and output by 2 bits (both free in DSPs: the DSP48E2 multiplies 18 × 27), then the hidden state by 2, then 4 (it sets N; report N at both widths). Test drops are reported, never used to choose.
 - **OASIS** ([bench/oasis_baseline.py](bench/oasis_baseline.py)): online AR(1) OASIS in NumPy (the `oasis-deconv` package is source-only), read causally with the same delay and Gaussian as the target, one decay time and s_min for all neurons chosen on validation. Its spikes match the official `oasis-deconv` 0.3.2 to machine precision (tested). First run (Nov 23, D = 3): τ = 2.0 s, s_min = 0; test median 0.843 (low 0.702 / medium 0.857 / high 0.854) against 0.764 for raw ΔF/F.
 - **OASIS throughput** ([bench/oasis_throughput.py](bench/oasis_throughput.py), official compiled package): 0.037 µs per neuron-frame (f64; 0.034 f32) on one desktop core, amortized over whole-trace calls: an upper bound of ≈ 900,000 neurons per 33.3 ms frame. Log: [bench/results/oasis_throughput.csv](bench/results/oasis_throughput.csv).
+
+## Results
+
+- **Step 3 sweep** (Nov 24; GRU trained on all bins, D = 3, 3 seeds; `runs/sweep_results.csv`). Median correlation, mean over seeds (± seed std):
+
+  | H | val all | val low | val medium | val high | test all |
+  |---|---|---|---|---|---|
+  | 8 | 0.784 ± 0.005 | 0.706 ± 0.021 | 0.809 ± 0.008 | 0.852 ± 0.007 | 0.844 |
+  | **16** | **0.795 ± 0.008** | **0.725 ± 0.012** | **0.824 ± 0.002** | **0.866 ± 0.001** | **0.848** |
+  | 32 | 0.793 ± 0.005 | 0.719 ± 0.010 | 0.829 ± 0.004 | 0.869 ± 0.001 | 0.857 |
+  | 64 | 0.797 ± 0.001 | 0.719 ± 0.005 | 0.827 ± 0.003 | 0.865 ± 0.003 | 0.858 |
+
+  Knee rule: **H = 16** (best is H = 16 in low, H = 32 in medium and high, all within 0.01; not still climbing). Deployed seed: s1, the best validation median of the three (`runs/H16_all_s1`).
+- **GRU H = 16 vs baselines** (seed mean, median correlation per bin):
+
+  | | val low | val medium | val high | test low | test medium | test high |
+  |---|---|---|---|---|---|---|
+  | GRU H = 16 | 0.725 | 0.824 | 0.866 | 0.824 | 0.852 | 0.862 |
+  | OASIS | 0.689 | 0.758 | 0.810 | 0.702 | 0.857 | 0.854 |
+  | raw ΔF/F | 0.527 | 0.673 | 0.763 | 0.689 | 0.765 | 0.805 |
+
+  The GRU beats OASIS in every validation bin and in the low and high test bins. It ties OASIS on test medium (−0.005, within seed spread).
+- **Fixed point** (Step 4, `runs/H16_all_s1/fixed_accuracy.csv`): the default 16-bit formats (data 16,6; weight 16,4; state 16,2; act 16,2; out 16,8; acc 32,12) pass at the first ladder step. Validation drop ≤ 0.0006 in every bin; test drop ≤ 0.0004.
+- **Follow-up:** the CPU latency bar above and the risk rows were timed at H = 32. Re-time them at H = 16 so the baselines run the same model as the kernel.
