@@ -42,10 +42,10 @@ v++ -c --mode hls --config hls/hls_config.cfg --work_dir hls/build
 vitis-run --mode hls --cosim --config hls/hls_config.cfg --work_dir hls/build
 ```
 
-Without Vitis on the path, C-sim also builds with plain g++ against the Vitis headers:
+Without Vitis on the path, C-sim also builds with plain g++ against the Vitis headers. Vitis ships one: `<install>/2026.2/tps/mingw/10.0.0/win64.o/nt/bin/g++.exe` on Windows (put it on `PATH` and `tests/test_kernel_csim.py` and `tests/test_quant_accuracy.py` run too). Use C++17; the 2026.2 `ap_axi_sdata.h` uses `if constexpr`.
 
 ```bash
-g++ -std=c++14 -O2 -Wno-unknown-pragmas -I<Vitis>/include -Ihls/include -Ihls/generated hls/tb/gru_tb.cpp hls/src/gru_kernel.cpp -o gru_csim && ./gru_csim hls/generated
+g++ -std=c++17 -O2 -Wno-unknown-pragmas -I<Vitis>/include -Ihls/include -Ihls/generated hls/tb/gru_tb.cpp hls/src/gru_kernel.cpp -o gru_csim && ./gru_csim hls/generated
 ```
 
 ## Synthesis (HLS estimates)
