@@ -3,7 +3,7 @@ Hardware Accelerator Project for UCI's EECS298 Class.
 
 **GRU-Based FPGA Acceleration for Calcium-Imaging Spike Inference**: Aidan Fernandez, Areeb Sheik, Ben Le, Yue Yu.
 
-A compact causal GRU reads one ΔF/F sample per neuron per imaging frame and outputs that neuron's spike rate. A fixed-point HLS kernel on the AMD Kria KR260 interleaves many neurons, keeping every neuron's hidden state and all weights on chip. The research question: can it serve **[X] neurons in real time at 30 Hz** with a correlation of **[Y]** against ground truth, faster than the same model on a desktop CPU and on the board's Arm cores?
+A compact causal GRU reads one ΔF/F sample per neuron per imaging frame and outputs that neuron's spike rate. A fixed-point HLS kernel on the AMD Kria KR260 interleaves many neurons, keeping every neuron's hidden state and all weights on chip. The research question: can it return every neuron's spike rate within **[L] µs of each frame** (p99, end to end, at N neurons), with a correlation of **[Y]** against ground truth: lower latency than the same model on a desktop CPU and on the board's Arm cores, and more accurate than OASIS at the same output delay?
 
 The step-by-step plan, exit checks and owners are in [ROADMAP.md](ROADMAP.md). Tool versions are pinned in [VERSIONS.md](VERSIONS.md).
 

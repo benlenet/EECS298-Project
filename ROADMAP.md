@@ -6,7 +6,7 @@ Condensed from the research guide (Nov 2, 2026). Each step has an exit check: do
 |---|---|---|
 | A compact causal GRU predicts spike rates well | Pearson correlation vs. ground truth on held-out neurons, per noise bin | 2–3 |
 | Fixed-point HLS keeps that accuracy | Float → fixed correlation drop; bit-exact C-sim / co-sim / board vs. reference | 4–5 |
-| The kernel serves [X] neurons in real time | Neurons per 33.3 ms frame, latency per step, resources, speed-up vs. CPU and Arm | 6–8 |
+| The board returns every rate [L] µs after each frame, lower than CPU and Arm | Per-frame latency (p50 / p99, end to end and kernel only) vs. N, against the desktop GRU, the Arm GRU and OASIS at the same N; resources | 6–8 |
 
 ## Steps
 
@@ -19,9 +19,9 @@ Condensed from the research guide (Nov 2, 2026). Each step has an exit check: do
 | 3 | Float GRU + sweep H ∈ {8, 16, 32, 64} | 6 | Aidan | Yue | [train/](train/) | H × noise-bin table of median correlation (3 seeds, mean ± std); H chosen on validation by the knee rule (`python -m train.knee`) |
 | 4 | Quantize + bit-exact reference | 6–7 | Yue / Aidan | Ben | [quant/](quant/), [hls/include/gru_ref.h](hls/include/gru_ref.h) | Format → correlation table, including 3-segment PWL activations and weights narrower than activations (e.g. 10-bit); float vs. fixed drop on the bit-exact reference under the pass rule (`python -m quant.accuracy --ladder`; hypothesis: 16-bit + LUTs passes) |
 | 5 | HLS kernel | 7 | Ben | Yue | [hls/](hls/) | Zero co-sim mismatches on all test neurons; synthesis report with latency per frame and II |
-| 6 | Design space | 7–8 | Ben | Yue | [hls/](hls/) | Pareto plot of N_max vs. DSPs (colored by W) from post-implementation numbers; one chosen design |
-| 7 | KR260 integration | 8 | Areeb | Ben | [hw/](hw/), [host/](host/) | Board outputs bit-exact; end-to-end frame time < 33.3 ms at the chosen N |
-| 8 | CPU / Arm baselines | 8 | Areeb | Ben | [bench/](bench/) | [X] and [Y] filled in, each traceable to a script and a log; OASIS accuracy on the same test neurons (`python -m bench.oasis_baseline`) and CPU throughput |
+| 6 | Design space | 7–8 | Ben | Yue | [hls/](hls/) | Pareto plot of per-frame latency at the reference N vs. DSPs (colored by W) from post-implementation numbers; one chosen design |
+| 7 | KR260 integration | 8 | Areeb | Ben | [hw/](hw/), [host/](host/) | Board outputs bit-exact; per-frame latency p50 / p99 vs. N, end to end and kernel only, logged |
+| 8 | CPU / Arm baselines | 8 | Areeb | Ben | [bench/](bench/) | [L] and [Y] filled in, each traceable to a script and a log; OASIS accuracy on the same test neurons (`python -m bench.oasis_baseline`) and CPU throughput |
 | 10 | Paper + slides | 9–10 | All | Areeb (slides) | [paper/](paper/) | Two rehearsals |
 
 ## Fixed choices (change only with a note here)
@@ -32,7 +32,7 @@ Condensed from the research guide (Nov 2, 2026). Each step has an exit check: do
 - Split (decided Nov 23): test is **whole held-out datasets, DS10 (GCaMP6f) and DS32 (GCaMP8s)**, 61 neurons the model never trains on, 21 low / 21 medium / 19 high noise. They were picked as the most even noise bins of any 15–25 % holdout that includes a closed-loop indicator (GCaMP6f/6s) and keeps every GCaMP generation in training. The other 193 neurons split 70 : 15 (≈ 82 / 18) into train and val by neuron, seed 0 (`HOLDOUT_DATASETS`; `--holdout-datasets none` gives the old random 70 / 15 / 15).
 - Target delay (decided Nov 23): the output at frame t is scored against the spike rate at **t − 3 frames (100 ms)**, the internal-model feedback limit in hira2024closedloop (`--target-delay`, default 3). The raw-ΔF/F baseline is scored with the same delay.
 - Accuracy (decided Nov 23): Pearson correlation per neuron, reported as the **median across neurons, per noise bin**. H and the Step 2.5 cell are chosen on **validation**; test is reported once and never used for choices.
-- Headline N (decided Nov 23): N_max is the most neurons whose **end-to-end** frame time (DMA in, kernel, DMA out, host) stays under 33.3 ms. The kernel's state memory (`--n-max`) is sized to the K26's on-chip memory limit, not to a target N. The paper also reports the **maximum frame rate** at each N.
+- Headline metric (decided Nov 23, revised the same day): **per-frame latency** comes first. Latency is the time from the frame's last ΔF/F sample being ready on the host to every neuron's rate being back in host memory (DMA in, kernel, DMA out, host), reported as p50 and p99 over frames, against N, with kernel-only latency beside it. Every baseline is timed the same way at the same N. Still reported: N_max (most neurons whose end-to-end time stays under 33.3 ms) and the maximum frame rate at each N. The kernel's state memory (`--n-max`) is sized to the K26's on-chip memory limit.
 - Board (decided Nov 23): **Kria Ubuntu** image with **PYNQ** as the host path.
 - Baselines (decided Nov 23): the CPU and Arm baseline is PyTorch with all N neurons batched per frame ([bench/cpu_baseline.py](bench/cpu_baseline.py)). **OASIS** is the causal accuracy and throughput baseline.
 - Noise-specialized switching (former Step 9) was **dropped** Nov 23: the sweep trains general models only.
@@ -109,7 +109,10 @@ Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 
 | CASCADE's window includes future frames; our GRU is causal | Report CASCADE's number as context, compare against a causal baseline |
 | A cell's MAC savings can vanish behind fixed per-neuron work or state-memory ports | Screen with S2's bound model before writing any HLS (Step 2.5) |
 | N may be limited by state memory, not compute | State is N × H × W bits (10,000 × 32 × 16 = 5.1 Mb); size BRAM/URAM early in Step 6 |
-| Throughput alone will not beat the CPU baselines (Nov 23): OASIS handles ≈ 900k neurons per frame on one core, and the PyTorch GRU (H = 32, 8 threads) 100k neurons in 12 ms of the 33.3 ms frame, while the K26's on-chip state memory caps the kernel at tens of thousands of neurons | Decide the claim before Step 6: accuracy over OASIS at a fixed delay, plus per-frame latency and energy per neuron-frame against the desktop and Arm baselines, rather than raw neuron count |
+| Throughput alone will not beat the CPU baselines (Nov 23): OASIS handles ≈ 900k neurons per frame on one core, and the PyTorch GRU (H = 32, 8 threads) 100k neurons in 12 ms of the 33.3 ms frame, while the K26's on-chip state memory caps the kernel at tens of thousands of neurons | Claim per-frame latency instead (decided Nov 23) |
+| The current kernel is slower per frame than the desktop at 10k neurons: 57 cycles per neuron (Vitis 2025.1 estimate) at 250 MHz is 2.3 ms, against 0.99 ms for PyTorch (H = 32, 8 threads) | Step 6 minimizes cycles per neuron: pipeline the NEURON loop and spend DSPs on the H × H products. At the K26's 1,248 DSPs a GRU step (3H² + 4H = 3,200 MACs at H = 32) needs ≈ 3 cycles, ≈ 120 µs per frame at 10k neurons |
+| PYNQ's Python DMA calls can add tens to hundreds of µs per frame, more than the kernel at small N | Time the host's share separately on the board (Step 7); if it dominates, drive the same DMA from C++ on the same image |
+| The output delay already spends the latency budget: D = 3 frames (100 ms) equals hira2024closedloop's 100 ms internal-model limit, and frame readout adds about one more frame | Report total feedback delay = acquisition + D + compute latency; compute latency matters for the claim, but the paper must not imply it alone sets the loop delay |
 | Per-frame DMA overhead can dominate kernel time | Measure kernel-only and end-to-end time separately (Step 7) |
 | Week 8 is overloaded | Step 9 dropped Nov 23; HLS starts on random weights in Week 6 |
 
