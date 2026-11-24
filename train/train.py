@@ -22,8 +22,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from data.pipeline import NOISE_BINS, load_processed
-from train.metrics import pearson, per_neuron, summarize
+from data.pipeline import NOISE_BINS, SPLITS, load_processed
+from train.metrics import score
 from train.model import CELLS, SpikeRNN
 
 
@@ -32,6 +32,15 @@ def delay_target(rate, d):
     if d == 0:
         return rate
     return np.concatenate([np.zeros(d, dtype=rate.dtype), rate[:-d]])
+
+
+def load_scored(data, target_delay, min_len):
+    """Recordings per split as training and every later accuracy check score them: target
+    delayed by target_delay frames, recordings of min_len frames or fewer left out."""
+    recs, meta = load_processed(data)
+    for r in recs:
+        r["rate"] = delay_target(r["rate"], target_delay)
+    return {s: [r for r in recs if r["split"] == s and len(r["dff"]) > min_len] for s in SPLITS}, meta
 
 
 def sample_windows(recs, n, length, rng):
@@ -59,18 +68,11 @@ def predict(model, dff, scale, device):
 def evaluate(model, recs, scale, warmup, device):
     """Pearson correlation per neuron, overall and per noise bin, plus the raw-dF/F baseline."""
     model.eval()
-    corr, base = [], []
-    for r in recs:
-        pred = predict(model, r["dff"], scale, device)
-        corr.append(pearson(pred[warmup:], r["rate"][warmup:]))
-        base.append(pearson(r["dff"][warmup:], r["rate"][warmup:]))
-    ids = [r["neuron_id"] for r in recs]
-    bins = {r["neuron_id"]: r["noise_bin"] for r in recs}
-    model_n, base_n = per_neuron(corr, ids), per_neuron(base, ids)
-    out = {"all": summarize(model_n.values()), "raw_dff_baseline": summarize(base_n.values())}
+    out = score([predict(model, r["dff"], scale, device) for r in recs], recs, warmup)
+    base = score([r["dff"] for r in recs], recs, warmup)
+    out["raw_dff_baseline"] = base["all"]
     for b in NOISE_BINS:
-        out[b] = summarize(v for k, v in model_n.items() if bins[k] == b)
-        out[f"raw_dff_baseline_{b}"] = summarize(v for k, v in base_n.items() if bins[k] == b)
+        out[f"raw_dff_baseline_{b}"] = base[b]
     return out
 
 
@@ -94,12 +96,9 @@ def run(args):
 
     if not 0 <= args.target_delay <= args.warmup:
         raise SystemExit("--target-delay must be between 0 and --warmup, so the zero-padded frames are never scored")
-    recs, meta = load_processed(args.data)
-    for r in recs:
-        r["rate"] = delay_target(r["rate"], args.target_delay)
-    scale = meta["input_scale"]
     window = args.warmup + args.length
-    split = {s: [r for r in recs if r["split"] == s and len(r["dff"]) > window] for s in ("train", "val", "test")}
+    split, meta = load_scored(args.data, args.target_delay, window)
+    scale = meta["input_scale"]
     train_recs = split["train"]
     if args.noise_bin != "all":
         train_recs = [r for r in train_recs if r["noise_bin"] == args.noise_bin]

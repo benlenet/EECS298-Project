@@ -12,13 +12,13 @@ The step-by-step plan, exit checks and owners are in [ROADMAP.md](ROADMAP.md). T
 | Folder | Step | What it holds |
 |---|---|---|
 | [data/](data/) | 2 | CASCADE ground truth → 30 Hz (ΔF/F, spike rate) sequences, noise bins, split by neuron |
-| [train/](train/) | 2.5, 3 | `SpikeRNN` with every candidate cell (`--cell`), training with early stopping and a 3-frame target delay, cell × H × seed sweep scored per noise bin |
+| [train/](train/) | 2.5, 3 | `SpikeRNN` with every candidate cell (`--cell`), training with early stopping and a 3-frame target delay, cell × H × seed sweep scored per noise bin, knee rule for H (`train.knee`) |
 | [screen/](screen/) | 2.5 | Cost model: op counts (S1) and cycle bounds (S2) → predicted HLS speed-up of each cell over the GRU |
-| [quant/](quant/) | 4 | Float NumPy reference per cell, range profiling, `ap_fixed` emulation, export of weights, LUTs and test vectors for HLS |
+| [quant/](quant/) | 4 | Float NumPy reference per cell, range profiling, `ap_fixed` emulation, export of weights, LUTs and test vectors for HLS, float → fixed accuracy on the bit-exact reference (`quant.accuracy`) |
 | [hls/](hls/) | 5–6 | HLS kernel, bit-exact C++ reference, testbench, Vitis HLS config |
 | [hw/](hw/) | 7 | Vivado block design for the KR260 (Zynq MPSoC + AXI DMA + kernel) |
 | [host/](host/) | 7 | PYNQ host code on the Arm cores: load weights, stream frames, verify, time |
-| [bench/](bench/) | 8 | CPU / Arm software baselines and benchmark logs |
+| [bench/](bench/) | 8 | CPU / Arm software baselines, OASIS accuracy baseline (`bench.oasis_baseline`), benchmark logs |
 | [paper/](paper/) | 10 | Bibliography and notes for the Overleaf paper |
 | [tests/](tests/) | — | `python -m pytest`: cells, NumPy references vs. PyTorch, cost model, CLI wiring |
 | [submissions/](submissions/) | — | Links to submitted assignments |
@@ -65,8 +65,8 @@ vitis-run --mode hls --csim --config hls/hls_config.cfg --work_dir hls/build
 
 | Piece | State |
 |---|---|
-| Data pipeline, training, sweep | Pipeline run on the real CASCADE data (35 datasets, 515 neurons: 360 / 77 / 78); Step 2 plot made. Training smoke-tested on it (~28 s per epoch at H = 32 on CPU); sweep not yet run |
+| Data pipeline, training, sweep | Pipeline run on the `gcamp-cortex` preset (254 neurons: 159 / 34 / 61, test = DS10 + DS32); Step 2 plot made. Training smoke-tested (~28 s per epoch at H = 32 on CPU); sweep not yet run |
 | Step 2.5 cells + cost model | All five cells train, export and match their NumPy references (`python -m pytest`); S1–S2 cost model written; S3 HLS micro-kernels not started |
 | Export + HLS kernel + bit-exact reference | C-sim and C/RTL co-sim pass (0 mismatches) with random H = 32 weights; synthesizes for `xck26-sfvc784-2LV-c` |
 | Vivado block design, PYNQ host | Host skeleton only; block design not started |
-| CPU baseline | PyTorch frame-by-frame benchmark written; C++ baseline not started |
+| Baselines | PyTorch frame-by-frame CPU benchmark written; OASIS accuracy run (test median 0.843 at D = 3); OASIS throughput not measured |

@@ -16,12 +16,12 @@ Condensed from the research guide (Nov 2, 2026). Each step has an exit check: do
 | 1 | Literature + bibliography | 5 | Aidan | All | [paper/](paper/) | Paper compiles with every citation resolved; one notes page per paper |
 | 2 | Data pipeline | 5–6 | Aidan | Ben | [data/](data/) | Plot of 3 test neurons (one per noise bin); `manifest.csv` with every neuron's split |
 | 2.5 | Architecture selection (side track) | 7 | — | — | [below](#step-25-architecture-selection) | Speed-up table for every cell; smallest passing H per cell; one cell chosen for HLS by Mon Nov 30 under the winner rule |
-| 3 | Float GRU + sweep H ∈ {8, 16, 32, 64} | 6 | Aidan | Yue | [train/](train/) | H × noise-bin table of median correlation (3 seeds, mean ± std); H chosen on validation by the knee rule |
-| 4 | Quantize + bit-exact reference | 6–7 | Yue / Aidan | Ben | [quant/](quant/), [hls/include/gru_ref.h](hls/include/gru_ref.h) | Format → correlation table, including 3-segment PWL activations and weights narrower than activations (e.g. 10-bit); float vs. fixed drop (hypothesis: 16-bit + LUTs loses < 0.01) |
+| 3 | Float GRU + sweep H ∈ {8, 16, 32, 64} | 6 | Aidan | Yue | [train/](train/) | H × noise-bin table of median correlation (3 seeds, mean ± std); H chosen on validation by the knee rule (`python -m train.knee`) |
+| 4 | Quantize + bit-exact reference | 6–7 | Yue / Aidan | Ben | [quant/](quant/), [hls/include/gru_ref.h](hls/include/gru_ref.h) | Format → correlation table, including 3-segment PWL activations and weights narrower than activations (e.g. 10-bit); float vs. fixed drop on the bit-exact reference under the pass rule (`python -m quant.accuracy --ladder`; hypothesis: 16-bit + LUTs passes) |
 | 5 | HLS kernel | 7 | Ben | Yue | [hls/](hls/) | Zero co-sim mismatches on all test neurons; synthesis report with latency per frame and II |
 | 6 | Design space | 7–8 | Ben | Yue | [hls/](hls/) | Pareto plot of N_max vs. DSPs (colored by W) from post-implementation numbers; one chosen design |
 | 7 | KR260 integration | 8 | Areeb | Ben | [hw/](hw/), [host/](host/) | Board outputs bit-exact; end-to-end frame time < 33.3 ms at the chosen N |
-| 8 | CPU / Arm baselines | 8 | Areeb | Ben | [bench/](bench/) | [X] and [Y] filled in, each traceable to a script and a log; OASIS accuracy and CPU throughput on the same test neurons |
+| 8 | CPU / Arm baselines | 8 | Areeb | Ben | [bench/](bench/) | [X] and [Y] filled in, each traceable to a script and a log; OASIS accuracy on the same test neurons (`python -m bench.oasis_baseline`) and CPU throughput |
 | 10 | Paper + slides | 9–10 | All | Areeb (slides) | [paper/](paper/) | Two rehearsals |
 
 ## Fixed choices (change only with a note here)
@@ -79,7 +79,7 @@ The GRU reference is the GRU built under the same method, not the 57 cycles/neur
 | S4 | Unroll / DSP sweep on the S3 micro-kernels | Cycles-vs-DSP curve per cell; S read at the GRU's DSP count and at the full-device budget | ~1 hour per cell | Top 2 |
 | S5 | Accuracy-matched re-rank: float training per cell (matched state bits, 3 seeds, per noise bin) gives each cell's smallest passing H; recompute S at that H | The decisive number. MACs grow with H², but with the GRU's 3 LUT ports small cells become lookup-bound, so S grows only linearly as H shrinks unless tables are replicated | Training time | Every cell still in the running |
 
-Code: S1–S2 are `python -m screen.cost_model` (add `--cell-hidden miru=16 ...` for S5); training per cell is `python -m train.sweep --cells ... --match-state`.
+Code: S1–S2 are `python -m screen.cost_model` (add `--cell-hidden miru=16 ...` for S5); training per cell is `python -m train.sweep --cells ... --match-state`; each cell's smallest passing H (winner rule 1) is `python -m train.knee`.
 
 Rejected as screens: CPU/PyTorch timing (does not predict HLS cycles); hls4ml (supports GRU/LSTM, not the custom cells; usable only as a GRU cross-check).
 
@@ -112,8 +112,8 @@ Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 
 | Per-frame DMA overhead can dominate kernel time | Measure kernel-only and end-to-end time separately (Step 7) |
 | Week 8 is overloaded | Step 9 dropped Nov 23; HLS starts on random weights in Week 6 |
 
-## Open decisions
+## Decision rules (confirmed Nov 23, before any results)
 
-- **Knee rule for H** (proposed Nov 23, pending): the smallest H whose median validation correlation (mean over 3 seeds) is within 0.01 of the best H's in every noise bin.
-- **Fixed-point bar** (proposed Nov 23, pending): the format "passes" if the float → fixed drop in median correlation is under 0.01 in every noise bin, same trained model, same neurons. On a miss, widen weights and activations first (free in DSPs up to the DSP48E2's 18 × 27-bit multiplier), the hidden state last (it sets N), and report N at both widths.
-- No script yet measures float vs. fixed correlation (Step 4); it must apply the run's `target_delay` from `metrics.json`.
+- **Knee rule for H** ([train/knee.py](train/knee.py)): the smallest H whose median validation correlation (mean over 3 seeds) is within 0.01 of the best H's in every noise bin. In a bin where the best H's seed std exceeds 0.01, the tolerance widens to that std. If the best H is the largest swept and still more than the tolerance above the next one, take it and say in the paper that accuracy was still climbing.
+- **Fixed-point pass rule** ([quant/accuracy.py](quant/accuracy.py)): a format passes if the float → fixed drop in median validation correlation is under 0.01 in every noise bin, same trained model, same neurons, measured on the bit-exact C++ reference. On a miss, widen in this order: weights to 18 bits, then data, activations and output by 2 bits (both free in DSPs: the DSP48E2 multiplies 18 × 27), then the hidden state by 2, then 4 (it sets N; report N at both widths). Test drops are reported, never used to choose.
+- **OASIS** ([bench/oasis_baseline.py](bench/oasis_baseline.py)): online AR(1) OASIS in NumPy (the `oasis-deconv` package is source-only), read causally with the same delay and Gaussian as the target, one decay time and s_min for all neurons chosen on validation. First run (Nov 23, D = 3): τ = 2.0 s, s_min = 0; test median 0.843 (low 0.702 / medium 0.857 / high 0.854) against 0.764 for raw ΔF/F. Its CPU throughput still needs a compiled build.
