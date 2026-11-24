@@ -47,6 +47,18 @@ def test_output_never_uses_future_frames():
     np.testing.assert_array_equal(oasis_causal(y, GAMMA, 0.3, k)[:150], oasis_causal(y2, GAMMA, 0.3, k)[:150])
 
 
+def test_matches_the_official_compiled_package():
+    oasis_methods = pytest.importorskip("oasis.oasis_methods")
+    rng = np.random.default_rng(2)
+    y = calcium(spike_train()) + 0.3 * rng.standard_normal(300)
+    for s_min in (0.0, 0.5):
+        _, s = oasis_methods.oasisAR1(y, GAMMA, 0.0, s_min)
+        o = OnlineOasis(GAMMA, s_min)
+        for v in y:
+            o.step(v)
+        np.testing.assert_allclose(o.recent_spikes(len(y))[1:], s[1:], atol=1e-9)
+
+
 def test_output_is_the_target_kernel_over_known_spikes():
     s = np.zeros(80)
     s[20] = 2.0

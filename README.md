@@ -18,7 +18,7 @@ The step-by-step plan, exit checks and owners are in [ROADMAP.md](ROADMAP.md). T
 | [hls/](hls/) | 5–6 | HLS kernel, bit-exact C++ reference, testbench, Vitis HLS config |
 | [hw/](hw/) | 7 | Vivado block design for the KR260 (Zynq MPSoC + AXI DMA + kernel) |
 | [host/](host/) | 7 | PYNQ host code on the Arm cores: load weights, stream frames, verify, time |
-| [bench/](bench/) | 8 | CPU / Arm software baselines, OASIS accuracy baseline (`bench.oasis_baseline`), benchmark logs |
+| [bench/](bench/) | 8 | CPU / Arm software baselines, OASIS accuracy (`bench.oasis_baseline`) and throughput (`bench.oasis_throughput`), benchmark logs |
 | [paper/](paper/) | 10 | Bibliography and notes for the Overleaf paper |
 | [tests/](tests/) | — | `python -m pytest`: cells, NumPy references vs. PyTorch, cost model, CLI wiring |
 | [submissions/](submissions/) | — | Links to submitted assignments |
@@ -69,4 +69,4 @@ vitis-run --mode hls --csim --config hls/hls_config.cfg --work_dir hls/build
 | Step 2.5 cells + cost model | All five cells train, export and match their NumPy references (`python -m pytest`); S1–S2 cost model written; S3 HLS micro-kernels not started |
 | Export + HLS kernel + bit-exact reference | C-sim and C/RTL co-sim pass (0 mismatches) with random H = 32 weights; synthesizes for `xck26-sfvc784-2LV-c` |
 | Vivado block design, PYNQ host | Host skeleton only; block design not started |
-| Baselines | PyTorch frame-by-frame CPU benchmark written; OASIS accuracy run (test median 0.843 at D = 3); OASIS throughput not measured |
+| Baselines | PyTorch frame-by-frame CPU benchmark written; OASIS accuracy run (test median 0.843 at D = 3); OASIS throughput ≈ 900k neurons per frame on one core (official package); PyTorch GRU H = 32: 100k neurons in 12 ms per frame on 8 threads |

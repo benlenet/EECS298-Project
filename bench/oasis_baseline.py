@@ -31,7 +31,10 @@ from train.train import load_scored, parser as train_parser
 
 
 class OnlineOasis:
-    """AR(1) OASIS, one frame at a time. Pools hold (value at start, weight, start frame, length)."""
+    """AR(1) OASIS, one frame at a time. Pools hold (value at start, weight, start frame, length).
+
+    Matches the official oasis-deconv oasisAR1 (lam = 0) to machine precision: pools merge on
+    unclipped values, and only the read-out clips (first pool below 0, later pools below s_min)."""
 
     def __init__(self, gamma, s_min=0.0):
         self.g, self.s_min = gamma, s_min
@@ -49,10 +52,13 @@ class OnlineOasis:
             start, n = S.pop(), L.pop() + n
             v = (wp * vp + gl * w * v) / (wp + gl * gl * w)
             w = wp + gl * gl * w
-        if not V:
-            v = max(v, 0.0)   # calcium is non-negative
         V.append(v), W.append(w), S.append(start), L.append(n)
         self.t += 1
+
+    def _value(self, j):
+        """Pool j's calcium at its start, clipped as oasisAR1 clips when it builds c."""
+        v = self.v[j]
+        return 0.0 if (v < 0 if j == 0 else v < self.s_min) else v
 
     def recent_spikes(self, k):
         """Spike estimates for the last k frames as known now, oldest first. The first pool's
@@ -62,7 +68,7 @@ class OnlineOasis:
         for j in range(len(self.v) - 1, 0, -1):
             if self.start[j] < lo:
                 break
-            out[self.start[j] - lo] = self.v[j] - self.g ** self.len[j - 1] * self.v[j - 1]
+            out[self.start[j] - lo] = self._value(j) - self.g ** self.len[j - 1] * self._value(j - 1)
         return out
 
 
