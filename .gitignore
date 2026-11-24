@@ -23,7 +23,6 @@ hls/build/
 *.jou
 *.log
 *.str
-dfx_runtime.txt
 hw/*/
 !hw/scripts/
 *.bit

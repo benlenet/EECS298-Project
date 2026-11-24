@@ -1,3 +1,0 @@
-host,cpu,threads,package,mode,tau_s,kmin,traces,frames,precision,us_per_neuron_frame,us_min,us_max,neurons_per_frame_30hz
-MainBenPC,"AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",1,oasis-deconv 0.3.2,"whole-trace call, amortized",2.0,0.0,723,3741469,f64,0.0366,0.0349,0.0368,911452
-MainBenPC,"AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",1,oasis-deconv 0.3.2,"whole-trace call, amortized",2.0,0.0,723,3741469,f32,0.0335,0.0328,0.0339,994645

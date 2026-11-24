@@ -1,10 +1,9 @@
-// GRU spike-inference kernel (research guide, Steps 5-6).
+// GRU spike-inference kernel (research guide, Step 5).
 //
-// Neurons are interleaved: one pipeline at II=1 walks every (neuron, gate row)
-// pair, so row 0 of neuron n+1 enters the cycle after row H-1 of neuron n and a
-// frame takes about n_neurons * H cycles plus one pipeline fill. Each row's
-// H-wide recurrent dot products are fully unrolled. Neurons are independent
-// within a frame, which is what makes the interleaving legal (see STEP).
+// Baseline structure: neurons are processed one after another; within a
+// neuron the gate-row loop is pipelined at II=1 with the H-wide recurrent dot
+// products fully unrolled. Step 6 varies the unroll factor, the formats in
+// gru_config.h and the clock, and interleaves neurons to hide the row-loop latency.
 
 #include "gru_kernel.h"
 
@@ -49,6 +48,34 @@ RESET:
     }
 }
 
+static out_t gru_step(data_t x, state_t h[H]) {
+#pragma HLS INLINE off
+    state_t h_new[H];
+#pragma HLS ARRAY_PARTITION variable=h_new complete
+ROW:
+    for (int j = 0; j < H; j++) {
+#pragma HLS PIPELINE II=1
+        acc_t hh_r = b_hh[0][j], hh_z = b_hh[1][j], hh_n = b_hh[2][j];
+    COL:
+        for (int k = 0; k < H; k++) {
+            hh_r += acc_t(w_hh[0][j][k] * h[k]);
+            hh_z += acc_t(w_hh[1][j][k] * h[k]);
+            hh_n += acc_t(w_hh[2][j][k] * h[k]);
+        }
+        h_new[j] = gru_row(x, h[j], w_ih[0][j], w_ih[1][j], w_ih[2][j],
+                           b_ih[0][j], b_ih[1][j], b_ih[2][j], hh_r, hh_z, hh_n);
+    }
+
+    acc_t y = b_out;
+OUT:
+    for (int k = 0; k < H; k++) {
+#pragma HLS UNROLL
+        h[k] = h_new[k];
+        y += acc_t(w_out[k] * h_new[k]);
+    }
+    return relu_out(y);
+}
+
 void gru_kernel(hls::stream<axis_word> &in, hls::stream<axis_word> &out,
                 const ap_int<32> *weights, int n_neurons, int ctrl) {
 #pragma HLS INTERFACE mode=axis port=in
@@ -71,58 +98,28 @@ void gru_kernel(hls::stream<axis_word> &in, hls::stream<axis_word> &out,
     if (ctrl & GRU_CTRL_RESET_STATE) reset_state();
     if (n_neurons > GRU_N_MAX) n_neurons = GRU_N_MAX;   // the host must never send more
 
-    // Neuron n's old state, read once on its row 0 and held for its H rows,
-    // while each row's new value is written straight back to h_state[n][j].
-    state_t h_old[H];
-#pragma HLS ARRAY_PARTITION variable=h_old complete
-    data_t x = 0;
-    acc_t y = 0;
-    int n = 0, j = 0;
+NEURON:
+    for (int n = 0; n < n_neurons; n++) {
+#pragma HLS LOOP_TRIPCOUNT min=1 max=GRU_N_MAX
+        data_t x = from_word<data_t>(in.read().data);
 
-    // Iteration (n, j) writes only h_state[n][j], and every later iteration in
-    // flight reads only later neurons' rows (n' > n, all distinct since
-    // n_neurons <= GRU_N_MAX), so there is no true dependence through h_state.
-STEP:
-    for (int i = 0; i < n_neurons * H; i++) {
-#pragma HLS PIPELINE II=1
-#pragma HLS LOOP_TRIPCOUNT min=H max=GRU_N_MAX*H
-#pragma HLS DEPENDENCE variable=h_state type=inter false
-        if (j == 0) {
-            x = from_word<data_t>(in.read().data);
-            for (int k = 0; k < H; k++) {
+        state_t h[H];
+#pragma HLS ARRAY_PARTITION variable=h complete
+        for (int j = 0; j < H; j++) {
 #pragma HLS UNROLL
-                h_old[k] = h_state[n][k];
-            }
+            h[j] = h_state[n][j];
         }
-
-        acc_t hh_r = b_hh[0][j], hh_z = b_hh[1][j], hh_n = b_hh[2][j];
-    COL:
-        for (int k = 0; k < H; k++) {
+        out_t y = gru_step(x, h);
+        for (int j = 0; j < H; j++) {
 #pragma HLS UNROLL
-            hh_r += acc_t(w_hh[0][j][k] * h_old[k]);
-            hh_z += acc_t(w_hh[1][j][k] * h_old[k]);
-            hh_n += acc_t(w_hh[2][j][k] * h_old[k]);
-        }
-        state_t h_new = gru_row(x, h_old[j], w_ih[0][j], w_ih[1][j], w_ih[2][j],
-                                b_ih[0][j], b_ih[1][j], b_ih[2][j], hh_r, hh_z, hh_n);
-        h_state[n][j] = h_new;
-
-        // Output layer, one term per row in the reference's order k = 0..H-1.
-        y = (j == 0 ? acc_t(b_out) : y) + acc_t(w_out[j] * h_new);
-        if (j == H - 1) {
-            axis_word w;
-            w.data = to_word(relu_out(y));
-            w.keep = -1;
-            w.strb = -1;
-            w.last = (n == n_neurons - 1);
-            out.write(w);
+            h_state[n][j] = h[j];
         }
 
-        if (j == H - 1) {
-            j = 0;
-            n++;
-        } else {
-            j++;
-        }
+        axis_word w;
+        w.data = to_word(y);
+        w.keep = -1;
+        w.strb = -1;
+        w.last = (n == n_neurons - 1);
+        out.write(w);
     }
 }

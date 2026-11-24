@@ -1,6 +1,6 @@
 # HLS kernel (Steps 4–6)
 
-One call processes one frame: the kernel reads one ΔF/F sample per neuron from an AXI-Stream, updates that neuron's hidden state in on-chip memory, and writes one spike rate per neuron (TLAST on the last). Neurons are interleaved: a single II = 1 pipeline walks every (neuron, gate row) pair, so a frame costs about N × H cycles plus one pipeline fill. Weights are copied once from DDR over `m_axi`; `n_neurons` and `ctrl` are AXI-Lite registers.
+One call processes one frame: the kernel reads one ΔF/F sample per neuron from an AXI-Stream, updates that neuron's hidden state in on-chip memory, and writes one spike rate per neuron (TLAST on the last). Weights are copied once from DDR over `m_axi`; `n_neurons` and `ctrl` are AXI-Lite registers.
 
 ```
 in  (AXIS, 32-bit words: data_t raw bits)  ─┐
@@ -19,7 +19,7 @@ n_neurons, ctrl (s_axilite) ────────────────┘ 
 | [include/gru_ref.h](include/gru_ref.h) | Bit-exact reference: plain loops, the single source of truth for every hardware output |
 | [src/gru_kernel.cpp](src/gru_kernel.cpp) | The kernel |
 | [tb/gru_tb.cpp](tb/gru_tb.cpp) | Streams the test vectors frame by frame; fails on any kernel ≠ reference bit, or if Python's quantized weights differ from C++'s |
-| [hls_config.cfg](hls_config.cfg) | Vitis 2026.2 unified-flow config, part `xck26-sfvc784-2LV-c`, 4 ns clock |
+| [hls_config.cfg](hls_config.cfg) | Vitis 2025.1 unified-flow config, part `xck26-sfvc784-2LV-c`, 4 ns clock |
 | `generated/` | Written by `quant/export_hls.py` (git-ignored): `gru_config.h`, `gru_tables.h`, weights and test vectors |
 
 ## Run
@@ -48,23 +48,16 @@ Without Vitis on the path, C-sim also builds with plain g++ against the Vitis he
 g++ -std=c++14 -O2 -Wno-unknown-pragmas -I<Vitis>/include -Ihls/include -Ihls/generated hls/tb/gru_tb.cpp hls/src/gru_kernel.cpp -o gru_csim && ./gru_csim hls/generated
 ```
 
-## Synthesis (HLS estimates)
+## Baseline synthesis (H = 32, random weights, HLS estimates)
 
-Deployed model `runs/H16_all_s1`, `--n-max 1024`, 4 ns target clock, Vitis 2026.2 (Nov 24):
+| Metric | Value |
+|---|---|
+| ROW loop | II = 1, depth 15 |
+| Cycles per neuron-step | 57 |
+| Estimated Fmax | 342 MHz (target 250 MHz) |
+| DSP / BRAM / LUT / FF | 135 (10%) / 36 (12%) / 15.4k (13%) / 14.0k (5%) |
 
-| Metric | Sequential neurons (before) | **Interleaved neurons (current)** |
-|---|---|---|
-| Pipelined loop | ROW: II = 1, 16 trips, run once per neuron | STEP: II = 1, N × H trips, depth 19 |
-| Cycles per neuron | 42 | **16** (16,401 cycles for 1,024 neurons) |
-| Kernel time per frame, 1,000 neurons at 250 MHz | 168 µs | **64 µs** |
-| Estimated clock | 3.39 ns (295 MHz) | 3.39 ns (295 MHz) |
-| DSP / BRAM / LUT / FF | 71 (5%) / 20 (6%) / 9.3k (7%) / 8.5k (3%) | 56 (4%) / 20 (6%) / 9.8k (8%) / 9.3k (3%) |
-
-Both versions are flagged for timing: 3.39 ns plus HLS's 1.08 ns clock uncertainty exceeds the 4 ns target by 0.47 ns. The critical path is the `(1 - z) * n` term in `gru_row` ([include/gru_math.h](include/gru_math.h)), where HLS puts the subtraction in the DSP pre-adder in the same cycle as the multiply. Vivado's post-implementation timing decides whether 250 MHz holds. The interleaved kernel uses fewer DSPs because the output layer now takes one product per row instead of H at once.
-
-At 64 µs per frame for 1,000 neurons, the kernel leaves ≈ 215 µs of the desktop PyTorch GRU's 0.28 ms p50 for DMA and the host. Compute alone allows 250e6 × 0.0333 / 16 ≈ 520k neurons per frame, so the 1,024-neuron state memory (`--n-max`) is the limit. The next lever is processing several gate rows of a neuron per cycle: H / U cycles per neuron for about U times the DSPs. Use post-implementation numbers from Vivado for the paper.
-
-Earlier estimates on Vitis 2025.1 (not comparable across releases): sequential H = 32 with random weights, 57 cycles per neuron and 135 DSPs; sequential H = 16, 40 cycles per neuron and 71 DSPs; both at 2.92 ns estimated.
+At 250 MHz that is 250e6 × 0.0333 / 57 ≈ 146k neurons per frame in compute, so the 1,024-neuron state memory (`--n-max`), not compute, is the current limit. Use post-implementation numbers from Vivado for the paper.
 
 ## Design-space knobs (Step 6)
 
@@ -74,6 +67,6 @@ Earlier estimates on Vitis 2025.1 (not comparable across releases): sequential H
 | Word widths W, I | `--data-fmt`, `--weight-fmt`, `--state-fmt`, `--act-fmt`, `--out-fmt`, `--acc-fmt` on export |
 | Activation LUT size / range | `--lut-size`, `--lut-range` on export |
 | Neurons stored | `--n-max` on export |
-| Unroll of the H × H product | `COL` loop in the `STEP` pipeline (fully unrolled today: one gate row per cycle) |
+| Unroll of the H × H product | `COL` loop in `gru_step` (fully unrolled by the ROW pipeline today) |
 | Clock | `clock=` in `hls_config.cfg` |
-| Rows per cycle | process U gate rows of a neuron per `STEP` iteration (not yet a knob): H / U cycles per neuron, about U times the DSPs |
+| Neuron interleaving | pipeline the `NEURON` loop so one neuron's ROW latency overlaps the next |
