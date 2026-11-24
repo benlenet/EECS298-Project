@@ -3,8 +3,8 @@ calibrated_ground_truth_artificial_noise).
 
 CASCADE's ground truth is mostly cleaner than typical population imaging (median noise
 level 0.84 over all 35 datasets and 0.86 in gcamp-cortex, with about 90% of neurons below 2),
-so CASCADE trains on copies brought up to a target noise level. The noise level nu is CASCADE's: median |dF/F[t+1] - dF/F[t]| /
-sqrt(frame rate) * 100. As in CASCADE:
+so CASCADE trains on copies brought up to a target noise level. The noise level nu is
+CASCADE's: median |dF/F[t+1] - dF/F[t]| / sqrt(frame rate) * 100. As in CASCADE:
   - the added noise is Gaussian, scaled by sqrt(|dF/F + 1|) / its median, like shot noise
     (brighter frames are noisier);
   - a trace already at or above the target keeps its own noise.
