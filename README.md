@@ -12,7 +12,7 @@ The step-by-step plan, exit checks and owners are in [ROADMAP.md](ROADMAP.md). T
 | Folder | Step | What it holds |
 |---|---|---|
 | [data/](data/) | 2 | CASCADE ground truth → 30 Hz (ΔF/F, spike rate) sequences, noise bins, split by neuron |
-| [train/](train/) | 2.5, 3 | `SpikeRNN` with every candidate cell (`--cell`), training with early stopping, cell × H × noise-bin × seed sweep |
+| [train/](train/) | 2.5, 3 | `SpikeRNN` with every candidate cell (`--cell`), training with early stopping and a 3-frame target delay, cell × H × seed sweep scored per noise bin |
 | [screen/](screen/) | 2.5 | Cost model: op counts (S1) and cycle bounds (S2) → predicted HLS speed-up of each cell over the GRU |
 | [quant/](quant/) | 4 | Float NumPy reference per cell, range profiling, `ap_fixed` emulation, export of weights, LUTs and test vectors for HLS |
 | [hls/](hls/) | 5–6 | HLS kernel, bit-exact C++ reference, testbench, Vitis HLS config |
@@ -31,10 +31,10 @@ All Python commands run from the repository root.
 pip install -r requirements.txt
 ```
 
-1. Get the data (see [data/README.md](data/README.md)), then build the 30 Hz dataset:
+1. Get the data (see [data/README.md](data/README.md)), then build the 30 Hz dataset (the `gcamp-cortex` preset, DS10 and DS13 held out as test):
 
 ```bash
-python -m data.pipeline --raw data/raw/Cascade/Ground_truth --out data/processed
+python -m data.pipeline
 ```
 
 2. Train a float model (one GRU layer, H = 32):

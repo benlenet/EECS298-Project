@@ -93,6 +93,28 @@ def test_build_keeps_only_requested_datasets(tmp_path):
     assert sum(meta["n_neurons"].values()) == 6
 
 
+def test_holdout_datasets_are_the_whole_test_set(tmp_path):
+    # Test = the held-out datasets only (decided Nov 23); the rest splits into train and val.
+    raw = tmp_path / "raw"
+    for i in range(20):
+        write_neuron(raw / f"DS{i % 4 + 1:02d}-indicator-m-V1" / f"n{i}_mini.mat", recording(seed=i))
+    build(raw, tmp_path / "out", holdout_datasets=("DS02",))
+    recs, meta = load_processed(tmp_path / "out/cascade_30hz.npz")
+    by_split = {s: {r["dataset"] for r in recs if r["split"] == s} for s in ("train", "val", "test")}
+    assert by_split["test"] == {"DS02-indicator-m-V1"}
+    assert "DS02-indicator-m-V1" not in by_split["train"] | by_split["val"]
+    assert meta["n_neurons"] == {"train": 12, "val": 3, "test": 5}
+    assert meta["holdout_datasets"] == ["DS02"]
+
+
+def test_holdout_must_be_a_kept_dataset(tmp_path):
+    raw = tmp_path / "raw"
+    for i in range(4):
+        write_neuron(raw / f"DS{i % 2 + 1:02d}-indicator" / f"n{i}_mini.mat", recording(seed=i))
+    with pytest.raises(SystemExit, match="DS02"):
+        build(raw, tmp_path / "out", datasets=("DS01",), holdout_datasets=("DS02",))
+
+
 def test_build_refuses_unknown_dataset_ids(tmp_path):
     raw = tmp_path / "raw"
     write_neuron(raw / "DS01-indicator" / "n0_mini.mat", recording())

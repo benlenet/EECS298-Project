@@ -2,7 +2,8 @@
 
 Research guide, Step 2. Usage (from the repo root):
 
-    python -m data.pipeline --raw data/raw/Cascade/Ground_truth --out data/processed
+    python -m data.pipeline                      # gcamp-cortex preset -> data/processed
+    python -m data.pipeline --datasets all --out data/processed/all
 
 Writes:
     cascade_30hz.npz   every recording resampled to FS_TARGET, with its target rate
@@ -36,6 +37,9 @@ DATASET_PRESETS = {
     "gcamp-cortex": ("DS09", "DS10", "DS11", "DS12", "DS13", "DS14", "DS15", "DS16",
                      "DS29", "DS30", "DS31", "DS32"),
 }
+# Test set (decided Nov 23): whole datasets the model never trains on. DS10 (GCaMP6f) and
+# DS13 (GCaMP6s), 49 neurons: the two indicators of the closed-loop studies.
+HOLDOUT_DATASETS = ("DS10", "DS13")
 
 
 def load_cascade_file(path):
@@ -106,14 +110,17 @@ def noise_level(dff, fs=FS_TARGET):
 def assign_splits(neuron_ids, datasets, seed, fractions=(0.70, 0.15, 0.15), holdout_datasets=()):
     """Split by neuron so no neuron appears in two partitions.
 
-    Neurons from holdout_datasets all go to test, so the test set also has
-    indicators and brain regions the model never saw.
+    With holdout_datasets (DSxx ids), test is exactly those datasets' neurons, recordings
+    the model never trains on, and the rest splits train / val in the ratio of
+    fractions[0] : fractions[1]. Without them, the split is fractions at random.
     """
+    if holdout_datasets:
+        fractions = (fractions[0] / (fractions[0] + fractions[1]), 1 - fractions[0] / (fractions[0] + fractions[1]), 0.0)
     rng = np.random.default_rng(seed)
     split = {}
     pool = []
     for nid, ds in zip(neuron_ids, datasets):
-        if ds in holdout_datasets:
+        if dataset_id(ds) in holdout_datasets:
             split[nid] = "test"
         else:
             pool.append(nid)
@@ -132,13 +139,19 @@ def dataset_id(folder):
 
 
 def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datasets=(), datasets=()):
-    """datasets: DSxx ids (or a DATASET_PRESETS name) to keep; empty keeps every DS folder."""
+    """datasets: DSxx ids (or a DATASET_PRESETS name) to keep; empty keeps every DS folder.
+    holdout_datasets: DSxx ids (or folder names) that form the whole test set."""
     raw_dir, out_dir = Path(raw_dir), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     keep = {d for name in datasets for d in DATASET_PRESETS.get(name, (name,))}
-    unknown = sorted(keep - {dataset_id(p.name) for p in raw_dir.iterdir() if p.is_dir()})
+    present = {dataset_id(p.name) for p in raw_dir.iterdir() if p.is_dir() and not p.name.startswith(SKIP_PREFIX)}
+    unknown = sorted(keep - present)
     if unknown:
         raise SystemExit(f"--datasets: no folder for {', '.join(unknown)} under {raw_dir}")
+    holdout_datasets = tuple(sorted({dataset_id(d) for d in holdout_datasets}))
+    not_kept = sorted(set(holdout_datasets) - (keep or present))
+    if not_kept:
+        raise SystemExit(f"--holdout-datasets: {', '.join(not_kept)} not among the datasets being built")
 
     recordings = []   # (neuron_id, dataset, dff, rate, orig_rate)
     skipped = sorted({p.parent.name for p in raw_dir.glob(f"{SKIP_PREFIX}*/*.mat")})
@@ -242,12 +255,14 @@ def main():
     p.add_argument("--fs", type=float, default=FS_TARGET)
     p.add_argument("--sigma", type=float, default=SIGMA_S, help="target smoothing std in seconds")
     p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--holdout-datasets", default="", help="comma-separated dataset folders sent wholly to test")
-    p.add_argument("--datasets", default="",
-                   help=f"comma-separated DSxx ids or presets ({', '.join(DATASET_PRESETS)}) to keep; default all")
+    p.add_argument("--holdout-datasets", default=",".join(HOLDOUT_DATASETS),
+                   help="comma-separated DSxx ids that form the whole test set; 'none' for a random 70/15/15 split")
+    p.add_argument("--datasets", default="gcamp-cortex",
+                   help=f"comma-separated DSxx ids or presets ({', '.join(DATASET_PRESETS)}), or 'all' "
+                        "(default: gcamp-cortex, the scope chosen Nov 23)")
     a = p.parse_args()
-    holdout = tuple(d for d in a.holdout_datasets.split(",") if d)
-    datasets = tuple(d for d in a.datasets.split(",") if d)
+    holdout = () if a.holdout_datasets == "none" else tuple(d for d in a.holdout_datasets.split(",") if d)
+    datasets = () if a.datasets == "all" else tuple(d for d in a.datasets.split(",") if d)
     meta = build(a.raw, a.out, a.fs, a.sigma, a.seed, holdout, datasets)
     print(json.dumps(meta, indent=2))
 

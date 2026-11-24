@@ -12,7 +12,7 @@ Claim	Evidence
 A compact causal GRU predicts spike rates well	Pearson correlation on held-out neurons, per noise bin (Steps 2–3)
 Fixed-point hardware keeps that accuracy	Float → fixed correlation drop; bit-exact simulation and board outputs (Steps 4–5)
 The kernel serves X neurons in real time	Neurons per 33.3 ms frame, resources used, speed-up over CPU and Arm (Steps 6–8)
-Step 2.5 (current side track): this step checks whether a cheaper recurrent cell (MGU, Li-GRU, minGRU or MiRU) beats the GRU in hardware speed without losing accuracy. A cell gets picked by Mon Nov 23. If its kernel doesn't pass co-simulation by Nov 30, the GRU ships instead.
+Step 2.5 (current side track): this step checks whether a cheaper recurrent cell (MGU, Li-GRU, minGRU or MiRU) beats the GRU in hardware speed without losing accuracy. A cell gets picked by Mon Nov 30 (moved from Nov 23). If its kernel doesn't pass co-simulation by Fri Dec 4, the GRU ships instead.
 
 Where things stand:
 

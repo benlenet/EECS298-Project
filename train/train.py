@@ -4,10 +4,13 @@
     python -m train.train --hidden 32 --noise-bin low      # noise-specialized model
     python -m train.train --cell miru --hidden 16           # Step 2.5 candidate cell
     python -m train.train --freeze-recurrent                # RGRU ablation: recurrent weights stay random
+    python -m train.train --target-delay 0                  # score output t against the rate at t, not t - 3
 
 Writes runs/<name>/: model.pt, weights.npz (for quant/export_hls.py), metrics.json, log.csv.
-Every model is evaluated on every noise bin, so the general-vs-specialized
-table falls out of the metrics files.
+Every model is evaluated on every noise bin. The output at frame t is scored against the
+spike rate at frame t - D (--target-delay, default 3 frames = 100 ms at 30 Hz): dF/F trails
+the spikes, so a causal model is allowed a fixed delay. The raw-dF/F baseline gets the same D.
+Accuracy is the median correlation across neurons.
 """
 
 import argparse
@@ -22,6 +25,13 @@ import torch
 from data.pipeline import NOISE_BINS, load_processed
 from train.metrics import pearson, per_neuron, summarize
 from train.model import CELLS, SpikeRNN
+
+
+def delay_target(rate, d):
+    """Target for an output delay of d frames: out[t] = rate[t - d], zero before the recording starts."""
+    if d == 0:
+        return rate
+    return np.concatenate([np.zeros(d, dtype=rate.dtype), rate[:-d]])
 
 
 def sample_windows(recs, n, length, rng):
@@ -82,7 +92,11 @@ def run(args):
     rng = np.random.default_rng(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
+    if not 0 <= args.target_delay <= args.warmup:
+        raise SystemExit("--target-delay must be between 0 and --warmup, so the zero-padded frames are never scored")
     recs, meta = load_processed(args.data)
+    for r in recs:
+        r["rate"] = delay_target(r["rate"], args.target_delay)
     scale = meta["input_scale"]
     window = args.warmup + args.length
     split = {s: [r for r in recs if r["split"] == s and len(r["dff"]) > window] for s in ("train", "val", "test")}
@@ -115,7 +129,7 @@ def run(args):
             loss.backward()
             opt.step()
             losses.append(loss.item())
-        val = evaluate(model, split["val"], scale, args.warmup, device)["all"]["mean"]
+        val = evaluate(model, split["val"], scale, args.warmup, device)["all"]["median"]
         log.append({"epoch": epoch, "train_mse": float(np.mean(losses)), "val_corr": val, "sec": time.time() - t0})
         print(f"epoch {epoch:3d}  mse {log[-1]['train_mse']:.4f}  val corr {val:.4f}")
         score = val if np.isfinite(val) else -np.inf   # NaN when every prediction is constant
@@ -161,10 +175,12 @@ def parser():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--length", type=int, default=256, help="frames per window that count toward the loss")
     p.add_argument("--warmup", type=int, default=32, help="frames per window excluded from the loss")
+    p.add_argument("--target-delay", type=int, default=3,
+                   help="output at frame t predicts the rate at t - D (frames); also applied to the baseline")
     p.add_argument("--batch", type=int, default=64)
     p.add_argument("--steps-per-epoch", type=int, default=200)
     p.add_argument("--epochs", type=int, default=100)
-    p.add_argument("--patience", type=int, default=10, help="early stopping on validation correlation")
+    p.add_argument("--patience", type=int, default=10, help="early stopping on median validation correlation")
     p.add_argument("--lr", type=float, default=1e-3)
     return p
 

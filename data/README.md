@@ -12,20 +12,20 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/HelmchenLabSo
 git -C data/raw/Cascade sparse-checkout set Ground_truth
 ```
 
-Then build the dataset and the exit-check plot:
+Then build the dataset and the exit-check plot. The defaults build the `gcamp-cortex` preset (DS09–DS16, DS29–DS32) with DS10 and DS13 held out as the test set, the scope decided Nov 23 and argued in [paper/notes/realtime_use_cases.md](../paper/notes/realtime_use_cases.md):
 
 ```bash
-python -m data.pipeline --raw data/raw/Cascade/Ground_truth --out data/processed
+python -m data.pipeline
 ```
 
 ```bash
 python -m data.plot_examples
 ```
 
-To keep only some datasets, pass DSxx ids or a preset. `gcamp-cortex` (DS09–DS16, DS29–DS32) is the proposed scope, chosen in [paper/notes/realtime_use_cases.md](../paper/notes/realtime_use_cases.md):
+Every CASCADE dataset (a generalization check only; the held-out datasets stay DS10 and DS13):
 
 ```bash
-python -m data.pipeline --datasets gcamp-cortex --out data/processed/gcamp-cortex
+python -m data.pipeline --datasets all --out data/processed/all
 ```
 
 ## What the pipeline does
@@ -34,7 +34,7 @@ python -m data.pipeline --datasets gcamp-cortex --out data/processed/gcamp-corte
 1. Resamples every recording to 30 Hz: frames are averaged when the original rate is higher (like a camera integrating over its exposure) and linearly interpolated when it is lower. The original rate is kept in `manifest.csv`.
 2. Bins spike times onto the same 30 Hz grid and smooths with a Gaussian (σ = 0.2 s) to get a rate in Hz.
 3. Computes CASCADE's noise level, `median(|ΔF/F[t+1] − ΔF/F[t]|) / sqrt(fs) × 100`, per recording; a neuron's level is the median over its recordings. Neurons are binned low / medium / high at the terciles.
-4. Splits 70 / 15 / 15 by neuron (seeded). `--holdout-datasets DS09,DS10` puts whole datasets in test instead.
+4. Splits by neuron. Test is exactly the datasets in `--holdout-datasets` (default DS10, DS13: 49 neurons never trained on); the rest splits 70 : 15 into train and val (seeded). `--holdout-datasets none` gives a random 70 / 15 / 15 split instead.
 5. Computes one input scale (std of training ΔF/F). No per-trace normalization, because inference must be causal.
 
 ## Outputs (`data/processed/`, git-ignored)

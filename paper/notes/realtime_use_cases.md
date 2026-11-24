@@ -41,7 +41,7 @@ For our output delay D: D = 3 frames (100 ms) fits the internal-model limit; D u
 
 ## Decision: which calcium imaging data to use
 
-**Proposed:** train and test on the `gcamp-cortex` preset in [data/pipeline.py](../../data/pipeline.py) (`python -m data.pipeline --datasets gcamp-cortex --out data/processed/gcamp-cortex`). It contains GCaMP indicators in mouse cortex, in vivo, excitatory neurons only: the setting of every closed-loop study above.
+**Decided Nov 23:** train and test on the `gcamp-cortex` preset in [data/pipeline.py](../../data/pipeline.py), the pipeline's default (`python -m data.pipeline`). Test is the whole of DS10 (GCaMP6f) and DS13 (GCaMP6s), the two indicators of the studies above; the output delay is D = 3 frames (100 ms). It contains GCaMP indicators in mouse cortex, in vivo, excitatory neurons only: the setting of every closed-loop study above.
 
 | Group | CASCADE datasets | Neurons | Median ΔF/F lag behind spikes | In the preset? | Why |
 |---|---|---|---|---|---|
@@ -56,10 +56,10 @@ For our output delay D: D = 3 frames (100 ms) fits the internal-model limit; D u
 | Interneurons in vivo | DS27, DS33 | 21 | 267–400 ms | No | Few neurons. CASCADE's excitatory models exclude interneurons, and Clancy excluded fast-spiking cells |
 | Spinal cord | DS40, DS41 | 44 | 900–1167 ms | No | No closed-loop use found; longest lags |
 
-Result of the build: 255 neurons (178 train / 38 val / 39 test) in 729 recordings. The input scale is 2.44, against 0.77 for all 35 datasets.
+Result of the build: 255 neurons (170 train / 36 val / 49 test) in 729 recordings; input scale 0.73. Test noise bins are 37 low / 9 medium / 3 high, because DS10 and DS13 are mostly low-noise; the high-noise bin's test median rests on 3 neurons. One DS32 neuron (`jGCaMP8s_472182_7`) reaches ΔF/F ≈ 460 and alone moves the input scale from 0.73 to 2.44 when it lands in train.
 
 Consequences:
 
-- **The delay D can be smaller.** The preset's lags are 133–800 ms, against up to 1.27 s for all datasets. GCaMP6s (DS14–DS16) is the slow end.
+- **The delay D can be smaller.** The preset's lags are 133–800 ms, against up to 1.27 s for all datasets. GCaMP6s (DS14–DS16) is the slow end, so D = 3 frames leaves GCaMP6s neurons the most to guess.
 - **The claim narrows.** Results are for GCaMP in mouse cortex. The all-dataset build stays available as a generalization check.
-- **Open question for the team:** whether to train on all 35 datasets and only *test* on the preset. A small model (H = 32) may do better trained on the target population alone. Decide with one pilot run of each on the same test neurons.
+- **Training data:** the preset only (decided Nov 23), not all 35 datasets.
