@@ -68,3 +68,17 @@ def test_sweep_reports_median_per_noise_bin(lagged, tmp_path, monkeypatch):
     assert {c[3] for c in cols} == {"all"}                            # Step 9 dropped: no per-bin training
     assert {c[4] for c in cols} == {"val", "test"}                    # H is chosen on val, test is only reported
     assert {c[5] for c in cols} == {"all", "low", "medium", "high"}
+
+
+def test_sweeps_of_different_cells_add_up(lagged, tmp_path, monkeypatch):
+    """A second sweep keeps the first one's rows, and variant flags get their own label."""
+    common = ["--hidden", "4", "--seeds", "0", "--data", str(lagged), "--out", str(tmp_path),
+              "--epochs", "1", "--steps-per-epoch", "1", "--batch", "2", "--length", "16", "--warmup", "4"]
+    for extra in ([], ["--freeze-recurrent"], ["--cells", "miru", "--miru-learn"]):
+        monkeypatch.setattr("sys.argv", ["sweep", *common, *extra])
+        sweep_main()
+    rows = (tmp_path / "sweep_results.csv").read_text().splitlines()[1:]
+    assert {r.split(",")[0] for r in rows} == {"gru", "rgru", "miru-learn"}
+    monkeypatch.setattr("sys.argv", ["sweep", "--tabulate", "--out", str(tmp_path)])
+    sweep_main()                                                      # rebuild only: same table
+    assert (tmp_path / "sweep_results.csv").read_text().splitlines()[1:] == rows

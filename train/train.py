@@ -65,10 +65,28 @@ def predict(model, dff, scale, device):
     return y.squeeze(0).cpu().numpy()
 
 
+@torch.no_grad()
+def predict_many(model, recs, scale, device, batch=32):
+    """predict() for many recordings at once. Recordings of similar length share a batch and are
+    zero-padded at the end; a causal model reaches the padding only after a recording's last
+    frame, so each output equals predict() on that recording alone."""
+    order = sorted(range(len(recs)), key=lambda i: len(recs[i]["dff"]))
+    out = [None] * len(recs)
+    for k in range(0, len(order), batch):
+        idx = order[k:k + batch]
+        x = np.zeros((len(idx), max(len(recs[i]["dff"]) for i in idx)), dtype=np.float32)
+        for j, i in enumerate(idx):
+            x[j, :len(recs[i]["dff"])] = recs[i]["dff"] / scale
+        y = model(torch.from_numpy(x).to(device))[0].cpu().numpy()
+        for j, i in enumerate(idx):
+            out[i] = y[j, :len(recs[i]["dff"])]
+    return out
+
+
 def evaluate(model, recs, scale, warmup, device):
     """Pearson correlation per neuron, overall and per noise bin, plus the raw-dF/F baseline."""
     model.eval()
-    out = score([predict(model, r["dff"], scale, device) for r in recs], recs, warmup)
+    out = score(predict_many(model, recs, scale, device), recs, warmup)
     base = score([r["dff"] for r in recs], recs, warmup)
     out["raw_dff_baseline"] = base["all"]
     for b in NOISE_BINS:
@@ -76,17 +94,27 @@ def evaluate(model, recs, scale, warmup, device):
     return out
 
 
+def cell_label(cfg):
+    """The candidate's name in run folders and sweep tables: the cell plus any variant flag
+    (rgru, miru-learn, ligru-relu for an unclipped Li-GRU, <cell>-frozen). cfg: args or a dict."""
+    c = cfg if isinstance(cfg, dict) else vars(cfg)
+    label = c["cell"]
+    if label == "miru" and c.get("miru_learn"):
+        label += "-learn"
+    if label == "ligru" and np.isinf(c.get("clip", 1.0)):
+        label += "-relu"
+    if c.get("freeze_recurrent"):
+        label = "rgru" if label == "gru" else label + "-frozen"
+    return label
+
+
 def run_name(args):
-    """runs/<name>: GRU runs keep the Step 3 names (H32_all_s0); other cells get a prefix."""
+    """runs/<name>: GRU runs keep the Step 3 names (H32_all_s0); other cells get their label as a prefix."""
     if args.name:
         return args.name
-    prefix = args.cell
-    if args.cell == "miru" and args.miru_learn:
-        prefix += "-learn"
-    if args.freeze_recurrent:
-        prefix = "rgru" if args.cell == "gru" else prefix + "-frozen"
+    label = cell_label(args)
     base = f"H{args.hidden}_{args.noise_bin}_s{args.seed}"
-    return base if prefix == "gru" else f"{prefix}_{base}"
+    return base if label == "gru" else f"{label}_{base}"
 
 
 def run(args):
