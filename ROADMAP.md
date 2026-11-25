@@ -106,7 +106,7 @@ Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 
 | Overleaf uses `\bibliography{sample-base}`; cited keys don't exist | Use [paper/refs.bib](paper/refs.bib) and `\bibliography{refs}` |
 | Intro claim about real-time imaging FPGA systems has no citation | Cited: closed-loop studies and prior real-time systems in [paper/notes/realtime_use_cases.md](paper/notes/realtime_use_cases.md) |
 | DeCalciOn (the closest FPGA system) decoded better from raw calcium traces than from its threshold-based inferred spikes | Report the raw-ΔF/F baseline next to every model result; OASIS is in scope as the causal baseline (Step 8) |
-| CASCADE's window includes future frames; our GRU is causal | Report CASCADE's number as context, compare against a causal baseline |
+| CASCADE's window includes future frames; our GRU is causal | Report CASCADE's number as context, compare against a causal baseline. Done Nov 24: retrained on our split ([bench/cascade_baseline.py](bench/cascade_baseline.py)), test median 0.933 vs. 0.848 for the GRU |
 | A cell's MAC savings can vanish behind fixed per-neuron work or state-memory ports | Screen with S2's bound model before writing any HLS (Step 2.5) |
 | N may be limited by state memory, not compute | State is N × H × W bits (10,000 × 32 × 16 = 5.1 Mb); size BRAM/URAM early in Step 6 |
 | Throughput alone will not beat the CPU baselines (Nov 23): OASIS handles ≈ 900k neurons per frame on one core, and the PyTorch GRU (H = 16, 8 threads) 100k neurons in 6.2 ms of the 33.3 ms frame (21 ms on one thread), while the K26's on-chip state memory caps the kernel at tens of thousands of neurons | Claim per-frame latency instead (decided Nov 23) |
@@ -142,8 +142,9 @@ Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 
   | GRU H = 16 | 0.725 | 0.824 | 0.866 | 0.824 | 0.852 | 0.862 |
   | OASIS | 0.689 | 0.758 | 0.810 | 0.702 | 0.857 | 0.854 |
   | raw ΔF/F | 0.527 | 0.673 | 0.763 | 0.689 | 0.765 | 0.805 |
+  | *CASCADE, non-causal ceiling* | *0.896* | *0.933* | *0.948* | *0.919* | *0.924* | *0.945* |
 
-  The GRU beats OASIS in every validation bin and in the low and high test bins. It ties OASIS on test medium (−0.005, within seed spread).
+  The GRU beats OASIS in every validation bin and in the low and high test bins. It ties OASIS on test medium (−0.005, within seed spread). CASCADE (Nov 24, `python -m bench.cascade_baseline`: its network and training recipe retrained on our training split, 5-model ensemble, ≈ 1 s of lookahead) sits 0.07–0.17 above the GRU per bin: the price of being causal. Details: [tables/baselines.md](tables/baselines.md).
 - **Fixed point** (Step 4, `runs/H16_all_s1/fixed_accuracy.csv`): the default 16-bit formats (data 16,6; weight 16,4; state 16,2; act 16,2; out 16,8; acc 32,12) pass at the first ladder step. Validation drop ≤ 0.0006 in every bin; test drop ≤ 0.0004.
 - **CPU baseline at H = 16** (Nov 24, `runs/H16_all_s1`, 1,000 frames; [bench/results/cpu_baseline.csv](bench/results/cpu_baseline.csv)), frame time p50 / p99 in ms:
 
