@@ -16,7 +16,7 @@ is under 0.01 in every noise bin, on validation. Test is reported, never used to
 --ladder follows the rule's order for a miss, stopping at the first step that passes:
   1. the given formats (default 16-bit)
   2. weights to 18 bits            free: the DSP48E2 multiplier is 18 x 27
-  3. data, activations, output +2   free up to 27 bits
+  3. data, activations, output +2   free up to 27 bits (and the conv front end's output, if any)
   4. hidden state +2                costs state memory, so it lowers N: report N at both widths
   5. hidden state +4
 Extra bits are fractional; set integer bits from quant.profile_ranges first, since this
@@ -57,7 +57,7 @@ def ladder(base):
     def widen(f, keys, bits, cap=None):
         return f | {k: (min(cap, f[k][0] + bits) if cap else f[k][0] + bits, f[k][1]) for k in keys}
     s1 = base | {"weight": (max(DSP_WEIGHT_BITS, base["weight"][0]), base["weight"][1])}
-    s2 = widen(s1, ("data", "act", "out"), 2, DSP_OTHER_BITS)
+    s2 = widen(s1, ("data", "act", "out", "feat"), 2, DSP_OTHER_BITS)
     steps = [("given", base), ("weights-18", s1), ("data-act-out+2", s2),
              ("state+2", widen(s2, ("state",), 2)), ("state+4", widen(s2, ("state",), 4))]
     out = []

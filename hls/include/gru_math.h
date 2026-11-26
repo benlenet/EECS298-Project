@@ -35,6 +35,17 @@ inline state_t gru_row(data_t x, state_t h_j,
     return state_t((1 - z) * n + z * h_j);
 }
 
+// The same row when the input terms (bias included) are already summed, as with the conv
+// front end's C inputs: xi_g = b_ih[g] + sum_c W_ih[g][c] * u[c].
+inline state_t gru_row_pre(acc_t xi_r, acc_t xi_z, acc_t xi_n, state_t h_j,
+                           acc_t hh_r, acc_t hh_z, acc_t hh_n) {
+#pragma HLS INLINE
+    act_t r = sigmoid_lut(xi_r + hh_r);
+    act_t z = sigmoid_lut(xi_z + hh_z);
+    act_t n = tanh_lut(xi_n + acc_t(r * hh_n));
+    return state_t((1 - z) * n + z * h_j);
+}
+
 inline out_t relu_out(acc_t y) {
 #pragma HLS INLINE
     return y < 0 ? out_t(0) : out_t(y);

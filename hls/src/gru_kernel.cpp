@@ -10,6 +10,8 @@
 
 #include "gru_math.h"
 
+static_assert(GRU_CONV_TAPS == 0, "the kernel has no conv front end yet; only hls/include/gru_ref.h does");
+
 // On-chip weights, loaded once over AXI.
 static weight_t w_ih[3][H], b_ih[3][H], b_hh[3][H];
 static weight_t w_hh[3][H][H];
