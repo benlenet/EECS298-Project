@@ -64,6 +64,7 @@ def test_run_names(data, tmp_path):
     assert name("--cell", "ligru", "--freeze-recurrent") == "ligru-frozen_H4_all_s0"
     assert name("--cell", "ligru") == "ligru_H4_all_s0"                 # clipped (default c = 1)
     assert name("--cell", "ligru", "--clip", "inf") == "ligru-relu_H4_all_s0"
+    assert name("--target-delay", "8") == "H4_all_s0_D8"            # never overwrites the D = 3 runs
 
 
 def test_frozen_recurrent_weights_do_not_train(data, tmp_path):

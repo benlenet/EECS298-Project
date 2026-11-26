@@ -19,6 +19,7 @@ overwriting each other. The cell column is the run's label: rgru, miru-learn and
 (unclipped) are separate rows. Rebuild without training:
 
     python -m train.sweep --tabulate
+    python -m train.sweep --tabulate --target-delay 31     # -> runs/sweep_results_D31.csv
 """
 
 import argparse
@@ -30,7 +31,7 @@ import numpy as np
 
 from data.pipeline import NOISE_BINS
 from train.model import CELLS, n_state_layers
-from train.train import cell_label, parser as train_parser
+from train.train import DEFAULT_DELAY, cell_label, parser as train_parser
 from train.train import run
 
 
@@ -68,7 +69,8 @@ def main():
 
 
 def tabulate(out_dir, target_delay):
-    """Write out_dir/sweep_results.csv from every out_dir/*/metrics.json trained at target_delay."""
+    """Write out_dir/sweep_results.csv (sweep_results_D<d>.csv at a non-default delay) from every
+    out_dir/*/metrics.json trained at target_delay."""
     results = {}   # (label, H, trained_on, split, eval_on) -> [median corr per seed]
     layers = {}
     for f in sorted(out_dir.glob("*/metrics.json")):
@@ -82,7 +84,7 @@ def tabulate(out_dir, target_delay):
             for ev in ("all", *NOISE_BINS):
                 results.setdefault(key + (split, ev), []).append(m[split][ev]["median"])
 
-    out = out_dir / "sweep_results.csv"
+    out = out_dir / ("sweep_results.csv" if target_delay == DEFAULT_DELAY else f"sweep_results_D{target_delay}.csv")
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="") as f:
         w = csv.writer(f)

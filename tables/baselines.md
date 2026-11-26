@@ -29,7 +29,7 @@ Bold marks the best causal method in each column.
 
 **Among causal methods**, the GRU beats OASIS in every validation bin and in the test low and high bins. Its lead is largest at low noise: +0.04 on validation, +0.12 on test. On test medium it is 0.005 behind OASIS, within seed spread, so a tie. Both are well above raw ΔF/F.
 
-**Against the non-causal ceiling**, the GRU is 0.13 below on validation and 0.09 below on test. The gap is widest on validation low noise (0.17); elsewhere it is 0.07–0.11. Causal methods score 0.05–0.12 lower on validation than on test, CASCADE only 0.01 lower, so the validation neurons are mainly harder when the model cannot look ahead.
+**Against the non-causal ceiling**, the GRU is 0.13 below on validation and 0.09 below on test. The gap is widest on validation low noise (0.17); elsewhere it is 0.07–0.11. Retraining the GRU with CASCADE's lookahead (D = 31) recovers most of it: 0.899 validation at H = 16, 0.910 at H = 32 ([lookahead.md](lookahead.md)). Causal methods score 0.05–0.12 lower on validation than on test, CASCADE only 0.01 lower, so the validation neurons are mainly harder when the model cannot look ahead.
 
 ## CASCADE details
 

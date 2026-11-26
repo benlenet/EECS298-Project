@@ -5,6 +5,7 @@
     python -m train.train --cell miru --hidden 16           # Step 2.5 candidate cell
     python -m train.train --freeze-recurrent                # RGRU ablation: recurrent weights stay random
     python -m train.train --target-delay 0                  # score output t against the rate at t, not t - 3
+    python -m train.train --hidden 16 --target-delay 31     # CASCADE's lookahead; run folder H16_all_s0_D31
 
 Writes runs/<name>/: model.pt, weights.npz (for quant/export_hls.py), metrics.json, log.csv.
 Every model is evaluated on every noise bin. The output at frame t is scored against the
@@ -25,6 +26,8 @@ import torch
 from data.pipeline import NOISE_BINS, SPLITS, load_processed
 from train.metrics import score
 from train.model import CELLS, SpikeRNN
+
+DEFAULT_DELAY = 3   # frames (100 ms at 30 Hz); runs at another delay get a _D<d> suffix
 
 
 def delay_target(rate, d):
@@ -114,6 +117,8 @@ def run_name(args):
         return args.name
     label = cell_label(args)
     base = f"H{args.hidden}_{args.noise_bin}_s{args.seed}"
+    if args.target_delay != DEFAULT_DELAY:
+        base += f"_D{args.target_delay}"
     return base if label == "gru" else f"{label}_{base}"
 
 
@@ -202,7 +207,7 @@ def parser():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--length", type=int, default=256, help="frames per window that count toward the loss")
     p.add_argument("--warmup", type=int, default=32, help="frames per window excluded from the loss")
-    p.add_argument("--target-delay", type=int, default=3,
+    p.add_argument("--target-delay", type=int, default=DEFAULT_DELAY,
                    help="output at frame t predicts the rate at t - D (frames); also applied to the baseline")
     p.add_argument("--batch", type=int, default=64)
     p.add_argument("--steps-per-epoch", type=int, default=200)

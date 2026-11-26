@@ -6,6 +6,7 @@ Accuracy results ready to drop into the paper. `runs/` is git-ignored, so these 
 |---|---|
 | [h_sweep.md](h_sweep.md) | Step 3: GRU accuracy vs. hidden size H, and the knee-rule choice |
 | [baselines.md](baselines.md) | GRU H = 16 vs. OASIS, raw ΔF/F and the non-causal CASCADE ceiling, per noise bin |
+| [lookahead.md](lookahead.md) | The GRU retrained with CASCADE's lookahead (D = 31): how much of CASCADE's lead is lookahead |
 | [candidates.md](candidates.md) | Step 2.5: every candidate cell's validation accuracy against the GRU guardrail, and the decision |
 | [fixed_point.md](fixed_point.md) | Step 4: float vs. 16-bit fixed point on the deployed model |
 
