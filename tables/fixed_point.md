@@ -16,3 +16,15 @@ Formats (total bits, integer bits): data 16,6; weight 16,4; state 16,2; activati
 | test | high | 0.8639 | 0.8638 | 0.0001 |
 
 Largest drop: 0.0004 (validation, low noise). Rerun Nov 25 on the rebuilt data's noise bins; under the earlier bins the largest drop was 0.0006. The HLS kernel matches this reference exactly in C simulation (0 mismatches, 1,000 neurons × 200 frames), so the board should give the fixed-point column.
+
+## Conv front end (not deployed)
+
+The GRU with the causal 5-tap, 8-channel conv front end ([training_options.md](training_options.md)), H = 16, all 3 seeds (`runs/H16_all_s<seed>_conv5/fixed_accuracy.csv`). The bit-exact reference implements the front end (`gru_ref_step_conv` in [hls/include/gru_ref.h](../hls/include/gru_ref.h), built when the exported header sets `GRU_CONV_TAPS`); the kernel does not yet, and refuses to build with it. Conv weights use weight_t; the conv output after ReLU is a new format, feat 16,8, since it was profiled at 0 to about 103 on training data. Its 4 past samples are kept as data_t.
+
+| Seed | val float → fixed (all) | Largest val drop (bin) | Largest test drop (bin) |
+|---|---|---|---|
+| s0 | 0.8062 → 0.8059 | 0.0003 (all) | 0.0002 (low) |
+| s1 | 0.8077 → 0.8076 | 0.0001 (all, high) | 0.0000 (medium) |
+| s2 | 0.8021 → 0.8026 | 0.0003 (low) | 0.0002 (high) |
+
+It passes at the first step of the ladder, with the same 16-bit formats as the deployed GRU plus feat 16,8. Adding the front end to the reference left the deployed model's fixed-point numbers bit-identical (rerun Nov 26).
