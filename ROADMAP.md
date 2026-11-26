@@ -120,7 +120,7 @@ Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 
 
 - **Knee rule for H** ([train/knee.py](train/knee.py)): the smallest H whose median validation correlation (mean over 3 seeds) is within 0.01 of the best H's in every noise bin. In a bin where the best H's seed std exceeds 0.01, the tolerance widens to that std. If the best H is the largest swept and still more than the tolerance above the next one, take it and say in the paper that accuracy was still climbing.
 - **Fixed-point pass rule** ([quant/accuracy.py](quant/accuracy.py)): a format passes if the float → fixed drop in median validation correlation is under 0.01 in every noise bin, same trained model, same neurons, measured on the bit-exact C++ reference. On a miss, widen in this order: weights to 18 bits, then data, activations and output by 2 bits (both free in DSPs: the DSP48E2 multiplies 18 × 27), then the hidden state by 2, then 4 (it sets N; report N at both widths). Test drops are reported, never used to choose.
-- **OASIS** ([bench/oasis_baseline.py](bench/oasis_baseline.py)): online AR(1) OASIS in NumPy (the `oasis-deconv` package is source-only), read causally with the same delay and Gaussian as the target, one decay time and s_min for all neurons chosen on validation. Its spikes match the official `oasis-deconv` 0.3.2 to machine precision (tested). First run (Nov 23, D = 3): τ = 2.0 s, s_min = 0; test median 0.843 (low 0.702 / medium 0.857 / high 0.854) against 0.764 for raw ΔF/F.
+- **OASIS** ([bench/oasis_baseline.py](bench/oasis_baseline.py)): online AR(1) OASIS in NumPy (the `oasis-deconv` package is source-only), read causally with the same delay and Gaussian as the target, one decay time and s_min for all neurons chosen on validation. Its spikes match the official `oasis-deconv` 0.3.2 to machine precision (tested). First run (Nov 23, D = 3): τ = 2.0 s, s_min = 0; test median 0.843 (low 0.695 / medium 0.862 / high 0.854, rebuilt-data bins) against 0.764 for raw ΔF/F.
 - **OASIS throughput** ([bench/oasis_throughput.py](bench/oasis_throughput.py), official compiled package): 0.037 µs per neuron-frame (f64; 0.034 f32) on one desktop core, amortized over whole-trace calls: an upper bound of ≈ 900,000 neurons per 33.3 ms frame. Log: [bench/results/oasis_throughput.csv](bench/results/oasis_throughput.csv).
 
 ## Results
@@ -129,25 +129,25 @@ Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 
 
   | H | val all | val low | val medium | val high | test all |
   |---|---|---|---|---|---|
-  | 8 | 0.784 ± 0.005 | 0.706 ± 0.021 | 0.809 ± 0.008 | 0.852 ± 0.007 | 0.844 |
-  | **16** | **0.795 ± 0.008** | **0.725 ± 0.012** | **0.824 ± 0.002** | **0.866 ± 0.001** | **0.848** |
-  | 32 | 0.793 ± 0.005 | 0.719 ± 0.010 | 0.829 ± 0.004 | 0.869 ± 0.001 | 0.857 |
-  | 64 | 0.797 ± 0.001 | 0.719 ± 0.005 | 0.827 ± 0.003 | 0.865 ± 0.003 | 0.858 |
+  | 8 | 0.784 ± 0.005 | 0.728 ± 0.015 | 0.864 ± 0.006 | 0.849 ± 0.012 | 0.844 |
+  | **16** | **0.795 ± 0.008** | **0.748 ± 0.008** | **0.878 ± 0.000** | **0.866 ± 0.001** | **0.848** |
+  | 32 | 0.793 ± 0.005 | 0.743 ± 0.003 | 0.875 ± 0.002 | 0.869 ± 0.001 | 0.857 |
+  | 64 | 0.797 ± 0.001 | 0.746 ± 0.001 | 0.875 ± 0.002 | 0.865 ± 0.003 | 0.858 |
 
-  Knee rule: **H = 16** (best is H = 16 in low, H = 32 in medium and high, all within 0.01; not still climbing). Deployed seed: s1, the best validation median of the three (`runs/H16_all_s1`).
+  Per-bin numbers here and below are under the rebuilt data's noise bins (Nov 25; noise measured at each recording's original frame rate, [tables/README.md](tables/README.md)); the traces and so the models and "all" columns are unchanged, and runs were rescored, not retrained. Knee rule: **H = 16** (best is H = 16 in low and medium, H = 32 in high, all within 0.01; not still climbing; the earlier bins also gave H = 16). Deployed seed: s1, the best validation median of the three (`runs/H16_all_s1`).
 - **GRU H = 16 vs baselines** (seed mean, median correlation per bin):
 
   | | val low | val medium | val high | test low | test medium | test high |
   |---|---|---|---|---|---|---|
-  | GRU H = 16 | 0.725 | 0.824 | 0.866 | 0.824 | 0.852 | 0.862 |
-  | OASIS | 0.689 | 0.758 | 0.810 | 0.702 | 0.857 | 0.854 |
-  | raw ΔF/F | 0.527 | 0.673 | 0.763 | 0.689 | 0.765 | 0.805 |
-  | *CASCADE, non-causal ceiling* | *0.896* | *0.933* | *0.948* | *0.919* | *0.924* | *0.945* |
+  | GRU H = 16 | 0.748 | 0.878 | 0.866 | 0.811 | 0.857 | 0.862 |
+  | OASIS | 0.689 | 0.798 | 0.813 | 0.695 | 0.862 | 0.854 |
+  | raw ΔF/F | 0.517 | 0.707 | 0.764 | 0.675 | 0.775 | 0.805 |
+  | *CASCADE, non-causal ceiling* | *0.891* | *0.972* | *0.951* | *0.918* | *0.952* | *0.945* |
 
-  The GRU beats OASIS in every validation bin and in the low and high test bins. It ties OASIS on test medium (−0.005, within seed spread). CASCADE (Nov 24, `python -m bench.cascade_baseline`: its network and training recipe retrained on our training split, 5-model ensemble, ≈ 1 s of lookahead) sits 0.07–0.17 above the GRU per bin: the price of being causal. Details: [tables/baselines.md](tables/baselines.md).
-- **GRU with CASCADE's lookahead** (Nov 25; D = 31 instead of 3, 3 seeds; [tables/lookahead.md](tables/lookahead.md)): validation median 0.899 at H = 16 and 0.910 at H = 32 (knee H = 32 at this delay), against 0.795 at D = 3 and CASCADE's 0.906 single model / 0.921 ensemble. Lookahead, not architecture, is most of CASCADE's lead; D = 31 (1.03 s) is outside the closed-loop limit, so the deployed D = 3 stands.
-- **Step 2.5 accuracy (S5)** (Nov 25; every candidate at 8 / 16 / 32 state words, 3 seeds, trained like the GRU; [tables/candidates.md](tables/candidates.md)). No cell passes the guardrail at 16 words or fewer: at 16 words each is 0.05–0.09 below the GRU in the low-noise bin. MGU passes only at H = 32; Li-GRU (clip c = 1, set by the 16-bit state format because the profiled ranges are far wider) misses at H = 32 by 0.007 in the low bin; minGRU, MiRU-2 (fixed and learned) and RGRU fail at every H. At H = 32 the cost model predicts S = 0.39 for MGU (2,208 MACs per neuron-step against 864 for the GRU at H = 16). **No cell has S > 1, so the GRU stays** (winner rule 2); S3–S4 HLS micro-kernels are not needed.
-- **Training options at H = 16** (Nov 24; gcamp-cortex rebuilt with causal resampling and noise measured at each recording's original frame rate; D = 3, 3 seeds; `runs/cortex/`). Validation only, median correlation, mean over seeds (± seed std). The noise bins use the new noise measure, so compare rows here with each other, not with the bins above.
+  The GRU beats OASIS in every validation bin and in the low and high test bins. It ties OASIS on test medium (−0.005, within seed spread). CASCADE (Nov 24, `python -m bench.cascade_baseline`: its network and training recipe retrained on our training split, 5-model ensemble, ≈ 1 s of lookahead; retrained Nov 25 on the rebuilt data) sits 0.08–0.14 above the GRU per bin: the price of being causal. Details: [tables/baselines.md](tables/baselines.md).
+- **GRU with CASCADE's lookahead** (Nov 25; D = 31 instead of 3, 3 seeds; [tables/lookahead.md](tables/lookahead.md)): validation median 0.899 at H = 16 and 0.910 at H = 32 (knee H = 32 at this delay), against 0.795 at D = 3 and CASCADE's 0.912 single model / 0.923 ensemble. Lookahead, not architecture, is most of CASCADE's lead; per bin, CASCADE still leads by about 0.02 single against single and ensemble against ensemble (GRU 3-seed ensemble at H = 32: 0.922); D = 31 (1.03 s) is outside the closed-loop limit, so the deployed D = 3 stands.
+- **Step 2.5 accuracy (S5)** (Nov 25; every candidate at 8 / 16 / 32 state words, 3 seeds, trained like the GRU; [tables/candidates.md](tables/candidates.md)). No cell passes the guardrail at 16 words or fewer: at 16 words each is 0.055–0.115 below the GRU in the low-noise bin. Under the rebuilt data's bins, MGU and Li-GRU (clip c = 1, set by the 16-bit state format because the profiled ranges are far wider) pass only at H = 32; under the earlier bins the clipped Li-GRU missed there by 0.007, so margins this small are not meaningful. minGRU, MiRU-2 (fixed and learned) and RGRU fail at every H. At H = 32 the cost model predicts S = 0.39 for MGU and Li-GRU (2,208 MACs per neuron-step against 864 for the GRU at H = 16). **No cell has S > 1, so the GRU stays** (winner rule 2); S3–S4 HLS micro-kernels are not needed.
+- **Training options at H = 16** (Nov 24; gcamp-cortex rebuilt with causal resampling and noise measured at each recording's original frame rate; D = 3, 3 seeds; `runs/cortex/`). Validation only, median correlation, mean over seeds (± seed std). These are separate runs from the Step 3 sweep (`runs/`), so they differ slightly from it in the bins.
 
   | Training | val all | val low | val medium | val high | val R² (median) | val at added noise 4 | val at added noise 8 |
   |---|---|---|---|---|---|---|---|
@@ -158,7 +158,8 @@ Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 
   | Raw ΔF/F | 0.640 | 0.517 | 0.707 | 0.764 | | | |
 
   The rebuilt data leave the Step 3 result unchanged (0.795 ± 0.008 either way). Neuron weighting gains 0.013 overall and 0.04 in the low bin and varies less between seeds (± 0.002 against ± 0.008), but loses 0.03 in the medium bin, so the defaults stay at the Step 3 settings until we decide. Noise training costs 0.03 on clean validation and gains 0.05 at added noise level 4 and 0.15 at level 8 (CASCADE's noise measure; about 90% of these neurons are below 2). Test was not looked at.
-- **Fixed point** (Step 4, `runs/H16_all_s1/fixed_accuracy.csv`): the default 16-bit formats (data 16,6; weight 16,4; state 16,2; act 16,2; out 16,8; acc 32,12) pass at the first ladder step. Validation drop ≤ 0.0006 in every bin; test drop ≤ 0.0004.
+- **Neuron weighting and a conv front end, checked by dataset-fold CV** (Nov 25; [tables/training_options.md](tables/training_options.md)). 5 folds by dataset over the 10 non-test gcamp-cortex datasets, H = 16, 2 seeds, 193 held-out neurons pooled. Median correlation: Step 3 GRU 0.782, neuron-weighted 0.800, GRU + causal 5-tap 8-channel conv (`--conv-taps 5`) 0.808. Both gain in every noise bin and every held-out fold (conv: 92% of neurons improve); the medium-bin loss of neuron weighting on the main split (9 validation neurons) does not reappear on 62. On the main split the conv model is 0.805 at H = 16 (knee stays H = 16); neuron weighting moves the knee to H = 64, still climbing. The conv costs 1,240 MACs and 20 state words per neuron-step against 864 and 16, and a kernel change. Not yet run: the two combined, and the conv model in fixed point. Adoption is the team's call; the defaults are unchanged.
+- **Fixed point** (Step 4, `runs/H16_all_s1/fixed_accuracy.csv`): the default 16-bit formats (data 16,6; weight 16,4; state 16,2; act 16,2; out 16,8; acc 32,12) pass at the first ladder step. Validation drop ≤ 0.0004 in every bin (rebuilt-data bins; ≤ 0.0006 under the earlier bins); test drop ≤ 0.0001.
 - **CPU baseline at H = 16** (Nov 24, `runs/H16_all_s1`, 1,000 frames; [bench/results/cpu_baseline.csv](bench/results/cpu_baseline.csv)), frame time p50 / p99 in ms:
 
   | N | 8 threads | 1 thread |

@@ -8,10 +8,13 @@ Accuracy results ready to drop into the paper. `runs/` is git-ignored, so these 
 | [baselines.md](baselines.md) | GRU H = 16 vs. OASIS, raw ΔF/F and the non-causal CASCADE ceiling, per noise bin |
 | [lookahead.md](lookahead.md) | The GRU retrained with CASCADE's lookahead (D = 31): how much of CASCADE's lead is lookahead |
 | [candidates.md](candidates.md) | Step 2.5: every candidate cell's validation accuracy against the GRU guardrail, and the decision |
+| [training_options.md](training_options.md) | Neuron-weighted training and a causal conv front end, on the main split and by dataset-fold cross-validation |
 | [fixed_point.md](fixed_point.md) | Step 4: float vs. 16-bit fixed point on the deployed model |
 
 **Metric** (decided Nov 23, [ROADMAP.md](../ROADMAP.md)): Pearson correlation between predicted and ground-truth spike rate for each neuron, reported as the median across neurons, per noise bin. H is chosen on validation; test is reported only.
 
-**Data:** CASCADE at 30 Hz (`data/processed/cascade_30hz.npz`), target delay D = 3 frames. Validation has 34 neurons (low 13 / medium 10 / high 11), test 61 (low 21 / medium 21 / high 19).
+**Data:** CASCADE at 30 Hz (`data/processed/cascade_30hz.npz`), target delay D = 3 frames. Validation has 34 neurons (low 14 / medium 9 / high 11), test 61 (low 25 / medium 17 / high 19).
 
-Numbers as of Nov 24, 2026 (`ben/training`).
+**Noise bins** come from each recording's noise level, measured at its original frame rate before resampling to 30 Hz (the rebuilt pipeline from `aidan/training-improvements`, merged Nov 25). The earlier pipeline measured it after resampling; 9 of the 95 validation and test neurons are in a different bin under the new measure (7 moved down a bin, mostly medium to low, and 2 moved up). The traces themselves are bit-identical between the two builds (every neuron is recorded at 30 Hz or faster), so the "all" columns did not change; finished runs were rescored with `python -m train.rescore` rather than retrained. Per-bin differences under 0.01 flipped between the two builds, so do not read them as meaningful.
+
+Numbers as of Nov 25, 2026 (`ben/training`).
