@@ -171,6 +171,8 @@ def variant_label(cfg):
     label = cell_label(c)
     if c.get("layers", 1) != 1:
         label += f"+L{c['layers']}"
+    if c.get("conv_taps", 0):
+        label += f"+conv{c['conv_taps']}"
     if c.get("loss", "mse") != "mse":
         label += f"+{c['loss']}"
     if c.get("sample", "length") != "length":
@@ -199,6 +201,8 @@ def run_name(args):
         base += f"_D{args.target_delay}"
     if getattr(args, "layers", 1) != 1:
         base = f"L{args.layers}{base}"
+    if getattr(args, "conv_taps", 0):
+        base += f"_conv{args.conv_taps}"
     if getattr(args, "loss", "mse") != "mse":
         base += f"_{args.loss}"
     if getattr(args, "sample", "length") != "length":
@@ -238,7 +242,7 @@ def run(args):
 
     model = SpikeRNN(args.hidden, args.out_act, cell=args.cell, freeze_recurrent=args.freeze_recurrent,
                      clip=args.clip, miru_lambda=args.miru_lambda, miru_beta=args.miru_beta,
-                     miru_learn=args.miru_learn, layers=args.layers).to(device)
+                     miru_learn=args.miru_learn, layers=args.layers, conv_taps=args.conv_taps).to(device)
     opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=args.lr)
     name = run_name(args)
     out_dir = Path(args.out) / name
@@ -308,6 +312,8 @@ def parser():
     p.add_argument("--hidden", type=int, default=32)
     p.add_argument("--layers", type=int, default=1,
                    help="stacked GRU layers; > 1 only for accuracy-headroom probes (quant/ and HLS handle one layer)")
+    p.add_argument("--conv-taps", type=int, default=0,
+                   help="GRU only: causal conv front end of this many taps (8 channels, ReLU); 0 = none")
     p.add_argument("--cell", choices=CELLS, default="gru", help="recurrent cell (Step 2.5); equations in train/model.py")
     p.add_argument("--freeze-recurrent", action="store_true", help="keep h -> gate matrices at random init (RGRU ablation; not mingru)")
     p.add_argument("--clip", type=float, default=1.0,

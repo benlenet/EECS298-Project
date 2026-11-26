@@ -14,6 +14,11 @@ Every Step 2.5 cell sits behind one interface, SpikeRNN(hidden, cell=...):
     miru    MiRU-2 (Zyarah & Kudithipudi 2025): no gates, fixed or learned per-unit lambda, beta in (0, 1).
                 n = tanh(W x + U (beta * h) + b); h' = lambda h + (1 - lambda) n
 
+conv_taps=K (GRU only) puts a causal convolution in front of the GRU: CONV_CHANNELS filters of
+K taps over the last K input samples, ReLU, as the GRU's input (Vinooooos's native-rate CNN-GRU,
+tested here on the 30 Hz protocol). Its state per neuron is the GRU's H words plus the last
+K - 1 samples.
+
 freeze_recurrent=True keeps every h -> gate matrix at its random init (the RGRU ablation,
 Hameed & Zyarah 2026). Unidirectional is mandatory: each step sees only current and past frames,
 which is what the hardware sees at run time.
@@ -28,6 +33,7 @@ from torch import nn
 from quant.cells_numpy import cell_of
 
 CELLS = ("gru", "mgu", "ligru", "mingru", "miru")
+CONV_CHANNELS = 8
 
 
 def n_state_layers(cell):
@@ -155,12 +161,16 @@ class SpikeRNN(nn.Module):
     """Input 1 -> one recurrent cell (H) -> Linear(H, 1) -> ReLU/Softplus."""
 
     def __init__(self, hidden=32, out_act="relu", cell="gru", freeze_recurrent=False,
-                 clip=1.0, miru_lambda=0.7, miru_beta=0.55, miru_learn=False, layers=1):
+                 clip=1.0, miru_lambda=0.7, miru_beta=0.55, miru_learn=False, layers=1, conv_taps=0):
         super().__init__()
         if cell not in CELLS:
             raise ValueError(f"unknown cell {cell!r}; choose from {CELLS}")
         if layers != 1 and cell != "gru":
             raise ValueError("layers > 1 is only supported for the GRU")
+        if conv_taps and (cell != "gru" or conv_taps < 2):
+            raise ValueError("conv_taps needs the GRU and at least 2 taps")
+        self.conv_taps = int(conv_taps)
+        self.front = nn.Conv1d(1, CONV_CHANNELS, conv_taps) if conv_taps else None
         self.hidden = hidden
         self.out_act = out_act
         self.cell_name = cell
@@ -168,7 +178,8 @@ class SpikeRNN(nn.Module):
         # layers > 1 is for accuracy-headroom probes only: quant/ and the HLS kernel handle one layer.
         self.layers = int(layers)
         if cell == "gru":
-            self.gru = nn.GRU(input_size=1, hidden_size=hidden, num_layers=layers, batch_first=True)
+            self.gru = nn.GRU(input_size=CONV_CHANNELS if conv_taps else 1, hidden_size=hidden,
+                              num_layers=layers, batch_first=True)
         elif cell == "mgu":
             self.cell = MGUCell(hidden)
         elif cell == "ligru":
@@ -192,7 +203,16 @@ class SpikeRNN(nn.Module):
         return [f"cell.{n}" for n in self.cell.recurrent_weight_names()]
 
     def forward(self, x, h0=None):
-        """x: (batch, time) normalized dF/F. Returns rates (batch, time) and the last state (layers, batch, H)."""
+        """x: (batch, time) normalized dF/F. Returns rates (batch, time) and the last state (layers, batch, H);
+        with a conv front end the state is (h, last conv_taps - 1 samples), so chunks can follow each other."""
+        if self.front is not None:
+            h0, hist = h0 if h0 is not None else (None, x.new_zeros(x.shape[0], self.conv_taps - 1))
+            samples = torch.cat([hist, x], dim=1)
+            u = torch.relu(self.front(samples.unsqueeze(1))).transpose(1, 2)   # (batch, time, channels)
+            hs, h = self.gru(u, h0)
+            y = self.out(hs).squeeze(-1)
+            y = torch.relu(y) if self.out_act == "relu" else nn.functional.softplus(y)
+            return y, (h, samples[:, -(self.conv_taps - 1):])
         if self.cell_name == "gru":
             hs, h = self.gru(x.unsqueeze(-1), h0)
         else:
@@ -213,6 +233,8 @@ class SpikeRNN(nn.Module):
                   "cell": np.array(self.cell_name), "clip": np.float32(self.clip)}
         if self.layers != 1:
             config["layers"] = np.array(self.layers)
+        if self.conv_taps:
+            config["conv_taps"] = np.array(self.conv_taps)
         return config | arrays | extra
 
     def export_npz(self, path, **extra):
@@ -225,7 +247,8 @@ class SpikeRNN(nn.Module):
         cell = cell_of(w)
         model = cls(int(w["hidden"]), str(w["out_act"]), cell=cell,
                     clip=float(w["clip"]) if "clip" in w else 1.0,
-                    miru_learn="cell.lam_logit" in w, layers=int(w["layers"]) if "layers" in w else 1)
+                    miru_learn="cell.lam_logit" in w, layers=int(w["layers"]) if "layers" in w else 1,
+                    conv_taps=int(w["conv_taps"]) if "conv_taps" in w else 0)
         model.load_state_dict({k: torch.from_numpy(np.asarray(w[k])) for k in model.state_dict()})
         return model.eval()
 

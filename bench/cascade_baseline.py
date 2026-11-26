@@ -32,8 +32,9 @@ Where it differs from CASCADE, so the comparison with the GRU stays like for lik
   trace is zero-padded so every frame gets an estimate; scoring skips the first `warmup`
   frames, so only the last 32 frames of each recording see padding.
 
-Writes runs/cascade_D<delay>/metrics.json: ensemble scores (CASCADE's prediction) and each
-member's scores.
+Writes runs/cascade_D<delay>/: metrics.json with ensemble scores (CASCADE's prediction) and each
+member's scores, and model_s<seed>.pt per member, so the ensemble can be rescored without
+retraining (--rescore) when the data's noise bins change.
 """
 
 import argparse
@@ -129,18 +130,27 @@ def main(argv=None):
     p.add_argument("--batch", type=int, default=1024)
     p.add_argument("--lr", type=float, default=0.05)
     p.add_argument("--out", default="runs")
+    p.add_argument("--rescore", action="store_true", help="score the saved members on the current data, no training")
     a = p.parse_args(argv)
 
     train = load_scored(a.data, 0, a.min_len)[0]["train"]          # undelayed rate: the window's centre
     split, meta = load_scored(a.data, a.target_delay, a.min_len)   # scored exactly like the GRU
     scale = meta["input_scale"]
     trace, starts, targets = train_windows(train, scale)
-    print(f"{len(train)} training recordings, {len(starts):,} windows")
+    if not a.rescore:
+        print(f"{len(train)} training recordings, {len(starts):,} windows")
 
+    out = Path(a.out) / f"cascade_D{a.target_delay}"
+    out.mkdir(parents=True, exist_ok=True)
     preds = {s: [] for s in ("val", "test")}
     members = []
     for seed in range(a.ensemble):
-        model = fit(trace, starts, targets, seed, a.epochs, a.batch, a.lr)
+        if a.rescore:
+            model = CascadeNet()
+            model.load_state_dict(torch.load(out / f"model_s{seed}.pt"))
+        else:
+            model = fit(trace, starts, targets, seed, a.epochs, a.batch, a.lr)
+            torch.save(model.state_dict(), out / f"model_s{seed}.pt")
         m = {}
         for s in preds:
             p_s = [delay_target(np.maximum(predict(model, r["dff"], scale), 0), a.target_delay) for r in split[s]]
@@ -153,8 +163,6 @@ def main(argv=None):
     for s in preds:
         mean = [np.mean(ps, axis=0) for ps in zip(*preds[s])]
         metrics[s] = score(mean, split[s], a.warmup)
-    out = Path(a.out) / f"cascade_D{a.target_delay}"
-    out.mkdir(parents=True, exist_ok=True)
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2))
     for s in preds:
         print(f"ensemble {s}: " + ", ".join(f"{b} {metrics[s][b]['median']:.4f}" for b in ("all", "low", "medium", "high")))
