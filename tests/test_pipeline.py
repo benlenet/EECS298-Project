@@ -1,12 +1,13 @@
 """data/pipeline.py on synthetic files with the quirks found in the real CASCADE ground truth."""
 
+import csv
 import json
 
 import numpy as np
 import pytest
 from scipy.io import savemat
 
-from data.pipeline import build, load_cascade_file, load_processed
+from data.pipeline import build, dataset_folds, load_cascade_file, load_processed, noise_level, resample_recording
 
 
 def recording(n=600, fs=30.0, seed=0, **override):
@@ -132,3 +133,60 @@ def test_build_refuses_unknown_dataset_ids(tmp_path):
     write_neuron(raw / "DS01-indicator" / "n0_mini.mat", recording())
     with pytest.raises(SystemExit, match="DS99"):
         build(raw, tmp_path / "out", datasets=("DS01", "DS99"))
+
+
+def _future_change_leaves_past(orig_fs, n=200, j=120):
+    """Change one sample; every 30 Hz frame that ends before that sample was taken must not move."""
+    rng = np.random.default_rng(0)
+    t = np.arange(n) / orig_fs
+    rec = {"fluo_time": t, "dff": rng.standard_normal(n), "spike_times": np.array([1.0])}
+    a, _, _ = resample_recording(rec)
+    rec2 = dict(rec, dff=rec["dff"].copy())
+    rec2["dff"][j] += 10.0
+    b, _, _ = resample_recording(rec2)
+    frame_end = t[0] + (np.arange(len(a)) + 1) / 30.0
+    past = frame_end <= t[j]
+    assert past.sum() > 0 and np.array_equal(a[past], b[past])
+    assert not np.array_equal(a, b)
+
+
+def test_upsampling_never_uses_future_samples():
+    # Linear interpolation blended in the next sample: up to 400 ms ahead for 2.5 Hz recordings.
+    _future_change_leaves_past(orig_fs=7.5)
+
+
+def test_downsampling_never_uses_future_samples():
+    _future_change_leaves_past(orig_fs=100.0, n=2000, j=1200)
+
+
+def test_noise_level_measured_at_original_rate(tmp_path):
+    # Holding a 7.5 Hz trace at 30 Hz makes 3 of 4 frame differences zero, so the noise
+    # must come from the original samples.
+    raw = tmp_path / "raw"
+    recs = [recording(n=300, fs=7.5, seed=i) for i in range(6)]
+    for i, r in enumerate(recs):
+        write_neuron(raw / "DS01" / f"n{i}_mini.mat", r)
+    build(raw, tmp_path / "out")
+    rows = {r["neuron_id"]: float(r["noise_level"]) for r in csv.DictReader(open(tmp_path / "out/manifest.csv"))}
+    for i, r in enumerate(recs):
+        assert abs(rows[f"DS01/n{i}_mini"] - noise_level(r["fluo_mean"], 7.5)) < 1e-3
+
+
+def test_dataset_folds_balance_neurons():
+    folds = dataset_folds({"A": 10, "B": 6, "C": 5, "D": 4, "E": 1}, 2)
+    assert sorted(sum(folds, [])) == ["A", "B", "C", "D", "E"]
+    # A(10) -> 0; B(6) -> 1; C(5) -> 1 (6 < 10); D(4) -> 0 (10 < 11); E(1) -> 1 (11 < 14)
+    assert folds == [["A", "D"], ["B", "C", "E"]]
+
+
+def test_fold_tests_whole_unseen_datasets(tmp_path):
+    raw = tmp_path / "raw"
+    for i in range(24):
+        write_neuron(raw / f"DS{i % 6 + 1:02d}-indicator-m-V1" / f"n{i}_mini.mat", recording(seed=i))
+    meta = build(raw, tmp_path / "out", holdout_datasets=("DS01",), fold=1, n_folds=3)
+    rows = list(csv.DictReader(open(tmp_path / "out/manifest.csv")))
+    test_ds = {r["dataset"].split("-")[0] for r in rows if r["split"] == "test"}
+    assert test_ds == set(meta["holdout_datasets"]) and len(test_ds) == 2   # the fold replaces DS01
+    for r in rows:   # every neuron of a held-out dataset is in test, and only those
+        assert (r["split"] == "test") == (r["dataset"].split("-")[0] in test_ds)
+    assert meta["n_neurons"]["val"] > 0

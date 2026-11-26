@@ -155,16 +155,20 @@ class SpikeRNN(nn.Module):
     """Input 1 -> one recurrent cell (H) -> Linear(H, 1) -> ReLU/Softplus."""
 
     def __init__(self, hidden=32, out_act="relu", cell="gru", freeze_recurrent=False,
-                 clip=1.0, miru_lambda=0.7, miru_beta=0.55, miru_learn=False):
+                 clip=1.0, miru_lambda=0.7, miru_beta=0.55, miru_learn=False, layers=1):
         super().__init__()
         if cell not in CELLS:
             raise ValueError(f"unknown cell {cell!r}; choose from {CELLS}")
+        if layers != 1 and cell != "gru":
+            raise ValueError("layers > 1 is only supported for the GRU")
         self.hidden = hidden
         self.out_act = out_act
         self.cell_name = cell
         self.clip = float(clip)
+        # layers > 1 is for accuracy-headroom probes only: quant/ and the HLS kernel handle one layer.
+        self.layers = int(layers)
         if cell == "gru":
-            self.gru = nn.GRU(input_size=1, hidden_size=hidden, num_layers=1, batch_first=True)
+            self.gru = nn.GRU(input_size=1, hidden_size=hidden, num_layers=layers, batch_first=True)
         elif cell == "mgu":
             self.cell = MGUCell(hidden)
         elif cell == "ligru":
@@ -207,6 +211,8 @@ class SpikeRNN(nn.Module):
         arrays = {k: v.detach().cpu().numpy().astype(np.float32) for k, v in self.state_dict().items()}
         config = {"hidden": np.array(self.hidden), "out_act": np.array(self.out_act),
                   "cell": np.array(self.cell_name), "clip": np.float32(self.clip)}
+        if self.layers != 1:
+            config["layers"] = np.array(self.layers)
         return config | arrays | extra
 
     def export_npz(self, path, **extra):
@@ -219,7 +225,7 @@ class SpikeRNN(nn.Module):
         cell = cell_of(w)
         model = cls(int(w["hidden"]), str(w["out_act"]), cell=cell,
                     clip=float(w["clip"]) if "clip" in w else 1.0,
-                    miru_learn="cell.lam_logit" in w)
+                    miru_learn="cell.lam_logit" in w, layers=int(w["layers"]) if "layers" in w else 1)
         model.load_state_dict({k: torch.from_numpy(np.asarray(w[k])) for k in model.state_dict()})
         return model.eval()
 

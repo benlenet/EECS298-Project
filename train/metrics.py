@@ -27,8 +27,26 @@ def score(preds, recs, warmup):
     """Correlation of each prediction with its recording's target rate, after `warmup` frames,
     averaged per neuron and summarized over all neurons and per noise bin. Every accuracy
     number (training, fixed point, OASIS) goes through here, so all are scored alike."""
-    corr = [pearson(p[warmup:], r["rate"][warmup:]) for p, r in zip(preds, recs)]
-    by_neuron = per_neuron(corr, [r["neuron_id"] for r in recs])
+    return by_bin([pearson(p[warmup:], r["rate"][warmup:]) for p, r in zip(preds, recs)], recs)
+
+
+def r2(pred, target):
+    """1 - squared error / variance of the target. Unlike correlation it also penalizes a
+    prediction with the wrong scale or offset; 0 is no better than predicting the mean."""
+    pred = np.asarray(pred, dtype=np.float64)
+    target = np.asarray(target, dtype=np.float64)
+    sst = np.sum((target - target.mean()) ** 2)
+    return float(1.0 - np.sum((pred - target) ** 2) / sst) if sst > 0 else float("nan")
+
+
+def r2_score(preds, recs, warmup):
+    """r2 of each prediction after `warmup` frames, summarized like score()."""
+    return by_bin([r2(p[warmup:], r["rate"][warmup:]) for p, r in zip(preds, recs)], recs)
+
+
+def by_bin(values, recs):
+    """One value per recording -> averaged per neuron, summarized over all neurons and per noise bin."""
+    by_neuron = per_neuron(values, [r["neuron_id"] for r in recs])
     bins = {r["neuron_id"]: r["noise_bin"] for r in recs}
     out = {"all": summarize(by_neuron.values())}
     for b in NOISE_BINS:

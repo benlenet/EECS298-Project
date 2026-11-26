@@ -44,6 +44,8 @@ EXCLUDED_NEURONS = {("DS32", "CAttached_jGCaMP8s_472182_7_mini")}
 # Test set (decided Nov 23): whole datasets the model never trains on. DS10 (GCaMP6f, the
 # closed-loop studies' indicator) and DS32 (GCaMP8s): 61 neurons, 21 low / 21 medium / 19 high
 # noise. The most even noise bins of any 15-25 % holdout that keeps every GCaMP generation in training.
+# With noise measured at each recording's original frame rate and cut-offs from training neurons
+# only (Nov 24), the same 61 neurons fall 25 low / 17 medium / 19 high.
 HOLDOUT_DATASETS = ("DS10", "DS32")
 
 
@@ -81,16 +83,18 @@ def load_cascade_file(path):
 
 
 def resample_recording(rec, fs=FS_TARGET, sigma_s=SIGMA_S):
-    """Put dF/F and the spike-rate target on one fs grid.
+    """Put dF/F and the spike-rate target on one fs grid, causally.
 
-    Downsampling averages the samples inside each frame, like a camera
-    integrating over its exposure; upsampling interpolates linearly.
+    Frame k covers [edges[k], edges[k+1]) and may use only samples taken before it ends.
+    Downsampling averages the samples inside each frame, like a camera integrating over
+    its exposure; a frame with no sample (a gap) repeats the previous frame. Upsampling
+    holds the newest sample: linear interpolation would blend in the next sample, which
+    lies up to one original frame in the future (400 ms for the 2.5 Hz recordings).
     """
     t, dff = rec["fluo_time"], rec["dff"]
     orig_rate = 1.0 / np.median(np.diff(t))
     n = int(np.floor((t[-1] - t[0]) * fs))
     edges = t[0] + np.arange(n + 1) / fs
-    centers = edges[:-1] + 0.5 / fs
 
     if orig_rate > fs:
         idx = np.digitize(t, edges) - 1
@@ -98,9 +102,10 @@ def resample_recording(rec, fs=FS_TARGET, sigma_s=SIGMA_S):
         sums = np.bincount(idx[keep], weights=dff[keep], minlength=n)
         counts = np.bincount(idx[keep], minlength=n)
         filled = counts > 0
-        dff_rs = np.interp(centers, centers[filled], sums[filled] / counts[filled])
+        last = np.maximum.accumulate(np.where(filled, np.arange(n), 0))   # frame 0 always holds t[0]
+        dff_rs = (sums / np.maximum(counts, 1))[last]
     else:
-        dff_rs = np.interp(centers, t, dff)
+        dff_rs = dff[np.searchsorted(t, edges[1:], side="left") - 1]
 
     spikes, _ = np.histogram(rec["spike_times"], bins=edges)
     rate = gaussian_filter1d(spikes.astype(np.float64) * fs, sigma=sigma_s * fs, mode="constant")
@@ -108,8 +113,22 @@ def resample_recording(rec, fs=FS_TARGET, sigma_s=SIGMA_S):
 
 
 def noise_level(dff, fs=FS_TARGET):
-    """CASCADE's standardized noise level, in % / sqrt(Hz)."""
+    """CASCADE's standardized noise level, in % / sqrt(Hz). Pass the recording at its original
+    frame rate: resampling changes frame-to-frame differences (holding a slow recording at
+    30 Hz makes most of them zero), so a resampled trace understates its noise."""
     return float(np.nanmedian(np.abs(np.diff(dff))) / np.sqrt(fs) * 100)
+
+
+def dataset_folds(dataset_sizes, n_folds):
+    """Split datasets into n_folds groups with about equal neuron counts: largest dataset first,
+    each into the group with the fewest neurons so far (ties go to the lower group). Used for
+    test sets made of whole datasets, so test indicators and preparations are never trained on."""
+    folds, counts = [[] for _ in range(n_folds)], [0] * n_folds
+    for ds, size in sorted(dataset_sizes.items(), key=lambda kv: (-kv[1], kv[0])):
+        k = int(np.argmin(counts))
+        folds[k].append(ds)
+        counts[k] += size
+    return [sorted(f) for f in folds]
 
 
 def assign_splits(neuron_ids, datasets, seed, fractions=(0.70, 0.15, 0.15), holdout_datasets=()):
@@ -132,7 +151,7 @@ def assign_splits(neuron_ids, datasets, seed, fractions=(0.70, 0.15, 0.15), hold
     pool = sorted(pool)
     rng.shuffle(pool)
     n_train = int(round(fractions[0] * len(pool)))
-    n_val = int(round(fractions[1] * len(pool)))
+    n_val = int(round(fractions[1] * len(pool))) if fractions[2] > 0 else len(pool) - n_train
     for i, nid in enumerate(pool):
         split[nid] = "train" if i < n_train else "val" if i < n_train + n_val else "test"
     return split
@@ -143,9 +162,12 @@ def dataset_id(folder):
     return folder.split("-")[0]
 
 
-def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datasets=(), datasets=()):
+def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datasets=(), datasets=(),
+          fold=None, n_folds=5):
     """datasets: DSxx ids (or a DATASET_PRESETS name) to keep; empty keeps every DS folder.
-    holdout_datasets: DSxx ids (or folder names) that form the whole test set."""
+    holdout_datasets: DSxx ids (or folder names) that form the whole test set.
+    fold=k: the test set is instead the k-th of n_folds groups of whole datasets (dataset_folds),
+    for cross-validation over datasets."""
     raw_dir, out_dir = Path(raw_dir), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     keep = {d for name in datasets for d in DATASET_PRESETS.get(name, (name,))}
@@ -153,12 +175,12 @@ def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datas
     unknown = sorted(keep - present)
     if unknown:
         raise SystemExit(f"--datasets: no folder for {', '.join(unknown)} under {raw_dir}")
-    holdout_datasets = tuple(sorted({dataset_id(d) for d in holdout_datasets}))
+    holdout_datasets = () if fold is not None else tuple(sorted({dataset_id(d) for d in holdout_datasets}))
     not_kept = sorted(set(holdout_datasets) - (keep or present))
     if not_kept:
         raise SystemExit(f"--holdout-datasets: {', '.join(not_kept)} not among the datasets being built")
 
-    recordings = []   # (neuron_id, dataset, dff, rate, orig_rate)
+    recordings = []   # (neuron_id, dataset, dff, rate, orig_rate, noise level at orig_rate)
     skipped = sorted({p.parent.name for p in raw_dir.glob(f"{SKIP_PREFIX}*/*.mat")})
     excluded = []
     for mat_path in sorted(raw_dir.glob("*/*.mat")):
@@ -173,26 +195,33 @@ def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datas
             dff, rate, orig_rate = resample_recording(rec, fs, sigma_s)
             if len(dff) < 2:
                 continue
-            recordings.append((neuron_id, dataset, dff, rate, orig_rate))
+            recordings.append((neuron_id, dataset, dff, rate, orig_rate, noise_level(rec["dff"], orig_rate)))
     if not recordings:
         raise SystemExit(f"no recordings found under {raw_dir} (expected <dataset>/<neuron>.mat)")
 
     neurons = {}
-    for nid, ds, dff, _, orig_rate in recordings:
+    for nid, ds, dff, _, orig_rate, noise in recordings:
         info = neurons.setdefault(nid, {"dataset": ds, "noise": [], "frames": 0, "rates": []})
-        info["noise"].append(noise_level(dff, fs))
+        info["noise"].append(noise)
         info["frames"] += len(dff)
         info["rates"].append(orig_rate)
     for info in neurons.values():
         info["noise_level"] = float(np.median(info["noise"]))
 
-    # Noise bins from terciles of the per-neuron noise level.
-    cutoffs = np.quantile([v["noise_level"] for v in neurons.values()], [1 / 3, 2 / 3])
+    ids = sorted(neurons)
+    if fold is not None:
+        sizes = {}
+        for i in ids:
+            ds = dataset_id(neurons[i]["dataset"])
+            sizes[ds] = sizes.get(ds, 0) + 1
+        holdout_datasets = tuple(dataset_folds(sizes, n_folds)[fold])
+    split = assign_splits(ids, [neurons[i]["dataset"] for i in ids], seed, holdout_datasets=holdout_datasets)
+
+    # Noise bins from terciles of the training neurons' noise level, so the cut-offs, like the
+    # input scale, never depend on validation or test data.
+    cutoffs = np.quantile([neurons[i]["noise_level"] for i in ids if split[i] == "train"], [1 / 3, 2 / 3])
     for info in neurons.values():
         info["noise_bin"] = NOISE_BINS[int(np.searchsorted(cutoffs, info["noise_level"], side="right"))]
-
-    ids = sorted(neurons)
-    split = assign_splits(ids, [neurons[i]["dataset"] for i in ids], seed, holdout_datasets=holdout_datasets)
 
     # One global input scale from training frames only, so inference stays causal.
     train_dff = np.concatenate([r[2] for r in recordings if split[r[0]] == "train"])
@@ -206,7 +235,7 @@ def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datas
         offsets=np.concatenate([[0], np.cumsum(lengths)]),
         neuron_id=np.array([r[0] for r in recordings]),
         dataset=np.array([r[1] for r in recordings]),
-        noise_level=np.array([noise_level(r[2], fs) for r in recordings], dtype=np.float32),
+        noise_level=np.array([r[5] for r in recordings], dtype=np.float32),
         noise_bin=np.array([neurons[r[0]]["noise_bin"] for r in recordings]),
         split=np.array([split[r[0]] for r in recordings]),
     )
@@ -226,7 +255,11 @@ def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datas
         "noise_cutoffs": [float(c) for c in cutoffs],
         "input_scale": input_scale,
         "seed": seed,
+        "fold": fold,
+        "n_folds": n_folds if fold is not None else None,
         "holdout_datasets": list(holdout_datasets),
+        "resampling": "causal: average within frame (downsampling), hold newest sample (upsampling)",
+        "noise_level": "CASCADE's, at each recording's original frame rate; cutoffs from training neurons",
         "datasets": sorted({v["dataset"] for v in neurons.values()}),
         "skipped_datasets": skipped,
         "excluded_neurons": excluded,
@@ -270,10 +303,13 @@ def main():
     p.add_argument("--datasets", default="gcamp-cortex",
                    help=f"comma-separated DSxx ids or presets ({', '.join(DATASET_PRESETS)}), or 'all' "
                         "(default: gcamp-cortex, the scope chosen Nov 23)")
+    p.add_argument("--fold", type=int, default=None,
+                   help="test = the k-th group of whole datasets (0 .. n-folds - 1) instead of --holdout-datasets")
+    p.add_argument("--n-folds", type=int, default=5)
     a = p.parse_args()
     holdout = () if a.holdout_datasets == "none" else tuple(d for d in a.holdout_datasets.split(",") if d)
     datasets = () if a.datasets == "all" else tuple(d for d in a.datasets.split(",") if d)
-    meta = build(a.raw, a.out, a.fs, a.sigma, a.seed, holdout, datasets)
+    meta = build(a.raw, a.out, a.fs, a.sigma, a.seed, holdout, datasets, a.fold, a.n_folds)
     print(json.dumps(meta, indent=2))
 
 

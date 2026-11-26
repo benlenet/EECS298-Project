@@ -15,8 +15,9 @@ Step 2.5 cell are chosen from the split=val rows; the test rows are only reporte
 
 The table is rebuilt from every finished run in the output folder (runs/*/metrics.json at the
 sweep's --target-delay), not only this call's, so sweeps of different cells add up instead of
-overwriting each other. The cell column is the run's label: rgru, miru-learn and ligru-relu
-(unclipped) are separate rows. Rebuild without training:
+overwriting each other. The cell column is the run's label, so variants are separate rows:
+rgru, miru-learn, ligru-relu (unclipped), and training options such as gru+nmse+byneuron or
+gru+aug0-9. Rebuild without training:
 
     python -m train.sweep --tabulate
     python -m train.sweep --tabulate --target-delay 31     # -> runs/sweep_results_D31.csv
@@ -31,7 +32,7 @@ import numpy as np
 
 from data.pipeline import NOISE_BINS
 from train.model import CELLS, n_state_layers
-from train.train import DEFAULT_DELAY, cell_label, parser as train_parser
+from train.train import DEFAULT_DELAY, parser as train_parser, variant_label
 from train.train import run
 
 
@@ -78,7 +79,7 @@ def tabulate(out_dir, target_delay):
         cfg = m.get("config", {})
         if "hidden" not in cfg or cfg.get("target_delay") != target_delay:
             continue   # baselines (OASIS, CASCADE) and runs at another delay
-        key = (cell_label(cfg), cfg["hidden"], cfg["noise_bin"])
+        key = (variant_label(cfg), cfg["hidden"], cfg["noise_bin"])
         layers[key[0]] = n_state_layers(cfg["cell"])
         for split in ("val", "test"):
             for ev in ("all", *NOISE_BINS):
