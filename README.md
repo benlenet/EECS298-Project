@@ -23,6 +23,10 @@ The step-by-step plan, exit checks and owners are in [ROADMAP.md](ROADMAP.md). T
 | [tests/](tests/) | — | `python -m pytest`: cells, NumPy references vs. PyTorch, cost model, CLI wiring |
 | [submissions/](submissions/) | — | Links to submitted assignments |
 
+## Native-rate CNN-GRU
+
+The [native-rate benchmark](bench/native_cnn_gru.md) compares an H32 GRU with a causal CNN-GRU on five source-neuron folds. It covers standard and normalized MSE training and software replay at fixed reporting delays. See the [recorded benchmark results](bench/results/native_cnn_gru.csv). Run the quick start below for the 30 Hz FPGA workflow.
+
 ## Quick start
 
 All Python commands run from the repository root.
