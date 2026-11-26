@@ -4,3 +4,5 @@ scipy>=1.10
 torch>=2.1
 matplotlib>=3.7
 pytest>=8
+# OASIS throughput baseline only (bench/oasis_throughput.py); builds from source, needs a C++ compiler
+# oasis-deconv==0.3.2

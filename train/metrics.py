@@ -2,6 +2,8 @@
 
 import numpy as np
 
+from data.pipeline import NOISE_BINS
+
 
 def pearson(a, b):
     a = np.asarray(a, dtype=np.float64)
@@ -19,6 +21,19 @@ def per_neuron(values, neuron_ids):
         if not np.isnan(v):
             by_neuron.setdefault(nid, []).append(v)
     return {nid: float(np.mean(v)) for nid, v in by_neuron.items()}
+
+
+def score(preds, recs, warmup):
+    """Correlation of each prediction with its recording's target rate, after `warmup` frames,
+    averaged per neuron and summarized over all neurons and per noise bin. Every accuracy
+    number (training, fixed point, OASIS) goes through here, so all are scored alike."""
+    corr = [pearson(p[warmup:], r["rate"][warmup:]) for p, r in zip(preds, recs)]
+    by_neuron = per_neuron(corr, [r["neuron_id"] for r in recs])
+    bins = {r["neuron_id"]: r["noise_bin"] for r in recs}
+    out = {"all": summarize(by_neuron.values())}
+    for b in NOISE_BINS:
+        out[b] = summarize(v for k, v in by_neuron.items() if bins[k] == b)
+    return out
 
 
 def summarize(values):

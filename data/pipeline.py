@@ -2,7 +2,8 @@
 
 Research guide, Step 2. Usage (from the repo root):
 
-    python -m data.pipeline --raw data/raw/Ground_truth --out data/processed
+    python -m data.pipeline                      # gcamp-cortex preset -> data/processed
+    python -m data.pipeline --datasets all --out data/processed/all
 
 Writes:
     cascade_30hz.npz   every recording resampled to FS_TARGET, with its target rate
@@ -24,27 +25,56 @@ SIGMA_S = 0.2             # s, std of the Gaussian that smooths binned spikes in
 EPHYS_RATE = 1e4          # Hz, CASCADE stores events_AP in ephys samples at 10 kHz
 NOISE_BINS = ("low", "medium", "high")
 SPLITS = ("train", "val", "test")
+REQUIRED_FIELDS = {"fluo_time", "fluo_mean", "events_AP"}
+# CASCADE's X- folders are outside its 35 ground-truth datasets: X-DS09..X-DS12 hold the
+# neurons of DS10..DS13 without neuropil correction (same neurons, so they would leak
+# across splits), X-DS00 is an older S1 set and X-NAOMi is simulated.
+SKIP_PREFIX = "X-"
+# Named dataset selections for --datasets. gcamp-cortex: GCaMP indicators in mouse cortex,
+# in vivo, excitatory neurons; the setting of the closed-loop studies the paper motivates
+# (paper/notes/realtime_use_cases.md).
+DATASET_PRESETS = {
+    "gcamp-cortex": ("DS09", "DS10", "DS11", "DS12", "DS13", "DS14", "DS15", "DS16",
+                     "DS29", "DS30", "DS31", "DS32"),
+}
+# Neurons left out of every build, as (DSxx id, file stem). Decided Nov 23:
+# DS32 jGCaMP8s_472182_7 reaches dF/F ~ 460 (std 46 in one recording, against <= 6 for
+# every other neuron) and alone moved the input scale from 0.73 to 2.44.
+EXCLUDED_NEURONS = {("DS32", "CAttached_jGCaMP8s_472182_7_mini")}
+# Test set (decided Nov 23): whole datasets the model never trains on. DS10 (GCaMP6f, the
+# closed-loop studies' indicator) and DS32 (GCaMP8s): 61 neurons, 21 low / 21 medium / 19 high
+# noise. The most even noise bins of any 15-25 % holdout that keeps every GCaMP generation in training.
+HOLDOUT_DATASETS = ("DS10", "DS32")
 
 
 def load_cascade_file(path):
     """Return the recordings in one CASCADE ground-truth .mat file (one neuron).
 
     Each recording is a dict with fluo_time (s), dff (dF/F) and spike_times (s).
+    Handles the quirks of the real files: recordings with ephys only are skipped,
+    fluo_mean is cut to the length of fluo_time (as CASCADE's own loader does), and
+    repeated time stamps are dropped so time strictly increases.
     """
     mat = loadmat(path, squeeze_me=True, struct_as_record=False)
     recs = np.atleast_1d(mat["CAttached"])
     out = []
     for rec in recs:
+        if not REQUIRED_FIELDS <= set(rec._fieldnames):
+            continue
         fluo_time = np.asarray(rec.fluo_time, dtype=np.float64).ravel()
-        dff = np.asarray(rec.fluo_mean, dtype=np.float64).ravel()
+        dff = np.asarray(rec.fluo_mean, dtype=np.float64).ravel()[:len(fluo_time)]
+        fluo_time = fluo_time[:len(dff)]
         events = np.asarray(rec.events_AP, dtype=np.float64).ravel()
         events = events[~np.isnan(events)]
         ok = ~np.isnan(dff) & ~np.isnan(fluo_time)
-        if ok.sum() < 2:
+        fluo_time, dff = fluo_time[ok], dff[ok]
+        rising = np.concatenate([[True], fluo_time[1:] > np.maximum.accumulate(fluo_time)[:-1]])
+        fluo_time, dff = fluo_time[rising], dff[rising]
+        if len(fluo_time) < 2:
             continue
         out.append({
-            "fluo_time": fluo_time[ok],
-            "dff": dff[ok],
+            "fluo_time": fluo_time,
+            "dff": dff,
             "spike_times": events / EPHYS_RATE,
         })
     return out
@@ -85,14 +115,17 @@ def noise_level(dff, fs=FS_TARGET):
 def assign_splits(neuron_ids, datasets, seed, fractions=(0.70, 0.15, 0.15), holdout_datasets=()):
     """Split by neuron so no neuron appears in two partitions.
 
-    Neurons from holdout_datasets all go to test, so the test set also has
-    indicators and brain regions the model never saw.
+    With holdout_datasets (DSxx ids), test is exactly those datasets' neurons, recordings
+    the model never trains on, and the rest splits train / val in the ratio of
+    fractions[0] : fractions[1]. Without them, the split is fractions at random.
     """
+    if holdout_datasets:
+        fractions = (fractions[0] / (fractions[0] + fractions[1]), 1 - fractions[0] / (fractions[0] + fractions[1]), 0.0)
     rng = np.random.default_rng(seed)
     split = {}
     pool = []
     for nid, ds in zip(neuron_ids, datasets):
-        if ds in holdout_datasets:
+        if dataset_id(ds) in holdout_datasets:
             split[nid] = "test"
         else:
             pool.append(nid)
@@ -105,14 +138,37 @@ def assign_splits(neuron_ids, datasets, seed, fractions=(0.70, 0.15, 0.15), hold
     return split
 
 
-def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datasets=()):
+def dataset_id(folder):
+    """'DS09-GCaMP6f-m-V1' -> 'DS09'."""
+    return folder.split("-")[0]
+
+
+def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datasets=(), datasets=()):
+    """datasets: DSxx ids (or a DATASET_PRESETS name) to keep; empty keeps every DS folder.
+    holdout_datasets: DSxx ids (or folder names) that form the whole test set."""
     raw_dir, out_dir = Path(raw_dir), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    keep = {d for name in datasets for d in DATASET_PRESETS.get(name, (name,))}
+    present = {dataset_id(p.name) for p in raw_dir.iterdir() if p.is_dir() and not p.name.startswith(SKIP_PREFIX)}
+    unknown = sorted(keep - present)
+    if unknown:
+        raise SystemExit(f"--datasets: no folder for {', '.join(unknown)} under {raw_dir}")
+    holdout_datasets = tuple(sorted({dataset_id(d) for d in holdout_datasets}))
+    not_kept = sorted(set(holdout_datasets) - (keep or present))
+    if not_kept:
+        raise SystemExit(f"--holdout-datasets: {', '.join(not_kept)} not among the datasets being built")
 
     recordings = []   # (neuron_id, dataset, dff, rate, orig_rate)
+    skipped = sorted({p.parent.name for p in raw_dir.glob(f"{SKIP_PREFIX}*/*.mat")})
+    excluded = []
     for mat_path in sorted(raw_dir.glob("*/*.mat")):
         dataset = mat_path.parent.name
+        if dataset in skipped or (keep and dataset_id(dataset) not in keep):
+            continue
         neuron_id = f"{dataset}/{mat_path.stem}"
+        if (dataset_id(dataset), mat_path.stem) in EXCLUDED_NEURONS:
+            excluded.append(neuron_id)
+            continue
         for rec in load_cascade_file(mat_path):
             dff, rate, orig_rate = resample_recording(rec, fs, sigma_s)
             if len(dff) < 2:
@@ -171,6 +227,9 @@ def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datas
         "input_scale": input_scale,
         "seed": seed,
         "holdout_datasets": list(holdout_datasets),
+        "datasets": sorted({v["dataset"] for v in neurons.values()}),
+        "skipped_datasets": skipped,
+        "excluded_neurons": excluded,
         "n_neurons": {s: sum(split[i] == s for i in ids) for s in SPLITS},
         "n_recordings": len(recordings),
     }
@@ -181,7 +240,8 @@ def build(raw_dir, out_dir, fs=FS_TARGET, sigma_s=SIGMA_S, seed=0, holdout_datas
 def load_processed(path):
     """Read cascade_30hz.npz back as a list of recording dicts, plus meta.json."""
     path = Path(path)
-    z = np.load(path)
+    with np.load(path) as npz:
+        z = {k: npz[k] for k in npz.files}   # each npz[k] decompresses the whole array: read once
     meta = json.loads((path.parent / "meta.json").read_text())
     off = z["offsets"]
     recs = []
@@ -200,15 +260,20 @@ def load_processed(path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--raw", default="data/raw/Ground_truth", help="CASCADE Ground_truth folder")
+    p.add_argument("--raw", default="data/raw/Cascade/Ground_truth", help="CASCADE Ground_truth folder")
     p.add_argument("--out", default="data/processed")
     p.add_argument("--fs", type=float, default=FS_TARGET)
     p.add_argument("--sigma", type=float, default=SIGMA_S, help="target smoothing std in seconds")
     p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--holdout-datasets", default="", help="comma-separated dataset folders sent wholly to test")
+    p.add_argument("--holdout-datasets", default=",".join(HOLDOUT_DATASETS),
+                   help="comma-separated DSxx ids that form the whole test set; 'none' for a random 70/15/15 split")
+    p.add_argument("--datasets", default="gcamp-cortex",
+                   help=f"comma-separated DSxx ids or presets ({', '.join(DATASET_PRESETS)}), or 'all' "
+                        "(default: gcamp-cortex, the scope chosen Nov 23)")
     a = p.parse_args()
-    holdout = tuple(d for d in a.holdout_datasets.split(",") if d)
-    meta = build(a.raw, a.out, a.fs, a.sigma, a.seed, holdout)
+    holdout = () if a.holdout_datasets == "none" else tuple(d for d in a.holdout_datasets.split(",") if d)
+    datasets = () if a.datasets == "all" else tuple(d for d in a.datasets.split(",") if d)
+    meta = build(a.raw, a.out, a.fs, a.sigma, a.seed, holdout, datasets)
     print(json.dumps(meta, indent=2))
 
 
