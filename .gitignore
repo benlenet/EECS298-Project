@@ -4,3 +4,31 @@
 *.ptx
 *.cubin
 *.fatbin
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Data, training runs and generated HLS inputs (all reproducible from scripts)
+data/raw/
+data/processed/
+runs/
+hls/generated/
+
+# Vitis HLS / Vivado outputs
+hls/build/
+.Xil/
+*.jou
+*.log
+*.str
+hw/*/
+!hw/scripts/
+*.bit
+*.hwh
+*.xsa
+*.xclbin
+
+# Copyrighted papers: cite by DOI, keep PDFs local
+paper/*.pdf

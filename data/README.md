@@ -1,0 +1,39 @@
+# Data (Step 2)
+
+Source: the CASCADE ground-truth database (Rupprecht et al., 2021), folder [`Ground_truth/`](https://github.com/HelmchenLabSoftware/Cascade/tree/master/Ground_truth) of HelmchenLabSoftware/Cascade. Each `DSxx-*/` folder is one dataset; each `.mat` file is one neuron holding one or more recordings (`CAttached`) with `fluo_time` (s), `fluo_mean` (ΔF/F) and `events_AP` (spike times in 10 kHz ephys samples).
+
+Download only that folder into `data/raw/` (it is git-ignored):
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/HelmchenLabSoftware/Cascade.git data/raw/Cascade
+```
+
+```bash
+git -C data/raw/Cascade sparse-checkout set Ground_truth
+```
+
+Then build the dataset and the exit-check plot:
+
+```bash
+python -m data.pipeline --raw data/raw/Cascade/Ground_truth --out data/processed
+```
+
+```bash
+python -m data.plot_examples
+```
+
+## What the pipeline does
+
+1. Resamples every recording to 30 Hz: frames are averaged when the original rate is higher (like a camera integrating over its exposure) and linearly interpolated when it is lower. The original rate is kept in `manifest.csv`.
+2. Bins spike times onto the same 30 Hz grid and smooths with a Gaussian (σ = 0.2 s) to get a rate in Hz.
+3. Computes CASCADE's noise level, `median(|ΔF/F[t+1] − ΔF/F[t]|) / sqrt(fs) × 100`, per recording; a neuron's level is the median over its recordings. Neurons are binned low / medium / high at the terciles.
+4. Splits 70 / 15 / 15 by neuron (seeded). `--holdout-datasets DS09,DS10` puts whole datasets in test instead.
+5. Computes one input scale (std of training ΔF/F). No per-trace normalization, because inference must be causal.
+
+## Outputs (`data/processed/`, git-ignored)
+
+| File | Contents |
+|---|---|
+| `cascade_30hz.npz` | All recordings concatenated (`dff`, `rate`, `offsets`) with per-recording `neuron_id`, `dataset`, `noise_level`, `noise_bin`, `split` |
+| `manifest.csv` | One row per neuron with its split: the Step 2 split manifest |
+| `meta.json` | Frame rate, σ, noise cut-offs, input scale, seed, counts |
