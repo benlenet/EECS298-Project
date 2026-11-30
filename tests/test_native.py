@@ -81,3 +81,14 @@ def test_grid_config_names_round_trip():
     from bench.native_grid import Config
     for c in (Config("gru", 16, "mse", 2500, 0), Config("cnn-gru", 32, "neuron", 10000, 100, 9, 16, 2)):
         assert Config.parse(c.name, c.seed) == c
+
+
+def test_bootstrap_paired_difference():
+    import numpy as np
+    from bench.native_ci import bootstrap
+    rng = np.random.default_rng(0)
+    x = rng.uniform(0, 1, 50)
+    d, (lo, hi) = bootstrap(x, x, 500, rng)
+    assert d == 0 and lo == 0 and hi == 0
+    d, (lo, hi) = bootstrap(x + 0.1, x, 500, rng)
+    assert abs(d - 0.1) < 1e-12 and lo <= 0.1 + 1e-12 <= hi + 2e-12

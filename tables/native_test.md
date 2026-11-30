@@ -29,3 +29,21 @@ Each neuron's sample rate is the median over its recordings. Most low-noise neur
 | ≥ 40 Hz | low | 7 | 0.753 | 0.645 |
 | ≥ 40 Hz | medium | 23 | 0.764 | 0.559 |
 | ≥ 40 Hz | high | 30 | 0.839 | 0.695 |
+
+## Bootstrap 95% intervals (100 ms)
+
+Paired bootstrap over test neurons (10,000 resamples within each group, seed 0): the difference of the model's and raw ΔF/F's medians on the same resample. The interval reflects which neurons fell into the test fold; the seed std above reflects training noise. Source: `python -m bench.native_ci --config gru_H64_wnmse_s10000_d0`.
+
+| Sample rate | Bin | Neurons | Model − raw | 95% interval |
+|---|---|---|---|---|
+| any | all | 100 | +0.156 | +0.066 to +0.205 |
+| any | low | 33 | −0.048 | −0.149 to +0.037 |
+| any | medium | 34 | +0.196 | +0.079 to +0.245 |
+| any | high | 33 | +0.159 | +0.101 to +0.203 |
+| < 40 Hz | all | 40 | −0.014 | −0.106 to +0.057 |
+| < 40 Hz | low | 26 | −0.067 | −0.169 to +0.023 |
+| ≥ 40 Hz | all | 60 | +0.167 | +0.130 to +0.204 |
+| ≥ 40 Hz | medium | 23 | +0.205 | +0.129 to +0.258 |
+| ≥ 40 Hz | high | 30 | +0.144 | +0.100 to +0.200 |
+
+The low-noise bin and the < 40 Hz band are ties: their intervals include zero. (Groups under 12 neurons are left out; their intervals are too wide to read.)
