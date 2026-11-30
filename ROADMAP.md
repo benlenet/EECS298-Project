@@ -26,6 +26,14 @@ Condensed from the research guide (Nov 2, 2026). Each step has an exit check: do
 
 ## Fixed choices (change only with a note here)
 
+**Protocol change (decided Nov 29, before any native-rate selection results).** The accuracy results move to Yue's native-rate setup ([bench/native_cnn_gru.md](bench/native_cnn_gru.md)); the 30 Hz choices below stay as the record of the earlier protocol and still define the HLS test vectors.
+
+- Data: **all 503 CASCADE source neurons** (1,788 recordings) at each recording's **native sample rate** (2.5–500 Hz, median 122 Hz), `data/processed/cascade_native_real_grouped.npz` from `python -m data.native`. Noise bins are the 30 Hz pipeline's terciles (168 / 167 / 168).
+- Split: Yue's five noise-stratified source-neuron folds (fold seed 73). **Fold 5 (100 neurons: 33 low / 34 medium / 33 high) is the test fold**, scored once at the end; every choice is made by 4-fold CV over folds 1–4 ([bench/native_grid.py](bench/native_grid.py)).
+- Score: Pearson correlation per recording, averaged over a neuron's recordings, **median across neurons per noise bin at the 100 ms reporting budget** (the prediction available at t + 100 ms against the target rate at t; the same 100 ms as the 30 Hz D = 3). 0 and 200 ms are reported beside it. A constant prediction scores 0.
+- Selection: smallest model (MACs per neuron-step) within 0.01 of the best CV median in every bin; grid over cell (GRU, CNN-GRU) × H {16, 32, 64} × loss recipe × training length × training target delay at 1 seed, then 3 seeds for the top 2. Fixed point: the 30 Hz pass rule on a CV fold's held-out neurons ([quant/native_fixed.py](quant/native_fixed.py)).
+- Not rerun on this protocol: OASIS, CASCADE, the lookahead ablation and the Step 2.5 candidates (their 30 Hz results stand as they are). Hardware: no board work; the kernel numbers are the 30 Hz H = 16 GRU build.
+
 - Frame rate: every trace resampled to **30 Hz** (`data/pipeline.py: FS_TARGET`).
 - Target: spikes binned at 30 Hz, smoothed with a Gaussian of **σ = 0.2 s** (`SIGMA_S`).
 - Noise bins: CASCADE's noise level, cut at the **terciles** of per-neuron noise; cut-offs saved in `data/processed/meta.json`.
