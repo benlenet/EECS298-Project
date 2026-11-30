@@ -89,11 +89,17 @@ def fold_split(folds, held_out):
 
 
 def score(model, trials, warmup, device):
+    from train.native import predict_recordings
+    return score_pairs(predict_recordings(model, trials, warmup, device), warmup)
+
+
+def score_pairs(pairs, warmup):
+    """pairs: (trial, predicted rate at every sample). Per-neuron Pearson at each budget."""
     from bench.native_latency import timing_indices
-    from train.native import pearson, predict_recordings
+    from train.native import pearson
     per_neuron = defaultdict(lambda: {"model": [], "raw": []})
     bins = {}
-    for trial, predicted in predict_recordings(model, trials, warmup, device):
+    for trial, predicted in pairs:
         targets, indices = timing_indices(trial.time, warmup)
         if len(targets) < 2:
             continue
