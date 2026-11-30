@@ -28,3 +28,20 @@ The GRU with the causal 5-tap, 8-channel conv front end ([training_options.md](t
 | s2 | 0.8021 → 0.8026 | 0.0003 (low) | 0.0002 (high) |
 
 It passes at the first step of the ladder, with the same 16-bit formats as the deployed GRU plus feat 16,8. Adding the front end to the reference left the deployed model's fixed-point numbers bit-identical (rerun Nov 26).
+
+## Native-rate winner: GRU, H = 64
+
+`gru_H64_wnmse_s10000_d0` seed 0 on the same bit-exact reference with the same formats (feature format 16,8 unused: no conv). The pass rule (drop < 0.01 in every bin) is checked on CV fold 1's held-out neurons; the test fold is reported only. Output due 100 ms after the target; median Pearson per bin. Source: `runs/native-grid/gru_H64_wnmse_s10000_d0/seed0/{cv1,test}/fixed_accuracy.json` (`python -m quant.native_fixed --part cv1|test --ladder`). Passes at the first step of the ladder.
+
+| Split | Bin | Float | Fixed | Drop |
+|---|---|---|---|---|
+| CV fold 1 (101) | all | 0.7193 | 0.7195 | -0.0002 |
+| CV fold 1 | low | 0.3997 | 0.3991 | 0.0006 |
+| CV fold 1 | medium | 0.6942 | 0.6939 | 0.0004 |
+| CV fold 1 | high | 0.8418 | 0.8417 | 0.0001 |
+| test fold 5 (100) | all | 0.7067 | 0.7069 | -0.0002 |
+| test fold 5 | low | 0.4335 | 0.4333 | 0.0002 |
+| test fold 5 | medium | 0.7365 | 0.7367 | -0.0003 |
+| test fold 5 | high | 0.8382 | 0.8382 | 0.0001 |
+
+Largest |fixed - float| rate: 0.87 Hz (CV fold 1), 3.89 Hz (test). Input saturation: none on CV fold 1; 0.12% of test samples have |ΔF/F| ≥ 32 and clip, with no visible effect on the score. No output saturation.
