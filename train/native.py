@@ -21,7 +21,8 @@ DEFAULT_DATA = ROOT / "data/processed/cascade_native_real_grouped.npz"
 EVAL_BATCH_SIZE = 32
 EVAL_CHUNK_FRAMES = 512
 LEARNING_RATE = 1e-3
-LOSSES = ("mse", "normalized-mse")
+LOSSES = ("mse", "normalized-mse", "neuron-mse")
+SAMPLING = ("length", "neuron")
 SPLITS = ("train", "val", "test")
 
 
@@ -71,26 +72,65 @@ def load_data(path):
     return splits, metadata
 
 
-def resolve_device(name):
+def resolve_device(name, threads=1):
+    """threads: CPU threads for this process; 0 keeps PyTorch's default (all cores)."""
     if name == "auto":
         name = "cuda" if torch.cuda.is_available() else "cpu"
     device = torch.device(name)
     if device.type == "cuda" and not torch.cuda.is_available():
         raise ValueError("CUDA is unavailable")
-    if device.type == "cpu":
-        torch.set_num_threads(1)
+    if device.type == "cpu" and threads:
+        torch.set_num_threads(threads)
     return device
 
 
-def sample_batch(trials, starts, probabilities, size, window, rng):
+def delayed_rate(trial, delay_ms):
+    """Target for the output at each sample: the rate at (sample time - delay), from the last
+    sample at or before it; samples before the delay has elapsed take the first rate."""
+    if delay_ms == 0:
+        return trial.rate
+    index = np.searchsorted(trial.time, trial.time - delay_ms / 1000, side="right") - 1
+    return trial.rate[np.maximum(index, 0)]
+
+
+def sampling_probabilities(trials, starts, mode):
+    """length: windows uniform over all samples (long recordings dominate);
+    neuron: each source neuron equally likely, split over its recordings by length."""
+    if mode == "length":
+        return starts / starts.sum()
+    totals = defaultdict(float)
+    for trial, count in zip(trials, starts, strict=True):
+        totals[trial.neuron] += count
+    weights = np.array([count / totals[trial.neuron] if count else 0.0
+                        for trial, count in zip(trials, starts, strict=True)])
+    return weights / weights.sum()
+
+
+def neuron_loss_weights(trials, targets):
+    """1 / each source neuron's target variance, scaled to mean 1 over neurons, so every
+    neuron's squared error counts about equally (the 30 Hz pipeline's nmse)."""
+    pooled = defaultdict(list)
+    for trial, target in zip(trials, targets, strict=True):
+        pooled[trial.neuron].append(target)
+    variance = {neuron: max(float(np.var(np.concatenate(values))), 1e-6) for neuron, values in pooled.items()}
+    scale = np.mean([1.0 / v for v in variance.values()])
+    return np.array([1.0 / variance[trial.neuron] / scale for trial in trials], dtype=np.float32)
+
+
+def sample_batch(trials, starts, probabilities, size, window, rng, targets=None, weights=None):
     x = np.empty((size, window, 1), dtype=np.float32)
     y = np.empty_like(x)
+    w = np.ones(size, dtype=np.float32)
     for row, index in enumerate(rng.choice(len(trials), size=size, p=probabilities)):
         start = rng.integers(starts[index])
         frames = slice(start, start + window)
         x[row, :, 0] = trials[index].dff[frames]
-        y[row, :, 0] = trials[index].rate[frames]
-    return torch.from_numpy(x), torch.from_numpy(y)
+        y[row, :, 0] = (targets[index] if targets is not None else trials[index].rate)[frames]
+        if weights is not None:
+            w[row] = weights[index]
+    if weights is None:
+        return torch.from_numpy(x), torch.from_numpy(y)
+    return torch.from_numpy(x), torch.from_numpy(y), torch.from_numpy(w)
 
 
 def pearson(x, y):
@@ -172,7 +212,7 @@ def evaluate(model, trials, warmup, device):
 def train(args, dataset=None, *, fixed_epochs=False):
     if args.out.exists():
         raise FileExistsError(f"run directory already exists: {args.out}")
-    device = resolve_device(args.device)
+    device = resolve_device(args.device, args.threads)
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
     splits, metadata = dataset if dataset is not None else load_data(args.data)
@@ -180,9 +220,11 @@ def train(args, dataset=None, *, fixed_epochs=False):
     starts = np.maximum([len(trial.dff) - window + 1 for trial in splits["train"]], 0)
     if starts.sum() == 0:
         raise ValueError(f"no training trial has a {window}-sample window")
-    probabilities = starts / starts.sum()
+    probabilities = sampling_probabilities(splits["train"], starts, args.sample)
+    targets = [delayed_rate(trial, args.target_delay_ms) for trial in splits["train"]]
+    weights = neuron_loss_weights(splits["train"], targets) if args.loss == "neuron-mse" else None
 
-    model = NativeSpikeRNN(args.cell, args.hidden).to(device)
+    model = NativeSpikeRNN(args.cell, args.hidden, args.taps, args.channels).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
     history = []
     best_score, best_epoch, best_weights = -np.inf, 0, None
@@ -191,7 +233,9 @@ def train(args, dataset=None, *, fixed_epochs=False):
         model.train()
         squared_error = torch.zeros((), device=device)
         for _ in range(args.steps_per_epoch):
-            x, y = sample_batch(splits["train"], starts, probabilities, args.batch, window, rng)
+            batch = sample_batch(splits["train"], starts, probabilities, args.batch, window, rng,
+                                 targets, weights)
+            x, y = batch[0], batch[1]
             optimizer.zero_grad(set_to_none=True)
             prediction, _ = model(x.to(device))
             prediction = prediction[:, args.warmup:]
@@ -201,6 +245,9 @@ def train(args, dataset=None, *, fixed_epochs=False):
             if args.loss == "normalized-mse":
                 window_mse = (prediction - target).square().mean(dim=1)
                 loss = (window_mse / (1.0 + target.square().mean(dim=1))).mean()
+            elif args.loss == "neuron-mse":
+                window_mse = (prediction - target).square().mean(dim=(1, 2))
+                loss = (window_mse * batch[2].to(device)).mean()
             loss.backward()
             optimizer.step()
             squared_error += mse.detach()
@@ -237,6 +284,7 @@ def train(args, dataset=None, *, fixed_epochs=False):
                "cost": model_cost(model), "best_epoch": best_epoch, "val": best_validation,
                "test": test, "history": history}
     checkpoint = {"state_dict": best_weights, "cell": args.cell, "hidden": args.hidden, "loss": args.loss,
+                  "taps": args.taps, "channels": args.channels, "target_delay_ms": args.target_delay_ms,
                   "warmup": args.warmup, "dataset_sha256": metadata["sha256"],
                   "split_sha256": metadata.get("split_sha256"), "input_scale": 1.0}
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -264,9 +312,16 @@ def parse_args(argv=None):
     parser.add_argument("--warmup", type=int, default=16)
     parser.add_argument("--patience", type=int, default=6)
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    parser.add_argument("--threads", type=int, default=1, help="CPU threads; 0 = PyTorch default (all cores)")
+    parser.add_argument("--sample", choices=SAMPLING, default="length")
+    parser.add_argument("--target-delay-ms", type=float, default=0.0,
+                        help="train the output at time t on the rate at t - delay (scoring replays at fixed budgets)")
+    parser.add_argument("--taps", type=int, default=5, help="cnn-gru conv taps")
+    parser.add_argument("--channels", type=int, default=8, help="cnn-gru conv channels")
     args = parser.parse_args(argv)
     if (min(args.hidden, args.epochs, args.steps_per_epoch, args.batch, args.length, args.patience) < 1
-            or min(args.seed, args.warmup) < 0):
+            or min(args.seed, args.warmup, args.threads, args.target_delay_ms) < 0
+            or min(args.taps, args.channels) < 1):
         parser.error("sizes and epoch counts must be positive, and seed and warmup must be nonnegative")
     return args
 

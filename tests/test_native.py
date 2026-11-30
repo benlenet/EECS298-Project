@@ -44,3 +44,40 @@ def test_native_neuron_folds_cover_each_neuron_once():
     assert sorted(neuron for fold in folds for neuron in fold["test"]) == sorted(groups)
     for fold in folds:
         assert set(fold["train"]).isdisjoint(fold["test"])
+
+
+def test_delayed_rate_uses_the_last_sample_at_or_before_the_delay():
+    from train.native import delayed_rate
+    time = np.array([0.0, 0.04, 0.08, 0.12, 0.16, 0.20])
+    trial = Trial("n", "low", time, np.arange(6, dtype=np.float32), time)
+    np.testing.assert_array_equal(delayed_rate(trial, 0), trial.rate)
+    # 100 ms back from 0.12 is 0.02 -> sample 0; from 0.20 is 0.10 -> sample 2
+    np.testing.assert_array_equal(delayed_rate(trial, 100), [0, 0, 0, 0, 1, 2])
+
+
+def test_neuron_sampling_gives_each_source_neuron_equal_weight():
+    from train.native import sampling_probabilities
+    t = np.zeros(3)
+    trials = [Trial("a", "low", t, t, t), Trial("a", "low", t, t, t), Trial("b", "low", t, t, t)]
+    starts = np.array([30, 10, 5])
+    p = sampling_probabilities(trials, starts, "neuron")
+    np.testing.assert_allclose([p[0] + p[1], p[2]], [0.5, 0.5])
+    np.testing.assert_allclose(sampling_probabilities(trials, starts, "length"), starts / starts.sum())
+
+
+def test_conv_size_changes_cost_and_stays_causal():
+    from train.native_model import model_cost
+    model = NativeSpikeRNN("cnn-gru", 8, taps=9, channels=4).eval()
+    assert model_cost(model)["state_words_per_neuron"] == 8 + 8
+    inputs = torch.randn(1, 30, 1)
+    with torch.inference_mode():
+        whole, _ = model(inputs)
+        first, state = model(inputs[:, :11])
+        rest, _ = model(inputs[:, 11:], state)
+    torch.testing.assert_close(torch.cat((first, rest), dim=1), whole)
+
+
+def test_grid_config_names_round_trip():
+    from bench.native_grid import Config
+    for c in (Config("gru", 16, "mse", 2500, 0), Config("cnn-gru", 32, "neuron", 10000, 100, 9, 16, 2)):
+        assert Config.parse(c.name, c.seed) == c

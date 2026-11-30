@@ -12,14 +12,15 @@ CHANNELS = 8
 class NativeSpikeRNN(nn.Module):
     """Predict spike rate from the current sample and carried state."""
 
-    def __init__(self, cell, hidden):
+    def __init__(self, cell, hidden, taps=TAPS, channels=CHANNELS):
         super().__init__()
-        if cell not in CELLS or hidden < 1:
-            raise ValueError("expected a supported cell and positive hidden size")
+        if cell not in CELLS or min(hidden, taps, channels) < 1:
+            raise ValueError("expected a supported cell and positive sizes")
         self.cell_name = cell
         self.hidden = hidden
-        self.frontend = nn.Conv1d(1, CHANNELS, TAPS) if cell == "cnn-gru" else None
-        self.recurrent = nn.GRU(CHANNELS if self.frontend is not None else 1, hidden, batch_first=True)
+        self.taps, self.channels = taps, channels
+        self.frontend = nn.Conv1d(1, channels, taps) if cell == "cnn-gru" else None
+        self.recurrent = nn.GRU(channels if self.frontend is not None else 1, hidden, batch_first=True)
         self.readout = nn.Linear(hidden, 1)
         nn.init.constant_(self.readout.bias, 1.0)
 
@@ -27,12 +28,12 @@ class NativeSpikeRNN(nn.Module):
         history = None
         if self.frontend is not None:
             if state is None:
-                history = x.new_zeros((x.shape[0], 1, TAPS - 1))
+                history = x.new_zeros((x.shape[0], 1, self.taps - 1))
             else:
                 state, history = state
             samples = torch.cat((history, x.transpose(1, 2)), dim=2)
             x = self.frontend(samples).relu().transpose(1, 2)
-            history = samples[..., -(TAPS - 1):].clone()
+            history = samples[..., samples.shape[-1] - (self.taps - 1):].clone()
         if state is None:
             state = x.new_zeros((1, x.shape[0], self.hidden))
         outputs, state = self.recurrent(x, state)
@@ -44,8 +45,9 @@ def model_cost(model):
     hidden = model.hidden
     cnn = model.frontend is not None
     matrix_macs = 3 * hidden * hidden
-    state_words = hidden + (TAPS - 1 if cnn else 0)
-    extra_macs = CHANNELS * TAPS + 3 * hidden * (CHANNELS - 1) if cnn else 0
+    taps, channels = model.taps, model.channels
+    state_words = hidden + (taps - 1 if cnn else 0)
+    extra_macs = channels * taps + 3 * hidden * (channels - 1) if cnn else 0
     return {
         "parameter_count": sum(weight.numel() for weight in model.parameters()),
         "state_words_per_neuron": state_words,
