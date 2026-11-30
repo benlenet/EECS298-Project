@@ -1,0 +1,58 @@
+date 2026-11-28T19:45:55
+                            pl0_ref       2        2        0   249999998          0     0  50000         Y
+                         spikgru            XRT_FLAT                         spikgru            XRT_FLAT               (0+0)                  0,
+governor userspace freq_khz 1333333
+0.53 0.91 0.43 2/414 3280
+5.15.0-1080-xilinx-zynqmp
+apt_running 3
+rt 1
+
+$ ./spikgru_host verify 0xA0000000 golden h16d8relu_w12h12
+verify: frames 900, neurons 24, outputs checked 21600, mismatches 0, status register 1800
+BOARD RESULT PASS
+[rc 0]
+$ ./spikgru_host l01 0xA0000000 golden h16d8relu_w12h12 1000 200
+op,n,reps,host_p50_us,host_p99_us,kernel_p50_us,kernel_p99_us,kernel_max_us
+reg_rw,1,200,0.35,0.36,,,
+bankmap,1000,200,0.20,0.31,33.93,35.26,36.98
+reset,1000,200,0.18,0.26,33.93,35.17,201.72
+load_bank,897,200,2.18,2.34,5.49,5.89,5.89
+[rc 0]
+$ ./spikgru_host l01 0xA0000000 golden h16d8relu_w12h12 10000 200
+op,n,reps,host_p50_us,host_p99_us,kernel_p50_us,kernel_p99_us,kernel_max_us
+reg_rw,1,200,0.35,0.36,,,
+bankmap,10000,200,1.26,1.36,336.58,339.75,344.30
+reset,10000,200,1.25,1.32,336.67,344.70,358.38
+load_bank,897,200,2.18,2.20,5.49,5.89,5.90
+[rc 0]
+$ ./spikgru_host l01 0xA0000000 golden h16d8relu_w12h12 57344 100
+op,n,reps,host_p50_us,host_p99_us,kernel_p50_us,kernel_p99_us,kernel_max_us
+reg_rw,1,100,0.35,0.38,,,
+bankmap,57344,100,6.94,7.16,1927.62,1937.26,1947.14
+reset,57344,100,6.94,7.26,1927.30,1936.04,1955.41
+load_bank,897,100,2.18,2.23,5.49,5.90,5.90
+[rc 0]
+$ ./spikgru_host bench 0xA0000000 golden h16d8relu_w12h12 600 0 100 1000 10000 30000 57344
+n,frames,paced,e2e_p50_us,e2e_p99_us,e2e_max_us,kernel_p50_us,kernel_p99_us,kernel_max_us,cpu_per_frame_us,checked,mismatches
+100,600,0,6.0,6.4,11.1,2.8,2.9,3.2,7.8,32400,0
+1000,600,0,39.8,40.7,46.5,17.2,17.6,19.5,54.5,324600,0
+10000,600,0,388.2,394.8,412.9,161.2,161.5,161.6,539.0,3249600,0
+30000,600,0,1173.5,1199.5,1221.2,481.2,481.6,485.6,1636.7,9750000,0
+57344,600,0,2256.0,2273.7,53856.3,918.8,919.2,48019.0,3150.7,18636600,0
+[rc 0]
+$ ./spikgru_host bench 0xA0000000 golden h16d8relu_w12h12 300 1 1000 57344
+n,frames,paced,e2e_p50_us,e2e_p99_us,e2e_max_us,kernel_p50_us,kernel_p99_us,kernel_max_us,cpu_per_frame_us,checked,mismatches
+1000,300,1,39.9,41.6,48.1,17.2,17.6,17.6,69.5,162300,0
+57344,300,1,2257.6,2320.7,2357.6,918.8,919.3,919.8,3166.5,9318300,0
+[rc 0]
+$ power (xmutil platformstats -p, idle then during paced N = 57344)
+usage: xmutil [-h]
+              {boardid,bootfw_status,bootfw_update,getpkgs,listapps,loadapp,unloadapp,xlnx_platformstats,ddrqos,axiqos,pwrctl,desktop_disable,desktop_enable,dp_unbind,dp_bind}
+              ...
+xmutil: error: argument cmd: invalid choice: 'platformstats' (choose from 'boardid', 'bootfw_status', 'bootfw_update', 'getpkgs', 'listapps', 'loadapp', 'unloadapp', 'xlnx_platformstats', 'ddrqos', 'axiqos', 'pwrctl', 'desktop_disable', 'desktop_enable', 'dp_unbind', 'dp_bind')
+===LOADED===
+usage: xmutil [-h]
+              {boardid,bootfw_status,bootfw_update,getpkgs,listapps,loadapp,unloadapp,xlnx_platformstats,ddrqos,axiqos,pwrctl,desktop_disable,desktop_enable,dp_unbind,dp_bind}
+              ...
+xmutil: error: argument cmd: invalid choice: 'platformstats' (choose from 'boardid', 'bootfw_status', 'bootfw_update', 'getpkgs', 'listapps', 'loadapp', 'unloadapp', 'xlnx_platformstats', 'ddrqos', 'axiqos', 'pwrctl', 'desktop_disable', 'desktop_enable', 'dp_unbind', 'dp_bind')
+[rc 0]

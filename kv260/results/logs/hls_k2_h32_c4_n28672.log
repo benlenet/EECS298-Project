@@ -1,0 +1,5 @@
+Vitis 2026.2 (new CLI), work dir C:\Users\areeb\spikgru-work\build\k2_h32_c4_n28672
+csim: rc=0 286s log=C:\Users\areeb\spikgru-work\build\k2_h32_c4_n28672\csim.log
+synth: rc=0 238s log=C:\Users\areeb\spikgru-work\build\k2_h32_c4_n28672\synth.log
+
+{'date': '2026-11-28T12:39:18', 'name': 'k2_h32_c4_n28672', 'kernel': 'top', 'tag': 'h16p32relu_w12h12', 'defines': 'SG_C=4 SG_NMAX=28672', 'clock_target_ns': 4.0, 'steps': 'csim synth', 'rc_csim': '0', 'rc_synth': '0', 'rc_cosim': '', 'rc_impl': '', 'csim': 'PASS', 'csim_mismatches': 0, 'est_clock_ns': '2.920', 'target_ns': '4.00', 'loop_nc_ii': '1', 'loop_nc_depth': '44', 'BRAM_18K': '58', 'DSP': '576', 'FF': '102122', 'LUT': '128205', 'URAM': '42'}

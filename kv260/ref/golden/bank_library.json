@@ -1,0 +1,17 @@
+{
+  "note": "Bank library: 897-word LOAD_BANK payloads in the deployed formats (weights <12,3>, state <12,2>; header constants identical to hls/src/generated/banks_h16d8relu_w12h12.h). The kernel does not know a bank's delay: the host must shift each ROI's output stream by its bank's delay_frames before using it alongside ROIs on other banks (docs/bank_assignment.md, 'Output delay').",
+  "banks": [
+    {"name": "generalist", "default_slot": 0, "delay_frames": 8, "delay_ms": 267, "checkpoint": "ckpt/phase3/S0_s0.pt",
+     "payload_file": "txt_h16d8relu_w12h12_n1/h16d8relu_w12h12_n1_payload.txt", "payload_row": 0, "status": "deployed"},
+    {"name": "gcamp8", "default_slot": 1, "delay_frames": 8, "delay_ms": 267, "checkpoint": "ckpt/n1/gcamp8_all_a_s0.pt",
+     "payload_file": "txt_h16d8relu_w12h12_n1/h16d8relu_w12h12_n1_payload.txt", "payload_row": 1, "status": "deployed"},
+    {"name": "interneurons", "default_slot": 2, "delay_frames": 8, "delay_ms": 267, "checkpoint": "ckpt/n1/interneurons_all_b_s0.pt",
+     "payload_file": "txt_h16d8relu_w12h12_n1/h16d8relu_w12h12_n1_payload.txt", "payload_row": 2, "status": "deployed"},
+    {"name": "spinal", "default_slot": 3, "delay_frames": 8, "delay_ms": 267, "checkpoint": "ckpt/n1/spinal_all_b_s0.pt",
+     "payload_file": "txt_h16d8relu_w12h12_n1/h16d8relu_w12h12_n1_payload.txt", "payload_row": 3, "status": "deployed"},
+    {"name": "gcamp8_d4", "default_slot": null, "delay_frames": 4, "delay_ms": 133, "checkpoint": "ckpt/n1/gcamp8_d4_all_a_s0.pt",
+     "payload_file": "txt_h16d8relu_w12h12_n1d4/h16d8relu_w12h12_n1d4_payload.txt", "payload_row": 1, "status": "optional",
+     "use": "GCaMP8f/m/s at low noise when latency matters: +0.004 [0.003, 0.005] median r vs the 267 ms GCaMP8 bank at native noise, -0.015 at nu 8 (leave-one-dataset-out, 117 groups, 3 seeds) [float-sim]",
+     "checks": "fixed point vs float -0.0004 [-0.0006, -0.0002] native (117 groups, 9 fold models) [fixed-sim]; final bank: 0 clipped weights, accumulator 8 of 21 integer bits; C-sim of a mixed four-bank stream with it in slot 1 on the deployed kernel: PASS (golden tag h16d8relu_w12h12_n1d4)"}
+  ]
+}

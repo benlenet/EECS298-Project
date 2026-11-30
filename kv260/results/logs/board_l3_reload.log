@@ -1,0 +1,21 @@
+date 2026-11-25T15:51:37
+before:
+1871196 /lib/firmware/xilinx/k26-starter-kits/k26_starter_kits.bit.bin
+526 /lib/firmware/xilinx/k26-starter-kits/k26_starter_kits.dtbo
+
+                k26-starter-kits            XRT_FLAT                k26-starter-kits            XRT_FLAT               (0+0)                  0,
+operating
+xmutil unloadapp     n=10  median 367.2 ms  min 356.1  max 374.8
+xmutil loadapp       n=10  median 491.2 ms  min 490.3  max 503.1
+fpgautil -b (Full)   n=10  median 157.7 ms  min 157.3  max 164.2
+failed commands: 0
+after:
+k26-starter-kits            XRT_FLAT                k26-starter-kits            XRT_FLAT               (0+0)                  0,
+operating
+[ 3939.936848] fpga_manager fpga0: writing k26_starter_kits.bit.bin to Xilinx ZynqMP FPGA Manager
+[ 3940.098871] fpga_manager fpga0: writing k26_starter_kits.bit.bin to Xilinx ZynqMP FPGA Manager
+[ 3940.260624] fpga_manager fpga0: writing k26_starter_kits.bit.bin to Xilinx ZynqMP FPGA Manager
+[ 3940.781869] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /fpga-full/firmware-name
+[ 3940.791984] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /fpga-full/resets
+[stderr]
+

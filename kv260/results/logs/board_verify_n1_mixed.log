@@ -1,0 +1,8 @@
+date 2026-11-29T17:11:41
+files copied 6 (ref/golden/txt_h16d8relu_w12h12_n1)
+$ ./spikgru_host verify 0xA0000000 golden h16d8relu_w12h12_n1
+verify: frames 900, neurons 24, outputs checked 21600, mismatches 0, status register 1800
+BOARD RESULT PASS
+d789a46808f65a55b4d25c53ac575ebc  /lib/firmware/xilinx/spikgru/spikgru.bit.bin
+                            pl0_ref       2        2        0   249999998          0     0  50000         Y
+[rc 0]

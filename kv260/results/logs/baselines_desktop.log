@@ -1,0 +1,31 @@
+AMD Ryzen AI 9 HX 370 w/ Radeon 890M           
+free RAM GB 8.3
+Get-CimInstance : Only administrators have permission to add, remove, or configure server software during a Terminal 
+services remote session. If you want to install or configure software on the server, contact your network 
+administrator. 
+At line:1 char:140
++ ... ry/1MB,1); (Get-CimInstance Win32_PowerPlan -Namespace root\cimv2\pow ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-CimInstance], CimException
+    + FullyQualifiedErrorId : HRESULT 0x80070668,Microsoft.Management.Infrastructure.CimCmdlets.GetCimInstanceCommand
+ 
+numpy-stream  N=   100  p50    0.025 ms  p99    0.029 ms  (check |dy| 3.1e-06)
+numpy-stream  N=  1000  p50    0.122 ms  p99    0.159 ms  (check |dy| 3.1e-06)
+numpy-stream  N= 10000  p50    3.123 ms  p99    7.089 ms  (check |dy| 3.1e-06)
+numpy-stream  N=100000  p50   45.192 ms  p99   55.685 ms  (check |dy| 3.1e-06)
+torch-stream  N=   100  p50    0.079 ms  p99    0.240 ms  (check |dy| 2.6e-06)
+torch-stream  N=  1000  p50    0.300 ms  p99    0.626 ms  (check |dy| 2.6e-06)
+torch-stream  N= 10000  p50    0.837 ms  p99    1.371 ms  (check |dy| 2.6e-06)
+torch-stream  N=100000  p50    9.237 ms  p99   10.903 ms  (check |dy| 2.6e-06)
+torch-seq     N=   100  p50    0.070 ms  p99    0.070 ms  (check |dy| 2.6e-06)
+torch-seq     N=  1000  p50    0.333 ms  p99    0.337 ms  (check |dy| 2.6e-06)
+torch-seq     N= 10000  p50    1.466 ms  p99    1.635 ms  (check |dy| 2.6e-06)
+torch-seq     N=100000  p50   21.520 ms  p99   22.625 ms  (check |dy| 2.6e-06)
+torch-stream  N=   100  p50    0.092 ms  p99    0.273 ms  (check |dy| 2.6e-06)
+torch-stream  N=  1000  p50    0.394 ms  p99    0.668 ms  (check |dy| 2.6e-06)
+torch-stream  N= 10000  p50    3.735 ms  p99    5.184 ms  (check |dy| 2.6e-06)
+torch-stream  N=100000  p50   44.479 ms  p99   52.996 ms  (check |dy| 2.6e-06)
+torch-seq     N=   100  p50    0.062 ms  p99    0.073 ms  (check |dy| 2.6e-06)
+torch-seq     N=  1000  p50    0.424 ms  p99    0.501 ms  (check |dy| 2.6e-06)
+torch-seq     N= 10000  p50    4.232 ms  p99    4.310 ms  (check |dy| 2.6e-06)
+torch-seq     N=100000  p50   50.294 ms  p99   56.051 ms  (check |dy| 2.6e-06)

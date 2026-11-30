@@ -1,0 +1,21 @@
+date 2026-11-25T18:23:19
+governor userspace freq_khz 1333333
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.2) 11.4.0
+$ cd /home/ubuntu/spikgru/baselines_cpp && g++ -std=c++14 -O3 -mcpu=cortex-a53 gru_cpu.cpp -o gru_1t
+ rc 0
+$ cd /home/ubuntu/spikgru/baselines_cpp && g++ -std=c++14 -O3 -mcpu=cortex-a53 -fopenmp gru_cpu.cpp -o gru_mt
+ rc 0
+1 thread:
+n,frames,threads,p50_ms,p99_ms,max_ms,check_max_abs_err
+100,600,1,0.8319,0.8625,0.9508,3.61e-06
+1000,600,1,8.3346,8.4462,8.5042,3.61e-06
+10000,600,1,83.3820,84.0310,84.2670,3.61e-06
+30000,600,1,250.3829,252.3195,252.5253,3.61e-06
+ rc 0
+4 threads:
+n,frames,threads,p50_ms,p99_ms,max_ms,check_max_abs_err
+100,600,4,0.2103,0.5905,2.2566,3.61e-06
+1000,600,4,2.0882,2.3172,3.6695,3.61e-06
+10000,600,4,20.9110,22.6257,29.2334,3.61e-06
+30000,600,4,62.8539,69.1177,85.4864,3.61e-06
+ rc 0

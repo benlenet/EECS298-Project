@@ -1,0 +1,24 @@
+date 2026-11-28T19:49:35
+5.15.0-1080-xilinx-zynqmp
+0.70 0.83 0.45 3/393 3678
+apt_running 3
+                         spikgru            XRT_FLAT                         spikgru            XRT_FLAT               (0+0)                  0,
+1333333
+
+== idle (rc 0): 95 samples, mean 3.748 W over 20.0 s
+
+== fpga_paced_10000 (rc 0): 95 samples, mean 3.786 W over 20.1 s
+n,frames,paced,e2e_p50_us,e2e_p99_us,e2e_max_us,kernel_p50_us,kernel_p99_us,kernel_max_us,cpu_per_frame_us,checked,mismatches
+10000,600,1,389.4,406.5,525.0,161.2,161.6,161.7,563.7,3249600,0
+== fpga_paced_57344 (rc 0): 95 samples, mean 3.883 W over 20.1 s
+n,frames,paced,e2e_p50_us,e2e_p99_us,e2e_max_us,kernel_p50_us,kernel_p99_us,kernel_max_us,cpu_per_frame_us,checked,mismatches
+57344,600,1,2268.2,2369.8,2407.0,918.8,919.2,919.5,3193.8,18636600,0
+== fpga_b2b_10000 (rc 0): 99 samples, mean 4.388 W over 20.9 s
+n,frames,paced,e2e_p50_us,e2e_p99_us,e2e_max_us,kernel_p50_us,kernel_p99_us,kernel_max_us,cpu_per_frame_us,checked,mismatches
+10000,50000,0,387.8,409.9,52027.6,161.2,161.5,51800.2,392.3,4874400,0
+== fpga_b2b_57344 (rc 0): 106 samples, mean 4.357 W over 22.3 s
+n,frames,paced,e2e_p50_us,e2e_p99_us,e2e_max_us,kernel_p50_us,kernel_p99_us,kernel_max_us,cpu_per_frame_us,checked,mismatches
+57344,9000,0,2247.4,2341.2,53841.0,918.8,919.3,52431.1,2345.1,27954900,0
+== cpu4_b2b_10000 (rc 0): 83 samples, mean 4.164 W over 20.5 s
+n,frames,threads,p50_ms,p99_ms,max_ms,check_max_abs_err
+10000,900,4,21.0184,26.5653,30.4888,3.61e-06

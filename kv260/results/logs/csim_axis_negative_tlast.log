@@ -1,0 +1,7 @@
+1
+  244 |     _AXIS_CHANNEL_INIT(dest, dest_init)
+      |     ^~~~~~~~~~~~~~~~~~
+AXI4-Stream protocol errors (sample count, TLAST, stray beats): 33300
+RESULT FAIL
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 24
+exit=1

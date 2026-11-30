@@ -1,0 +1,5 @@
+Vitis 2026.2 (new CLI), work dir C:\Users\areeb\spikgru-work\build\k1_c4_n57344_300mhz
+csim: rc=0 64s log=C:\Users\areeb\spikgru-work\build\k1_c4_n57344_300mhz\csim.log
+synth: rc=0 138s log=C:\Users\areeb\spikgru-work\build\k1_c4_n57344_300mhz\synth.log
+
+{'date': '2026-11-28T12:35:55', 'name': 'k1_c4_n57344_300mhz', 'kernel': 'top', 'tag': 'h16d8relu_w12h12', 'defines': 'SG_C=4 SG_NMAX=57344', 'clock_target_ns': 3.333, 'steps': 'csim synth', 'rc_csim': '0', 'rc_synth': '0', 'rc_cosim': '', 'rc_impl': '', 'csim': 'PASS', 'csim_mismatches': 0, 'est_clock_ns': '2.692', 'target_ns': '3.33', 'loop_nc_ii': '1', 'loop_nc_depth': '47', 'BRAM_18K': '38', 'DSP': '288', 'FF': '54259', 'LUT': '65602', 'URAM': '42'}
