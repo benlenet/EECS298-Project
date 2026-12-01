@@ -14,3 +14,7 @@ MainBenPC,"AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",8,2.15.0+cpu,gru,6
 MainBenPC,"AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",8,2.15.0+cpu,gru,64,1000,1000,0.3910,0.6820,True
 MainBenPC,"AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",8,2.15.0+cpu,gru,64,10000,1000,1.6641,2.0912,True
 MainBenPC,"AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",8,2.15.0+cpu,gru,64,100000,1000,30.8666,36.0435,False
+MainBenPC,"AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",8,2.15.0+cpu,gru,32,100,1000,0.1094,0.2431,True
+MainBenPC,"AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",8,2.15.0+cpu,gru,32,1000,1000,0.2627,0.4137,True
+MainBenPC,"AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",8,2.15.0+cpu,gru,32,10000,1000,0.8491,1.1016,True
+MainBenPC,"AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",8,2.15.0+cpu,gru,32,100000,1000,11.7338,15.1078,True

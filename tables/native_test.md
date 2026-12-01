@@ -47,3 +47,18 @@ Paired bootstrap over test neurons (10,000 resamples within each group, seed 0):
 | ≥ 40 Hz | high | 30 | +0.144 | +0.100 to +0.200 |
 
 The low-noise bin and the < 40 Hz band are ties: their intervals include zero. (Groups under 12 neurons are left out; their intervals are too wide to read.)
+## Reported-only: GRU H = 16 and H = 32 on test
+
+Declared in ROADMAP.md before running: these scores are reported for the accuracy-vs-hardware trade-off and changed no choice. Same training and scoring as above.
+
+| Output due | GRU | all | low | medium | high | seed std (all) |
+|---|---|---|---|---|---|---|
+| 100 ms | H = 16 | 0.654 | 0.374 | 0.698 | 0.799 | 0.020 |
+| 100 ms | H = 32 | 0.660 | 0.375 | 0.709 | 0.818 | 0.005 |
+| 100 ms | H = 64 (chosen) | 0.708 | 0.457 | 0.737 | 0.839 | 0.009 |
+| 0 ms | H = 16 | 0.557 | 0.362 | 0.601 | 0.709 | |
+| 0 ms | H = 32 | 0.565 | 0.350 | 0.604 | 0.715 | |
+| 200 ms | H = 16 | 0.730 | 0.460 | 0.768 | 0.810 | |
+| 200 ms | H = 32 | 0.739 | 0.451 | 0.769 | 0.833 | |
+
+H = 16 minus raw ΔF/F at 100 ms: +0.101 overall (95% interval +0.012 to +0.160); low bin −0.131 (−0.210 to 0.000).

@@ -93,4 +93,17 @@ Mean over seeds per neuron, then median. ± is the std of the three seeds' overa
 | gru_H64_wnmse_s10000_d0 | 0.726 ± 0.006 | 0.397 | 0.716 | 0.825 | 0.614 | 0.776 |
 | cnn-gru_k5c8_H64_wnmse_s10000_d0 | 0.442 ± 0.318 | 0.253 | 0.465 | 0.547 | 0.371 | 0.492 |
 
+## Follow-ups, 3 seeds (declared in ROADMAP.md before running)
+
+Same columns. H = 16 and H = 32 give the size trade-off; 20k and 40k steps are the winner trained longer, CV only, and do not change the choice.
+
+| Config | all | low | medium | high | all @ 0 ms | all @ 200 ms |
+|---|---|---|---|---|---|---|
+| gru_H64_wnmse_s40000_d0 | 0.722 ± 0.004 | 0.488 | 0.706 | 0.827 | 0.618 | 0.758 |
+| gru_H64_wnmse_s20000_d0 | 0.722 ± 0.002 | 0.439 | 0.709 | 0.822 | 0.619 | 0.765 |
+| gru_H32_wnmse_s10000_d0 | 0.714 ± 0.012 | 0.355 | 0.713 | 0.810 | 0.585 | 0.758 |
+| gru_H16_wnmse_s10000_d0 | 0.699 ± 0.011 | 0.357 | 0.693 | 0.804 | 0.589 | 0.757 |
+
+Longer training moves the low-noise bin from 0.397 (10k) to 0.439 (20k) to 0.488 (40k), past raw ΔF/F (0.459), while the overall median stays flat and medium drops by about 0.01. Not scored on test.
+
 The CNN-GRU collapsed to a constant output in 4 of its 12 runs (seed 1 on fold 2, seed 2 on folds 2–4). **Chosen: `gru_H64_wnmse_s10000_d0`.** Conv size was not swept, because the winner has no conv.
