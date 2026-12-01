@@ -1,4 +1,4 @@
-"""L3 on the KV260: time a full PL reconfiguration (default: the stock k26-starter-kits bitstream; --app spikgru for ours).
+"""L3 on the KV260: time a full PL reconfiguration (default: the stock k26-starter-kits bitstream; --app sagru for ours).
 
 Paths timed (on the board, with date +%s%N around each command, so SSH time is excluded):
   xmutil unloadapp / xmutil loadapp k26-starter-kits   (dfx-mgr: bitstream + device-tree overlay)
@@ -8,8 +8,8 @@ The stock .bit.bin is 1.87 MB, which suggests a compressed bitstream; compressed
 so these times are for this bitstream. Our design's load time must be measured once its bitstream exists.
 
 usage: python sw/board/measure_l3.py [--reps 10]   -> results/board_l3_reload.csv, results/logs/board_l3_reload.log
-       python sw/board/measure_l3.py --app spikgru --bit /lib/firmware/xilinx/spikgru/spikgru.bit.bin --label spikgru
-                                      -> results/board_l3_reload_spikgru.csv, results/logs/board_l3_reload_spikgru.log
+       python sw/board/measure_l3.py --app sagru --bit /lib/firmware/xilinx/sagru/sagru.bit.bin --label sagru
+                                      -> results/board_l3_reload_sagru.csv, results/logs/board_l3_reload_sagru.log
 """
 import argparse
 import csv

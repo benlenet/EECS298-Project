@@ -1,5 +1,5 @@
-Vitis 2026.2 (new CLI), work dir C:\Users\areeb\spikgru-work\build\ip_k1_c4_n57344
-synth: rc=0 115s log=C:\Users\areeb\spikgru-work\build\ip_k1_c4_n57344\synth.log
-package: rc=0 21s log=C:\Users\areeb\spikgru-work\build\ip_k1_c4_n57344\package.log
+Vitis 2026.2 (new CLI), work dir C:\Users\areeb\sagru-work\build\ip_k1_c4_n57344
+synth: rc=0 115s log=C:\Users\areeb\sagru-work\build\ip_k1_c4_n57344\synth.log
+package: rc=0 21s log=C:\Users\areeb\sagru-work\build\ip_k1_c4_n57344\package.log
 
 {'date': '2026-11-28T12:40:07', 'name': 'ip_k1_c4_n57344', 'kernel': 'top', 'tag': 'h16d8relu_w12h12', 'defines': 'SG_C=4 SG_NMAX=57344', 'clock_target_ns': 4.0, 'steps': 'synth package', 'rc_csim': '', 'rc_synth': '0', 'rc_cosim': '', 'rc_impl': '', 'csim': '', 'csim_mismatches': '', 'est_clock_ns': '2.920', 'target_ns': '4.00', 'loop_nc_ii': '1', 'loop_nc_depth': '44', 'BRAM_18K': '38', 'DSP': '288', 'FF': '53864', 'LUT': '67138', 'URAM': '42'}

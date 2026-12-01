@@ -1,6 +1,6 @@
 """Phase 6: switch cost per reconfiguration level, and whether it hides in the idle part of a 30 Hz frame.
 
-Kernel-side costs come from the loop trip counts of the verified kernel hls/src/spikgru_top.cpp, assuming
+Kernel-side costs come from the loop trip counts of the verified kernel hls/src/sagru_top.cpp, assuming
 every pipelined loop reaches II = 1 (not yet confirmed by synthesis: the AMD tools cannot run, see
 env/TOOLCHAIN_REPORT.md). Labelled [analytic]. Assumptions, all to be replaced by synthesis or board numbers:
   * DEPTH = 25 cycles pipeline depth per loop (fill/drain), AXI_LAT = 100 cycles for the first m_axi beat
@@ -10,7 +10,7 @@ L2 is given as a range [analytic, from board L3]: if the measured full load is f
 scales with size, a partial bitstream of fraction f takes at least f x T_full and (being smaller) at most T_full.
 
 Measured rows [board] (when the files exist) come from the KV260 runs of our bitstream: run_board_bench.py
-(results/board_bench_<label>.csv, board_l01_<label>.csv), measure_l3.py --label spikgru, and the partial loads of AMD's
+(results/board_bench_<label>.csv, board_l01_<label>.csv), measure_l3.py --label sagru, and the partial loads of AMD's
 two-slot DFX example (measure_dfx.py; results/board_dfx_reload.csv if that run was valid, else the fpgautil rows of
 results/board_dfx_attempt1.csv). For [board] rows the frame's busy time is the measured end-to-end p50 at that N.
 
@@ -63,7 +63,7 @@ def board_measured(label):
         m["bench"].setdefault((int(r["n"]), int(r["paced"])), r)
     for r in _csv("board_l01_%s.csv" % label):
         m["l01"][(r["op"], int(r["n"]))] = r
-    l3 = _csv("board_l3_reload_spikgru.csv")
+    l3 = _csv("board_l3_reload_sagru.csv")
     if l3:
         xm = [r for r in l3 if r["cmd"] == "xmutil" and r["rc"] == "0"]
         m["l3_fpgautil"] = st.median(int(r["us"]) / 1e3 for r in l3 if r["cmd"] == "fpgautil" and r["rc"] == "0")
@@ -159,7 +159,7 @@ def main():
                 add("L2", what, N, ms=m[key], label=lab, run_ms=run, note="AMD k26-dfx-2rp, AES128 into slot 0")
         if "l3_fpgautil" in m:
             add("L3", "full PL load of our bitstream, fpgautil -b", N, ms=m["l3_fpgautil"], label=lab, run_ms=run,
-                note="spikgru.bit.bin 7.80 MB uncompressed; median of 10")
+                note="sagru.bit.bin 7.80 MB uncompressed; median of 10")
             add("L3", "our app: xmutil unloadapp + loadapp", N, ms=m["l3_xmutil"], label=lab, run_ms=run, note="medians of 10")
     p = os.path.join(RES, "phase6_reconfig.csv")
     with open(p, "w", newline="") as f:

@@ -9,7 +9,7 @@
   "",
   "5.15.0-1080-xilinx-zynqmp",
   "                            pl0_ref       2        2        0   249999998          0     0  50000         Y",
-  "d789a46808f65a55b4d25c53ac575ebc  /lib/firmware/xilinx/spikgru/spikgru.bit.bin"
+  "d789a46808f65a55b4d25c53ac575ebc  /lib/firmware/xilinx/sagru/sagru.bit.bin"
  ],
  "deployed_board": {
   "native": {

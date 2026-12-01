@@ -6,7 +6,7 @@ ref/final_test.py evaluated the deployed model (bank 0) on the test split with t
   export  run ml/eval.evaluate with a module that records every batch it is given (inputs quantized to the kernel's
           int16 format, frame-major) and answers with the integer model. Writes the batches to <work>/test_in.bin and
           the integer model's outputs to <work>/test_ref.bin (outside the repository: derived from the dataset).
-  board   (on the KV260) spikgru_host stream <base> golden <tag> test_in.bin test_out.bin   (run by --run-board)
+  board   (on the KV260) sagru_host stream <base> golden <tag> test_in.bin test_out.bin   (run by --run-board)
   score   run the same evaluation with a module that replays the board's outputs batch by batch, in the same order;
           checks every board output against the integer model (must be bit-exact) and writes results/board_test.json.
 
@@ -33,9 +33,9 @@ from datasets import load  # noqa: E402
 from eval import evaluate  # noqa: E402
 from final_test import deployed  # noqa: E402
 
-WORK = r"C:\Users\areeb\spikgru-work\board_test"
-REMOTE = "/home/ubuntu/spikgru/test"
-HOST = "/home/ubuntu/spikgru/host"
+WORK = r"C:\Users\areeb\sagru-work\board_test"
+REMOTE = "/home/ubuntu/sagru/test"
+HOST = "/home/ubuntu/sagru/host"
 TAG = "h16d8relu_w12h12"
 
 
@@ -109,14 +109,14 @@ def main():
         try:
             remote.run(cli, "mkdir -p %s" % REMOTE, echo=False)
             remote.put(cli, fin, REMOTE + "/test_in.bin")
-            rc, o, e = remote.run(cli, "cd %s && ./spikgru_host stream 0xA0000000 golden %s %s/test_in.bin %s/test_out.bin"
+            rc, o, e = remote.run(cli, "cd %s && ./sagru_host stream 0xA0000000 golden %s %s/test_in.bin %s/test_out.bin"
                                   % (HOST, TAG, REMOTE, REMOTE), sudo=True, timeout=3600, echo=False)
             print(o, e)
             if rc != 0:
                 raise SystemExit("board run failed (rc %d)" % rc)
             remote.get(cli, REMOTE + "/test_out.bin", fout)
             info = remote.run(cli, "uname -r; grep ' pl0_ref ' /sys/kernel/debug/clk/clk_summary; md5sum "
-                                   "/lib/firmware/xilinx/spikgru/spikgru.bit.bin", sudo=True, echo=False)[1]
+                                   "/lib/firmware/xilinx/sagru/sagru.bit.bin", sudo=True, echo=False)[1]
         finally:
             cli.close()
         with open(os.path.join(WORK, "board_run.txt"), "w") as f:

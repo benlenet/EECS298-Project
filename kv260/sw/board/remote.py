@@ -22,7 +22,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 KEY = Path.home() / ".ssh" / "kria"
-KNOWN = Path(r"C:\Users\areeb\spikgru-work\board_known_hosts")
+KNOWN = Path(r"C:\Users\areeb\sagru-work\board_known_hosts")
 
 
 def board_cfg():

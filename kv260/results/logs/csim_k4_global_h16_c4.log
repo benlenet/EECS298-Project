@@ -1,10 +1,10 @@
 date 2026-11-25T17:42:05
 host KV260 (Linux 5.15.0-1062-xilinx-zynqmp aarch64; g++ (Ubuntu 11.4.0-1ubuntu1~22.04.2) 11.4.0)
 files copied 23
-$ cd ~/spikgru/csim/k4_global_h16_c4 && g++ -std=c++14 -O2 -Wno-unknown-pragmas -DSG_C=4 -DSG_NMAX=64 -DSG_GLOBAL_BANK -Iap_include -Isrc tb/tb_top.cpp src/spikgru_top.cpp -o tb_spikgru
+$ cd ~/sagru/csim/k4_global_h16_c4 && g++ -std=c++14 -O2 -Wno-unknown-pragmas -DSG_C=4 -DSG_NMAX=64 -DSG_GLOBAL_BANK -Iap_include -Isrc tb/tb_top.cpp src/sagru_top.cpp -o tb_sagru
 
 build rc 0
-$ ./tb_spikgru golden h16d8relu_w12h12_pop
+$ ./tb_sagru golden h16d8relu_w12h12_pop
 h_active 16 (SG_H 16, C 4): frames 900, neurons 24, banks 4 (decoy differs in 128 words): output mismatches 0, state mismatches (first 32 frames) 0, status ok (33300 frames)
 RESULT PASS
 wall 42.30 s, maxrss 4420 kB

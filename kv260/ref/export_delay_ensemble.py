@@ -25,7 +25,7 @@ from fxp import from_float  # noqa: E402
 from n1_fixed import arrays as spec_arrays  # noqa: E402
 
 N_FRAME, N_ROI, K = 900, 6, 4
-CK = r"C:\Users\areeb\spikgru-work\ckpt"
+CK = r"C:\Users\areeb\sagru-work\ckpt"
 
 
 def state(d):

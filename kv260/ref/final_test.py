@@ -30,8 +30,8 @@ from fixed_gru import FixedGRU, Spec  # noqa: E402
 from fxp import Fmt  # noqa: E402
 from spec import SpecGRU  # noqa: E402
 
-CK3 = r"C:\Users\areeb\spikgru-work\ckpt\phase3"
-CK2 = r"C:\Users\areeb\spikgru-work\ckpt\phase2"
+CK3 = r"C:\Users\areeb\sagru-work\ckpt\phase3"
+CK2 = r"C:\Users\areeb\sagru-work\ckpt\phase2"
 FINALISTS = ["331d76a5307b", "a525885bfa96", "86d3ff807f1f"]          # GRU H=16 d=8 relu, seeds 0, 1, 3
 
 

@@ -35,7 +35,7 @@ L0,per-neuron bank map: SET_BANKMAP (kernel),1000,,0.03393,0.0399,33.293,True,0,
 L0,RESET_STATE (per-neuron mask) (kernel),1000,,0.03393,0.0399,33.293,True,0,[board],"board, 250mhz_burst; p99 0.035 ms"
 L1,"LOAD_BANK into a shadow bank (897 words, kernel)",1000,,0.00549,0.0399,33.293,True,0,[board],"board, 250mhz_burst; host side 2.18 us"
 L2,"partial reconfig, 4.04 MB slot: fpgautil -b -f Partial",1000,,88.956,0.0399,33.293,False,2,[board],AMD k26-dfx-2rp slot-0 partial (about half the device); board_dfx_attempt1.csv
-L3,"full PL load of our bitstream, fpgautil -b",1000,,212.922,0.0399,33.293,False,6,[board],spikgru.bit.bin 7.80 MB uncompressed; median of 10
+L3,"full PL load of our bitstream, fpgautil -b",1000,,212.922,0.0399,33.293,False,6,[board],sagru.bit.bin 7.80 MB uncompressed; median of 10
 L3,our app: xmutil unloadapp + loadapp,1000,,982.168,0.0399,33.293,False,29,[board],medians of 10
 run,RUN_FRAME measured end to end (kernel p50 0.161 ms),10000,,0.3882,0.3882,32.945,True,0,[board],"board, 250mhz_burst, back to back, p99 0.395 ms"
 L0,global bank: AXI-Lite register write (host),10000,,0.00035,0.3882,32.945,True,0,[board],"board, 250mhz_burst"
@@ -43,7 +43,7 @@ L0,per-neuron bank map: SET_BANKMAP (kernel),10000,,0.33658,0.3882,32.945,True,0
 L0,RESET_STATE (per-neuron mask) (kernel),10000,,0.33667,0.3882,32.945,True,0,[board],"board, 250mhz_burst; p99 0.345 ms"
 L1,"LOAD_BANK into a shadow bank (897 words, kernel)",10000,,0.00549,0.3882,32.945,True,0,[board],"board, 250mhz_burst; host side 2.18 us"
 L2,"partial reconfig, 4.04 MB slot: fpgautil -b -f Partial",10000,,88.956,0.3882,32.945,False,2,[board],AMD k26-dfx-2rp slot-0 partial (about half the device); board_dfx_attempt1.csv
-L3,"full PL load of our bitstream, fpgautil -b",10000,,212.922,0.3882,32.945,False,6,[board],spikgru.bit.bin 7.80 MB uncompressed; median of 10
+L3,"full PL load of our bitstream, fpgautil -b",10000,,212.922,0.3882,32.945,False,6,[board],sagru.bit.bin 7.80 MB uncompressed; median of 10
 L3,our app: xmutil unloadapp + loadapp,10000,,982.168,0.3882,32.945,False,29,[board],medians of 10
 run,RUN_FRAME measured end to end (kernel p50 0.919 ms),57344,,2.2576,2.2576,31.076,True,0,[board],"board, 250mhz_burst, paced 30 Hz, p99 2.321 ms"
 L0,global bank: AXI-Lite register write (host),57344,,0.00035,2.2576,31.076,True,0,[board],"board, 250mhz_burst"
@@ -51,5 +51,5 @@ L0,per-neuron bank map: SET_BANKMAP (kernel),57344,,1.92762,2.2576,31.076,True,0
 L0,RESET_STATE (per-neuron mask) (kernel),57344,,1.9273,2.2576,31.076,True,0,[board],"board, 250mhz_burst; p99 1.936 ms"
 L1,"LOAD_BANK into a shadow bank (897 words, kernel)",57344,,0.00549,2.2576,31.076,True,0,[board],"board, 250mhz_burst; host side 2.18 us"
 L2,"partial reconfig, 4.04 MB slot: fpgautil -b -f Partial",57344,,88.956,2.2576,31.076,False,2,[board],AMD k26-dfx-2rp slot-0 partial (about half the device); board_dfx_attempt1.csv
-L3,"full PL load of our bitstream, fpgautil -b",57344,,212.922,2.2576,31.076,False,6,[board],spikgru.bit.bin 7.80 MB uncompressed; median of 10
+L3,"full PL load of our bitstream, fpgautil -b",57344,,212.922,2.2576,31.076,False,6,[board],sagru.bit.bin 7.80 MB uncompressed; median of 10
 L3,our app: xmutil unloadapp + loadapp,57344,,982.168,2.2576,31.076,False,29,[board],medians of 10

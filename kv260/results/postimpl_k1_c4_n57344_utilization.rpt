@@ -3,8 +3,8 @@ Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanc
 | Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
 | Date         : Sat Nov 28 13:54:29 2026
 | Host         : (redacted)
-| Command      : report_utilization -file C:/Users/areeb/spikgru-work/build/vivado_k1_c4_n57344/utilization.rpt
-| Design       : spikgru_wrapper
+| Command      : report_utilization -file C:/Users/areeb/sagru-work/build/vivado_k1_c4_n57344/utilization.rpt
+| Design       : sagru_wrapper
 | Device       : xck26-sfvc784-2LV-c
 | Speed File   : -2LV
 | Design State : Routed
@@ -244,11 +244,11 @@ Table of Contents
 +-----------------------------+------+
 |           Ref Name          | Used |
 +-----------------------------+------+
-| spikgru_zynq_ultra_ps_e_0_0 |    1 |
-| spikgru_spikgru_0_0         |    1 |
-| spikgru_smc_mem_0           |    1 |
-| spikgru_rst_ps8_0_249M_0    |    1 |
-| spikgru_axi_smc_0           |    1 |
+| sagru_zynq_ultra_ps_e_0_0 |    1 |
+| sagru_sagru_0_0         |    1 |
+| sagru_smc_mem_0           |    1 |
+| sagru_rst_ps8_0_249M_0    |    1 |
+| sagru_axi_smc_0           |    1 |
 +-----------------------------+------+
 
 

@@ -57,7 +57,7 @@ roi,bank,why
 
 ## Session start: what the host does
 
-The register-level commands are those of `sw/board/spikgru_host.cpp`.
+The register-level commands are those of `sw/board/sagru_host.cpp`.
 
 1. **Load the banks.** Load bank 0 (the generalist) and each specialist the session uses with `LOAD_BANK`: write the
    897-word payload to the payload buffer, set `arg` = bank number, start. Each load takes 5.5 µs of kernel time.

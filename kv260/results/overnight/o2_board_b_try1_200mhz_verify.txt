@@ -1,0 +1,13 @@
+v3verify,b200_poll,cfg0_prefetch_8banks,frames,900,checked,21600,mismatches,0
+v3verify,b200_poll,cfg3_offset_passes,frames,900,checked,21600,mismatches,0
+v3verify,b200_poll,cfg4_ens_forward,frames,900,checked,21600,mismatches,0
+v3verify,b200_poll,cfg5_ens_combine,frames,900,checked,8640,mismatches,0
+v3verify,b200_poll,total,calls,5624,mismatches,0,V3 RESULT PASS
+v3verify,b200_irq,cfg0_prefetch_8banks,frames,900,checked,21600,mismatches,0
+v3verify,b200_irq,cfg3_offset_passes,frames,900,checked,21600,mismatches,0
+v3verify,b200_irq,cfg4_ens_forward,frames,900,checked,21600,mismatches,0
+v3verify,b200_irq,cfg5_ens_combine,frames,900,checked,8640,mismatches,0
+v3verify,b200_irq,total,calls,5624,mismatches,0,V3 RESULT PASS
+maptime,b200,N,57344,bankmap_p50_us,287.3,bankmap_p99_us,287.6,reset_p50_us,287.3,reset_p99_us,287.6
+maptime,b200,N,10000,bankmap_p50_us,50.6,bankmap_p99_us,51.0,reset_p50_us,50.6,reset_p99_us,51.0
+maptime,b200,N,1024,bankmap_p50_us,5.7,bankmap_p99_us,5.9,reset_p50_us,5.7,reset_p99_us,5.9

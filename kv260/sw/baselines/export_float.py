@@ -36,7 +36,7 @@ def gru_ref(sd, x):
 
 
 def main():
-    ck = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\areeb\spikgru-work\ckpt\phase3\S0_s0.pt"
+    ck = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\areeb\sagru-work\ckpt\phase3\S0_s0.pt"
     tag = sys.argv[2] if len(sys.argv) > 2 else "h16d8relu_w12h12"
     sd, arch = spec_arrays(ck)
     assert arch["out"] == "relu"

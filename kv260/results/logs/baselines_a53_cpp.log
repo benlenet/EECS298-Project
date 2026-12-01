@@ -1,9 +1,9 @@
 date 2026-11-25T18:23:19
 governor userspace freq_khz 1333333
 g++ (Ubuntu 11.4.0-1ubuntu1~22.04.2) 11.4.0
-$ cd /home/ubuntu/spikgru/baselines_cpp && g++ -std=c++14 -O3 -mcpu=cortex-a53 gru_cpu.cpp -o gru_1t
+$ cd /home/ubuntu/sagru/baselines_cpp && g++ -std=c++14 -O3 -mcpu=cortex-a53 gru_cpu.cpp -o gru_1t
  rc 0
-$ cd /home/ubuntu/spikgru/baselines_cpp && g++ -std=c++14 -O3 -mcpu=cortex-a53 -fopenmp gru_cpu.cpp -o gru_mt
+$ cd /home/ubuntu/sagru/baselines_cpp && g++ -std=c++14 -O3 -mcpu=cortex-a53 -fopenmp gru_cpu.cpp -o gru_mt
  rc 0
 1 thread:
 n,frames,threads,p50_ms,p99_ms,max_ms,check_max_abs_err

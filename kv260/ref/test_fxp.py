@@ -18,9 +18,9 @@ import numpy as np
 
 from fxp import Fmt, quant
 
-WORK = Path(os.environ.get("SPIKGRU_WORK", r"C:\Users\areeb\spikgru-work"))
+WORK = Path(os.environ.get("SAGRU_WORK", r"C:\Users\areeb\sagru-work"))
 INC = WORK / "external" / "HLS_arbitrary_Precision_Types" / "include"
-GPP = Path(os.environ.get("SPIKGRU_GPP", r"C:\AMDDesignTools\2026.2\tps\mingw\10.0.0\win64.o\nt\bin\g++.exe"))
+GPP = Path(os.environ.get("SAGRU_GPP", r"C:\AMDDesignTools\2026.2\tps\mingw\10.0.0\win64.o\nt\bin\g++.exe"))
 BUILD = WORK / "build" / "test_fxp"
 GOLDEN = Path(__file__).resolve().parent / "golden" / "fxp_reference.npz"
 

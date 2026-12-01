@@ -1,0 +1,154 @@
+== HR3: the smoother against the GRU at the same delay (median over cell groups) ==
+    variant set  native    nu2    nu4    nu6    nu8    avg  groups
+       sep2 val  0.7363 0.5913 0.4595 0.4118 0.3663 0.4878      28
+ bay_fam_d2 val  0.6139 0.4907 0.3970 0.3571 0.3244 0.4144      28
+bay_self_d2 val  0.6249 0.5451 0.4244 0.3694 0.3228 0.4463      28
+   oasis_d2 val  0.5347 0.4234 0.2542 0.1954 0.1410 0.3051      28
+       sep4 val  0.7817 0.7249 0.5938 0.5116 0.4582 0.6212      28
+ bay_fam_d4 val  0.6997 0.6111 0.5151 0.4661 0.4304 0.4969      28
+bay_self_d4 val  0.6872 0.6378 0.5536 0.4987 0.4431 0.5595      28
+   oasis_d4 val  0.5997 0.5238 0.3650 0.2972 0.2362 0.4000      28
+       sep6 val  0.7817 0.7535 0.6640 0.5782 0.5172 0.6682      28
+ bay_fam_d6 val  0.7121 0.6516 0.5747 0.5427 0.4993 0.5579      28
+bay_self_d6 val  0.6982 0.6660 0.6063 0.5652 0.5086 0.6029      28
+   oasis_d6 val  0.6085 0.5555 0.4448 0.3589 0.2965 0.4700      28
+       sep8 val  0.7825 0.7621 0.6847 0.6247 0.5759 0.6905      28
+ bay_fam_d8 val  0.7168 0.6572 0.5942 0.5700 0.5334 0.5890      28
+bay_self_d8 val  0.6974 0.6700 0.6147 0.5824 0.5404 0.6189      28
+   oasis_d8 val  0.6054 0.5801 0.4969 0.3796 0.3075 0.4948      28
+  bay_fam d = 2, EXC validation, avg: smoother - GRU -0.0527 [-0.0772, -0.0261] (n = 28; seeds -0.0441, -0.0541, -0.0522; medians 0.4144 vs 0.4878)
+  bay_fam d = 2, EXC validation, native: smoother - GRU -0.0835 [-0.1289, -0.0267] (n = 28; seeds -0.0776, -0.0795, -0.0876; medians 0.6139 vs 0.7363)
+  bay_fam d = 2, EXC validation, nu8: smoother - GRU -0.0361 [-0.0523, -0.0118] (n = 28; seeds -0.0356, -0.0426, -0.0356; medians 0.3244 vs 0.3663)
+  bay_self d = 2, EXC validation, avg: smoother - GRU -0.0351 [-0.0632, -0.0158] (n = 28; seeds -0.0297, -0.0351, -0.0429; medians 0.4463 vs 0.4878)
+  bay_self d = 2, EXC validation, native: smoother - GRU -0.0638 [-0.0931, -0.0224] (n = 28; seeds -0.0566, -0.0664, -0.0646; medians 0.6249 vs 0.7363)
+  bay_self d = 2, EXC validation, nu8: smoother - GRU -0.0179 [-0.0499, +0.0036] (n = 28; seeds -0.0111, -0.0119, -0.0243; medians 0.3228 vs 0.3663)
+  oasis d = 2, EXC validation, avg: smoother - GRU -0.1708 [-0.2186, -0.1155] (n = 28; seeds -0.1617, -0.1769, -0.1776; medians 0.3051 vs 0.4878)
+  oasis d = 2, EXC validation, native: smoother - GRU -0.1573 [-0.2165, -0.1246] (n = 28; seeds -0.1566, -0.1581, -0.1618; medians 0.5347 vs 0.7363)
+  oasis d = 2, EXC validation, nu8: smoother - GRU -0.1459 [-0.2421, -0.1066] (n = 28; seeds -0.1318, -0.1496, -0.1646; medians 0.1410 vs 0.3663)
+  bay_fam d = 4, EXC validation, avg: smoother - GRU -0.0464 [-0.0762, -0.0152] (n = 28; seeds -0.0390, -0.0481, -0.0492; medians 0.4969 vs 0.6212)
+  bay_fam d = 4, EXC validation, native: smoother - GRU -0.0718 [-0.1213, -0.0185] (n = 28; seeds -0.0466, -0.0572, -0.0924; medians 0.6997 vs 0.7817)
+  bay_fam d = 4, EXC validation, nu8: smoother - GRU -0.0336 [-0.0488, -0.0130] (n = 28; seeds -0.0287, -0.0323, -0.0314; medians 0.4304 vs 0.4582)
+  bay_self d = 4, EXC validation, avg: smoother - GRU -0.0323 [-0.0697, -0.0124] (n = 28; seeds -0.0308, -0.0319, -0.0394; medians 0.5595 vs 0.6212)
+  bay_self d = 4, EXC validation, native: smoother - GRU -0.0543 [-0.0942, -0.0267] (n = 28; seeds -0.0412, -0.0577, -0.0678; medians 0.6872 vs 0.7817)
+  bay_self d = 4, EXC validation, nu8: smoother - GRU -0.0267 [-0.0426, -0.0109] (n = 28; seeds -0.0228, -0.0263, -0.0316; medians 0.4431 vs 0.4582)
+  oasis d = 4, EXC validation, avg: smoother - GRU -0.1867 [-0.2129, -0.1473] (n = 28; seeds -0.1864, -0.1792, -0.1916; medians 0.4000 vs 0.6212)
+  oasis d = 4, EXC validation, native: smoother - GRU -0.1718 [-0.2134, -0.1355] (n = 28; seeds -0.1689, -0.1759, -0.1703; medians 0.5997 vs 0.7817)
+  oasis d = 4, EXC validation, nu8: smoother - GRU -0.1813 [-0.2508, -0.1199] (n = 28; seeds -0.1747, -0.1839, -0.1878; medians 0.2362 vs 0.4582)
+  bay_fam d = 6, EXC validation, avg: smoother - GRU -0.0477 [-0.0706, -0.0281] (n = 28; seeds -0.0419, -0.0493, -0.0491; medians 0.5579 vs 0.6682)
+  bay_fam d = 6, EXC validation, native: smoother - GRU -0.0840 [-0.1393, -0.0218] (n = 28; seeds -0.0683, -0.0923, -0.0952; medians 0.7121 vs 0.7817)
+  bay_fam d = 6, EXC validation, nu8: smoother - GRU -0.0223 [-0.0418, -0.0082] (n = 28; seeds -0.0241, -0.0228, -0.0295; medians 0.4993 vs 0.5172)
+  bay_self d = 6, EXC validation, avg: smoother - GRU -0.0405 [-0.0682, -0.0158] (n = 28; seeds -0.0405, -0.0389, -0.0453; medians 0.6029 vs 0.6682)
+  bay_self d = 6, EXC validation, native: smoother - GRU -0.0619 [-0.1215, -0.0331] (n = 28; seeds -0.0724, -0.0592, -0.0672; medians 0.6982 vs 0.7817)
+  bay_self d = 6, EXC validation, nu8: smoother - GRU -0.0175 [-0.0279, -0.0053] (n = 28; seeds -0.0166, -0.0170, -0.0187; medians 0.5086 vs 0.5172)
+  oasis d = 6, EXC validation, avg: smoother - GRU -0.1722 [-0.2042, -0.1393] (n = 28; seeds -0.1711, -0.1629, -0.1818; medians 0.4700 vs 0.6682)
+  oasis d = 6, EXC validation, native: smoother - GRU -0.1761 [-0.2038, -0.1511] (n = 28; seeds -0.1728, -0.1773, -0.1904; medians 0.6085 vs 0.7817)
+  oasis d = 6, EXC validation, nu8: smoother - GRU -0.1691 [-0.2300, -0.1179] (n = 28; seeds -0.1607, -0.1725, -0.1760; medians 0.2965 vs 0.5172)
+  bay_fam d = 8, EXC validation, avg: smoother - GRU -0.0632 [-0.0831, -0.0410] (n = 28; seeds -0.0632, -0.0602, -0.0650; medians 0.5890 vs 0.6905)
+  bay_fam d = 8, EXC validation, native: smoother - GRU -0.0882 [-0.1458, -0.0325] (n = 28; seeds -0.0933, -0.0844, -0.0901; medians 0.7168 vs 0.7825)
+  bay_fam d = 8, EXC validation, nu8: smoother - GRU -0.0346 [-0.0583, -0.0188] (n = 28; seeds -0.0351, -0.0319, -0.0333; medians 0.5334 vs 0.5759)
+  bay_self d = 8, EXC validation, avg: smoother - GRU -0.0492 [-0.0799, -0.0251] (n = 28; seeds -0.0552, -0.0462, -0.0519; medians 0.6189 vs 0.6905)
+  bay_self d = 8, EXC validation, native: smoother - GRU -0.0692 [-0.1378, -0.0526] (n = 28; seeds -0.0798, -0.0643, -0.0701; medians 0.6974 vs 0.7825)
+  bay_self d = 8, EXC validation, nu8: smoother - GRU -0.0274 [-0.0430, -0.0165] (n = 28; seeds -0.0246, -0.0286, -0.0267; medians 0.5404 vs 0.5759)
+  oasis d = 8, EXC validation, avg: smoother - GRU -0.1650 [-0.2032, -0.1509] (n = 28; seeds -0.1716, -0.1619, -0.1665; medians 0.4948 vs 0.6905)
+  oasis d = 8, EXC validation, native: smoother - GRU -0.1871 [-0.2114, -0.1599] (n = 28; seeds -0.1928, -0.1852, -0.2004; medians 0.6054 vs 0.7825)
+  oasis d = 8, EXC validation, nu8: smoother - GRU -0.1617 [-0.2269, -0.1340] (n = 28; seeds -0.1680, -0.1647, -0.1619; medians 0.3075 vs 0.5759)
+    variant      set  native    nu2    nu4    nu6    nu8    avg  groups
+       sep2 external  0.7252 0.7181 0.6639 0.6123 0.5442 0.6549     265
+ bay_fam_d2 external  0.7576 0.7383 0.6587 0.5883 0.5355 0.6549     265
+bay_self_d2 external  0.7883 0.7409 0.6650 0.5795 0.5091 0.6474     265
+   oasis_d2 external  0.7628 0.6995 0.6006 0.4881 0.3809 0.6019     265
+       sep4 external  0.7317 0.7225 0.6838 0.6442 0.6064 0.6770     265
+ bay_fam_d4 external  0.8037 0.7936 0.7238 0.6796 0.6263 0.7219     265
+bay_self_d4 external  0.8201 0.7901 0.7120 0.6679 0.6028 0.7159     265
+   oasis_d4 external  0.8026 0.7623 0.6973 0.6044 0.5262 0.6897     265
+       sep6 external  0.7055 0.7082 0.6532 0.6114 0.5869 0.6491     265
+ bay_fam_d6 external  0.7971 0.7842 0.7334 0.6981 0.6541 0.7371     265
+bay_self_d6 external  0.8116 0.7886 0.7397 0.6803 0.6318 0.7310     265
+   oasis_d6 external  0.8094 0.7762 0.7227 0.6319 0.5622 0.7080     265
+       sep8 external  0.7303 0.7305 0.6739 0.6519 0.6221 0.6737     265
+ bay_fam_d8 external  0.7817 0.7715 0.7350 0.6903 0.6523 0.7270     265
+bay_self_d8 external  0.8040 0.7825 0.7516 0.6838 0.6512 0.7370     265
+   oasis_d8 external  0.8078 0.7727 0.7256 0.6627 0.5606 0.7141     265
+  bay_fam d = 2, held-out datasets, avg: smoother - GRU +0.0044 [-0.0047, +0.0134] (n = 265; seeds -0.0002, +0.0021, +0.0049; medians 0.6549 vs 0.6549)
+  bay_fam d = 2, held-out datasets, native: smoother - GRU +0.0116 [-0.0040, +0.0256] (n = 265; seeds +0.0092, +0.0114, +0.0117; medians 0.7576 vs 0.7252)
+  bay_fam d = 2, held-out datasets, nu8: smoother - GRU -0.0117 [-0.0215, -0.0020] (n = 263; seeds -0.0166, -0.0109, -0.0071; medians 0.5355 vs 0.5442)
+  bay_self d = 2, held-out datasets, avg: smoother - GRU +0.0242 [+0.0118, +0.0321] (n = 265; seeds +0.0155, +0.0252, +0.0275; medians 0.6474 vs 0.6549)
+  bay_self d = 2, held-out datasets, native: smoother - GRU +0.0370 [+0.0261, +0.0534] (n = 265; seeds +0.0357, +0.0404, +0.0440; medians 0.7883 vs 0.7252)
+  bay_self d = 2, held-out datasets, nu8: smoother - GRU +0.0003 [-0.0086, +0.0096] (n = 263; seeds -0.0032, +0.0015, +0.0037; medians 0.5091 vs 0.5442)
+  oasis d = 2, held-out datasets, avg: smoother - GRU -0.0309 [-0.0442, -0.0159] (n = 265; seeds -0.0308, -0.0309, -0.0286; medians 0.6019 vs 0.6549)
+  oasis d = 2, held-out datasets, native: smoother - GRU +0.0198 [+0.0070, +0.0258] (n = 265; seeds +0.0146, +0.0188, +0.0206; medians 0.7628 vs 0.7252)
+  oasis d = 2, held-out datasets, nu8: smoother - GRU -0.0664 [-0.0817, -0.0500] (n = 263; seeds -0.0727, -0.0601, -0.0646; medians 0.3809 vs 0.5442)
+  bay_fam d = 4, held-out datasets, avg: smoother - GRU +0.0297 [+0.0152, +0.0444] (n = 265; seeds +0.0291, +0.0285, +0.0295; medians 0.7219 vs 0.6770)
+  bay_fam d = 4, held-out datasets, native: smoother - GRU +0.0508 [+0.0331, +0.0637] (n = 265; seeds +0.0444, +0.0476, +0.0474; medians 0.8037 vs 0.7317)
+  bay_fam d = 4, held-out datasets, nu8: smoother - GRU +0.0045 [-0.0044, +0.0166] (n = 263; seeds +0.0048, +0.0015, +0.0067; medians 0.6263 vs 0.6064)
+  bay_self d = 4, held-out datasets, avg: smoother - GRU +0.0311 [+0.0221, +0.0468] (n = 265; seeds +0.0320, +0.0329, +0.0335; medians 0.7159 vs 0.6770)
+  bay_self d = 4, held-out datasets, native: smoother - GRU +0.0562 [+0.0406, +0.0795] (n = 265; seeds +0.0623, +0.0621, +0.0613; medians 0.8201 vs 0.7317)
+  bay_self d = 4, held-out datasets, nu8: smoother - GRU +0.0098 [+0.0013, +0.0186] (n = 263; seeds +0.0131, +0.0059, +0.0091; medians 0.6028 vs 0.6064)
+  oasis d = 4, held-out datasets, avg: smoother - GRU -0.0112 [-0.0399, +0.0107] (n = 265; seeds -0.0037, -0.0204, -0.0119; medians 0.6897 vs 0.6770)
+  oasis d = 4, held-out datasets, native: smoother - GRU +0.0448 [+0.0195, +0.0610] (n = 265; seeds +0.0455, +0.0341, +0.0462; medians 0.8026 vs 0.7317)
+  oasis d = 4, held-out datasets, nu8: smoother - GRU -0.0490 [-0.0691, -0.0257] (n = 263; seeds -0.0459, -0.0523, -0.0452; medians 0.5262 vs 0.6064)
+  bay_fam d = 6, held-out datasets, avg: smoother - GRU +0.0507 [+0.0387, +0.0664] (n = 265; seeds +0.0425, +0.0625, +0.0507; medians 0.7371 vs 0.6491)
+  bay_fam d = 6, held-out datasets, native: smoother - GRU +0.0639 [+0.0475, +0.0739] (n = 265; seeds +0.0534, +0.0705, +0.0555; medians 0.7971 vs 0.7055)
+  bay_fam d = 6, held-out datasets, nu8: smoother - GRU +0.0308 [+0.0240, +0.0424] (n = 263; seeds +0.0273, +0.0398, +0.0314; medians 0.6541 vs 0.5869)
+  bay_self d = 6, held-out datasets, avg: smoother - GRU +0.0538 [+0.0396, +0.0724] (n = 265; seeds +0.0438, +0.0642, +0.0495; medians 0.7310 vs 0.6491)
+  bay_self d = 6, held-out datasets, native: smoother - GRU +0.0680 [+0.0566, +0.0876] (n = 265; seeds +0.0637, +0.0891, +0.0584; medians 0.8116 vs 0.7055)
+  bay_self d = 6, held-out datasets, nu8: smoother - GRU +0.0344 [+0.0219, +0.0476] (n = 263; seeds +0.0302, +0.0351, +0.0313; medians 0.6318 vs 0.5869)
+  oasis d = 6, held-out datasets, avg: smoother - GRU +0.0140 [-0.0135, +0.0474] (n = 265; seeds +0.0074, +0.0298, +0.0082; medians 0.7080 vs 0.6491)
+  oasis d = 6, held-out datasets, native: smoother - GRU +0.0618 [+0.0380, +0.0797] (n = 265; seeds +0.0594, +0.0750, +0.0594; medians 0.8094 vs 0.7055)
+  oasis d = 6, held-out datasets, nu8: smoother - GRU -0.0211 [-0.0431, +0.0073] (n = 263; seeds -0.0231, -0.0140, -0.0252; medians 0.5622 vs 0.5869)
+  bay_fam d = 8, held-out datasets, avg: smoother - GRU +0.0261 [+0.0152, +0.0372] (n = 265; seeds +0.0252, +0.0292, +0.0258; medians 0.7270 vs 0.6737)
+  bay_fam d = 8, held-out datasets, native: smoother - GRU +0.0267 [+0.0078, +0.0359] (n = 265; seeds +0.0110, +0.0280, +0.0249; medians 0.7817 vs 0.7303)
+  bay_fam d = 8, held-out datasets, nu8: smoother - GRU +0.0192 [+0.0070, +0.0312] (n = 263; seeds +0.0263, +0.0198, +0.0118; medians 0.6523 vs 0.6221)
+  bay_self d = 8, held-out datasets, avg: smoother - GRU +0.0318 [+0.0190, +0.0459] (n = 265; seeds +0.0307, +0.0329, +0.0306; medians 0.7370 vs 0.6737)
+  bay_self d = 8, held-out datasets, native: smoother - GRU +0.0434 [+0.0222, +0.0684] (n = 265; seeds +0.0413, +0.0456, +0.0448; medians 0.8040 vs 0.7303)
+  bay_self d = 8, held-out datasets, nu8: smoother - GRU +0.0195 [+0.0040, +0.0335] (n = 263; seeds +0.0280, +0.0191, +0.0143; medians 0.6512 vs 0.6221)
+  oasis d = 8, held-out datasets, avg: smoother - GRU +0.0109 [-0.0202, +0.0373] (n = 265; seeds +0.0074, +0.0120, +0.0047; medians 0.7141 vs 0.6737)
+  oasis d = 8, held-out datasets, native: smoother - GRU +0.0377 [+0.0175, +0.0621] (n = 265; seeds +0.0373, +0.0404, +0.0366; medians 0.8078 vs 0.7303)
+  oasis d = 8, held-out datasets, nu8: smoother - GRU -0.0176 [-0.0416, +0.0036] (n = 263; seeds -0.0139, -0.0137, -0.0215; medians 0.5606 vs 0.6221)
+== R2 item 4: the smoother's own lags 2, 4, 6 averaged against its lag 6 ==
+bay_fam EXC validation: -0.0154 [-0.0225, -0.0062] (n = 28; seeds -0.0154; medians 0.5179 vs 0.5579)
+bay_fam held-out datasets: +0.0014 [-0.0047, +0.0059] (n = 265; seeds +0.0014; medians 0.7343 vs 0.7371)
+bay_self EXC validation: -0.0188 [-0.0295, -0.0074] (n = 28; seeds -0.0188; medians 0.5705 vs 0.6029)
+bay_self held-out datasets: -0.0019 [-0.0047, +0.0012] (n = 265; seeds -0.0019; medians 0.7350 vs 0.7310)
+== |bias| and counts at native noise ==
+bay_fam_d8   EXC validation     median bias -0.168, median |bias| 0.414, isolated 0.33, bursts -0.35
+bay_self_d8  EXC validation     median bias +0.855, median |bias| 0.874, isolated 1.19, bursts +0.19
+sep8         EXC validation     median bias -0.030, median |bias| 0.409, isolated 0.79, bursts -0.08
+bay_fam_d8   held-out datasets  median bias +0.363, median |bias| 0.813, isolated 0.96, bursts +0.28
+bay_self_d8  held-out datasets  median bias +0.746, median |bias| 0.878, isolated 1.23, bursts +0.34
+sep8         held-out datasets  median bias +0.574, median |bias| 0.899, isolated 1.50, bursts +0.14
+== HR3 by dataset family at native noise, d = 8: smoother (family parameters) minus GRU, median over the family's cell groups ==
+               groups  smoother    gru    diff
+eval_set ds                                   
+external DS22       5    0.1502 0.2409 -0.1048
+         DS23       7    0.4794 0.5977 -0.1158
+         DS24      13    0.8016 0.8570 -0.0821
+         DS25      17    0.7492 0.7544 -0.0532
+         DS26      11    0.6303 0.5964  0.0340
+         DS27       4    0.4938 0.5203 -0.0265
+         DS28       8    0.8065 0.6614  0.1282
+         DS29      22    0.7619 0.7490  0.0293
+         DS30      36    0.7971 0.7748  0.0247
+         DS31      42    0.8443 0.7776  0.0522
+         DS32      39    0.8635 0.7848  0.0849
+         DS33      17    0.7586 0.7244  0.0338
+         DS40      21    0.3823 0.4418 -0.0665
+         DS41      23    0.3670 0.3240 -0.0109
+val      DS03       1    0.9474 0.7589  0.1885
+         DS04       2    0.6649 0.6306  0.0343
+         DS05       1    0.4867 0.4844  0.0022
+         DS06       1    0.5301 0.7190 -0.1889
+         DS07       2    0.6024 0.7899 -0.1875
+         DS08       1    0.7846 0.9192 -0.1345
+         DS09       1    0.7943 0.8812 -0.0869
+         DS10       3    0.8287 0.8837 -0.0435
+         DS11       4    0.6054 0.6683 -0.1108
+         DS12       1    0.7546 0.7782 -0.0237
+         DS13       4    0.5998 0.8124 -0.2126
+         DS14       1    0.6158 0.8320 -0.2162
+         DS15       1    0.6087 0.6982 -0.0895
+         DS16       1    0.7799 0.7759  0.0040
+         DS17       1    0.6445 0.8941 -0.2495
+         DS18       1    0.8781 0.8635  0.0147
+         DS19       1    0.6875 0.7594 -0.0719
+         DS20       1    0.7709 0.7516  0.0193

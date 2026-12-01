@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOTS = ["C:/AMDDesignTools", "C:/Xilinx", "C:/AMD", "/tools/Xilinx", "/opt/Xilinx",
          str(Path.home() / "Xilinx")]
-DEFAULT_BUILD = Path(os.environ.get("SPIKGRU_BUILD", str(Path.home() / "spikgru-work" / "build")))
+DEFAULT_BUILD = Path(os.environ.get("SAGRU_BUILD", str(Path.home() / "sagru-work" / "build")))
 STEP_ORDER = ["csim", "synth", "cosim", "package", "impl"]
 
 

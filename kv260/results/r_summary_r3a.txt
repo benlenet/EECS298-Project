@@ -1,0 +1,29 @@
+== R3a: training noise (rows: evaluation noise share rho 0 = standard, 1 = constant) ==
+evaluation rho 0
+variant set  native    nu2    nu4    nu6    nu8    avg  groups
+  base8 val  0.7885 0.7680 0.6821 0.6207 0.5702 0.6866      28
+   mix8 val  0.7919 0.7637 0.6840 0.6180 0.5628 0.6849      28
+ const8 val  0.7968 0.7672 0.6860 0.6246 0.5703 0.6855      28
+evaluation rho 0
+variant      set  native    nu2    nu4    nu6    nu8    avg  groups
+  base8 external  0.7379 0.7389 0.6823 0.6570 0.6179 0.6776     265
+   mix8 external  0.7384 0.7398 0.6953 0.6667 0.6252 0.6834     265
+ const8 external  0.7409 0.7429 0.6930 0.6531 0.6006 0.6835     265
+evaluation rho 1
+variant set  native    nu2    nu4    nu6    nu8    avg  groups
+  base8 val  0.7885 0.7727 0.6924 0.6390 0.5783 0.6941      28
+   mix8 val  0.7919 0.7689 0.6951 0.6402 0.5783 0.6948      28
+ const8 val  0.7968 0.7719 0.6968 0.6457 0.5885 0.6985      28
+evaluation rho 1
+variant      set  native    nu2    nu4    nu6    nu8    avg  groups
+  base8 external  0.7379 0.7402 0.6862 0.6582 0.6259 0.6806     265
+   mix8 external  0.7384 0.7409 0.6984 0.6699 0.6351 0.6891     265
+ const8 external  0.7409 0.7463 0.6996 0.6591 0.6276 0.6872     265
+HR4a, evaluation rho 0: current - constant, EXC validation, nu 4/6/8: +0.0010 [-0.0023, +0.0054] (n = 28; seeds +0.0053, -0.0049, +0.0031; medians 0.6217 vs 0.6268) | native: -0.0029 [-0.0105, +0.0010] (n = 28; seeds +0.0044, -0.0154, +0.0005; medians 0.7885 vs 0.7968)
+HR4a (current ahead by >= +0.01 at nu 4/6/8, not behind by more than 0.005 at native) -> FAIL
+HR4b, evaluation rho 0: mixture - current, EXC validation, nu 4/6/8: -0.0013 [-0.0028, +0.0009] (n = 28; seeds -0.0016, +0.0002, -0.0010; medians 0.6189 vs 0.6217) | native: +0.0002 [-0.0024, +0.0029] (n = 28; seeds -0.0007, +0.0022, +0.0001; medians 0.7919 vs 0.7885)
+HR4b (>= +0.01 at nu 4/6/8, not behind by more than 0.005 at native) -> FAIL
+HR4a, evaluation rho 1: current - constant, EXC validation, nu 4/6/8: -0.0033 [-0.0064, -0.0006] (n = 28; seeds +0.0019, -0.0108, -0.0028; medians 0.6396 vs 0.6480) | native: -0.0029 [-0.0105, +0.0010] (n = 28; seeds +0.0044, -0.0154, +0.0005; medians 0.7885 vs 0.7968)
+HR4b, evaluation rho 1: mixture - current, EXC validation, nu 4/6/8: +0.0010 [-0.0009, +0.0035] (n = 28; seeds +0.0003, +0.0024, +0.0020; medians 0.6410 vs 0.6396) | native: +0.0002 [-0.0024, +0.0029] (n = 28; seeds -0.0007, +0.0022, +0.0001; medians 0.7919 vs 0.7885)
+   held-out datasets, const8 - base8, averaged over noise (standard evaluation noise): +0.0027 [+0.0006, +0.0051] (n = 265; seeds +0.0031, +0.0032, +0.0049; medians 0.6835 vs 0.6776)
+   held-out datasets, mix8 - base8, averaged over noise (standard evaluation noise): +0.0025 [+0.0021, +0.0034] (n = 265; seeds +0.0031, +0.0040, +0.0017; medians 0.6834 vs 0.6776)

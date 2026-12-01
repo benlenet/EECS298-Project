@@ -4,6 +4,8 @@ Modes
   numpy-stream   numpy float32, one frame at a time across N neurons (what a live system must do)
   torch-stream   PyTorch float32, one GRUCell step per frame across N neurons (desktop only)
   torch-seq      PyTorch float32, whole sequence in one call (not causal-live; throughput bound, desktop only)
+  torch-cuda     as torch-stream on the GPU, inputs already on the GPU, timed until the GPU has finished (compute only)
+  torch-cuda-io  as torch-cuda, but each frame starts in host memory and its rates are copied back to host memory
 Every mode first checks its outputs on the 24 golden neurons against the float64 reference (bench_model.npz).
 Frame latency = wall time of one frame's step for all N neurons (inputs already in memory), p50 / p99 over frames.
 
@@ -109,6 +111,38 @@ def run_torch_stream(m, x, n, frames, torch):
     return np.array(lat), err
 
 
+def run_torch_cuda(m, x, n, frames, torch, io):
+    cell, _, wo, bo = torch_model(m, torch)
+    dev = torch.device("cuda")
+    cell, wo = cell.to(dev), wo.to(dev)
+    with torch.inference_mode():
+        xs = torch.tensor(x, dtype=torch.float32, device=dev)
+        h = torch.zeros(x.shape[1], cell.hidden_size, device=dev)
+        ys = []
+        for t in range(x.shape[0]):
+            h = cell(xs[t][:, None], h)
+            ys.append(torch.relu(h @ wo + bo))
+        err = float(np.abs(torch.stack(ys).cpu().numpy() - m["y_ref"]).max())
+        xn = torch.tensor(tile(x, n), dtype=torch.float32)
+        xn = xn.pin_memory() if io else xn.to(dev)
+        h = torch.zeros(n, cell.hidden_size, device=dev)
+        torch.cuda.synchronize()
+        lat = []
+        for t in range(frames):
+            xt = xn[t % xn.shape[0]]
+            t0 = time.perf_counter()
+            if io:
+                xt = xt.to(dev)
+            h = cell(xt[:, None], h)
+            y = torch.relu(h @ wo + bo)
+            if io:
+                y = y.cpu()                                     # waits for the GPU and copies the rates back
+            else:
+                torch.cuda.synchronize()
+            lat.append(time.perf_counter() - t0)
+    return np.array(lat), err
+
+
 def run_torch_seq(m, x, n, frames, torch):
     _, seq, wo, bo = torch_model(m, torch)
     with torch.inference_mode():
@@ -151,6 +185,8 @@ def main():
                 lat, err = run_numpy(m, x, n, a.frames + a.warmup)
             elif mode == "torch-stream":
                 lat, err = run_torch_stream(m, x, n, a.frames + a.warmup, torch)
+            elif mode in ("torch-cuda", "torch-cuda-io"):
+                lat, err = run_torch_cuda(m, x, n, a.frames + a.warmup, torch, mode.endswith("io"))
             elif mode == "torch-seq":
                 lat, err = run_torch_seq(m, x, n, a.frames, torch)
             else:

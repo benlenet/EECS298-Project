@@ -1,5 +1,5 @@
-Vitis 2026.2 (new CLI), work dir C:\Users\areeb\spikgru-work\build\cosim_a_small
-synth: rc=0 92s log=C:\Users\areeb\spikgru-work\build\cosim_a_small\synth.log
-cosim: rc=1 14s log=C:\Users\areeb\spikgru-work\build\cosim_a_small\cosim.log
+Vitis 2026.2 (new CLI), work dir C:\Users\areeb\sagru-work\build\cosim_a_small
+synth: rc=0 92s log=C:\Users\areeb\sagru-work\build\cosim_a_small\synth.log
+cosim: rc=1 14s log=C:\Users\areeb\sagru-work\build\cosim_a_small\cosim.log
 
 {'date': '2026-11-28T12:55:42', 'name': 'cosim_a_small', 'kernel': 'top', 'tag': 'h16d8relu_w12h12', 'defines': 'SG_C=4 SG_NMAX=4096', 'clock_target_ns': 4.0, 'steps': 'synth cosim', 'rc_csim': '', 'rc_synth': '0', 'rc_cosim': '1', 'rc_impl': '', 'csim': '', 'csim_mismatches': '', 'est_clock_ns': '2.920', 'target_ns': '4.00', 'loop_nc_ii': '1', 'loop_nc_depth': '44', 'BRAM_18K': '31', 'DSP': '288', 'FF': '53868', 'LUT': '67133', 'URAM': '3'}

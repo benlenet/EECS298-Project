@@ -9,7 +9,7 @@ numpy-stream  N=  1000  p50   13.097 ms  p99   13.325 ms  (check |dy| 3.6e-06)
 numpy-stream  N= 10000  p50  131.832 ms  p99  132.603 ms  (check |dy| 3.6e-06)
 
 rc 0
-$ cd /home/ubuntu/spikgru/baselines && g++ -std=c++14 -O3 -Wno-unknown-pragmas -DSG_NMAX=1000 -Iap_include -Isrc bench_kernel.cpp src/spikgru_top.cpp -o bench
+$ cd /home/ubuntu/sagru/baselines && g++ -std=c++14 -O3 -Wno-unknown-pragmas -DSG_NMAX=1000 -Iap_include -Isrc bench_kernel.cpp src/sagru_top.cpp -o bench
 
 rc 0
 $ ./bench golden h16d8relu_w12h12 100 100 1000

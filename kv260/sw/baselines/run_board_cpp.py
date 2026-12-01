@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "sw" / "board"))
 import remote  # noqa: E402
 
-RDIR = "/home/ubuntu/spikgru/baselines_cpp"
+RDIR = "/home/ubuntu/sagru/baselines_cpp"
 
 
 def main():

@@ -1,9 +1,9 @@
 """SOM power on the KV260 (INA260 on the SOM: PS + PL + DDR, not the carrier) for the FPGA kernel and the A53 baseline.
 
 Each condition runs about 20 s while a sampler on the board reads hwmon `ina260_u14` power1_input (uW) at 5 Hz:
-  idle            spikgru app loaded, nothing running
-  fpga_paced_N    spikgru_host bench, paced at 30 Hz (the deployment mode), N = 10,000 and 57,344
-  fpga_b2b_N      spikgru_host bench back to back, N = 10,000 and 57,344 (host on core 3 at real-time priority)
+  idle            sagru app loaded, nothing running
+  fpga_paced_N    sagru_host bench, paced at 30 Hz (the deployment mode), N = 10,000 and 57,344
+  fpga_b2b_N      sagru_host bench back to back, N = 10,000 and 57,344 (host on core 3 at real-time priority)
   cpu4_b2b_10000  A53 C++ float32 baseline (gru_mt, OpenMP, 4 threads) back to back, N = 10,000 (it cannot do 30 Hz
                   at 57,344; paced mode does not exist in that program)
 Energy per frame = mean power x frame time (whole SOM) and (mean - idle) x frame time (increment). Label [board].
@@ -21,10 +21,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "sw" / "board"))
 import remote  # noqa: E402
 
-HOST = "/home/ubuntu/spikgru/host"
-CPP = "/home/ubuntu/spikgru/baselines_cpp"
+HOST = "/home/ubuntu/sagru/host"
+CPP = "/home/ubuntu/sagru/baselines_cpp"
 RT = "taskset -c 3 chrt -f 50 "
-BENCH = RT + HOST + "/spikgru_host bench 0xA0000000 " + HOST + "/golden h16d8relu_w12h12 %d %d %d"
+BENCH = RT + HOST + "/sagru_host bench 0xA0000000 " + HOST + "/golden h16d8relu_w12h12 %d %d %d"
 
 CONDITIONS = [  # name, command (None = idle), frames, frame time source
     ("idle", None),
@@ -53,7 +53,7 @@ def main():
     rows, log = [], []
     try:
         log.append(remote.run(cli, "uname -r; cat /proc/loadavg; echo apt_running $(pgrep -c -f 'unattended-upgrade|apt-get|dpkg'); "
-                                   "xmutil listapps | grep spikgru; cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq",
+                                   "xmutil listapps | grep sagru; cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq",
                               sudo=True, echo=False)[1])
         for name, cmd in CONDITIONS:
             work = "sleep 20" if cmd is None else cmd

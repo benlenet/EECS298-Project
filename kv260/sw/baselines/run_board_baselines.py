@@ -1,7 +1,7 @@
 """Run the A53 baselines on the KV260 and fetch the results.
 
 1. numpy float32 streaming GRU (gru_bench.py, same model and traces as the desktop run)
-2. the bit-exact kernel C++ (bench_kernel.cpp + hls/src/spikgru_top.cpp) as ordinary software, -O3. This is the
+2. the bit-exact kernel C++ (bench_kernel.cpp + hls/src/sagru_top.cpp) as ordinary software, -O3. This is the
    HLS model with ap_int emulation of arbitrary widths, not an optimised CPU implementation, so it is timed only
    at small N (--kernel-n) and says nothing about what hand-written fixed-point C on the A53 could do.
 Both check their outputs before timing. Records the CPU governor and frequency next to the results.
@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "hls" / "scripts"))
 import remote  # noqa: E402
 from board_csim import stage  # noqa: E402
 
-RDIR = "/home/ubuntu/spikgru/baselines"
+RDIR = "/home/ubuntu/sagru/baselines"
 
 
 def main():
@@ -55,7 +55,7 @@ def main():
             r1 = remote.run(cli, "cd %s && rm -f a53_numpy.csv && python3 gru_bench.py --modes numpy-stream --n %s --frames %d "
                                  "--label kv260-a53 --out a53_numpy.csv" % (RDIR, ns, a.frames), timeout=7200, echo=False)
             build = ("cd %s && g++ -std=c++14 -O3 -Wno-unknown-pragmas -DSG_NMAX=%d -Iap_include -Isrc bench_kernel.cpp "
-                     "src/spikgru_top.cpp -o bench" % (RDIR, nmax))
+                     "src/sagru_top.cpp -o bench" % (RDIR, nmax))
             r2 = remote.run(cli, build + " 2>&1", timeout=1800, echo=False)
             kns = " ".join(map(str, a.kernel_n))
             r3 = remote.run(cli, "cd %s && ./bench golden %s %d %s > a53_kernelcpp.csv" % (RDIR, a.tag, a.kernel_frames, kns),

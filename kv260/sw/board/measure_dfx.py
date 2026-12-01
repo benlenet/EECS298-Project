@@ -6,7 +6,7 @@ L2 range of Phase 6.
 
 Steps (all timed on the board with date +%s%N around each command, so SSH time is excluded):
   0. the firmware of package xlnx-firmware-k26-dfx-2rp 0.12-0xlnx2 (apt-get download, dpkg-deb -x into
-     ~/spikgru/dfx/x) is copied to /lib/firmware/xilinx/k26-dfx-2rp, which is what installing the package does (the
+     ~/sagru/dfx/x) is copied to /lib/firmware/xilinx/k26-dfx-2rp, which is what installing the package does (the
      automatic updater held the dpkg lock). dfx-mgrd is stopped while the folder changes: on 2026-11-29 it crashed
      (SIGSEGV) when a load request arrived while it was still rescanning after a copy.
   1. xmutil unloadapp, xmutil loadapp k26-dfx-2rp (static shell, full bitstream)
@@ -18,7 +18,7 @@ Steps (all timed on the board with date +%s%N around each command, so SSH time i
 A run counts only if dfx-mgrd stayed up and every listapps check shows AES128 in slot 0 and FFT in slot 1.
 Outputs: results/board_dfx_reload.csv (cmd, arg, rc, us), results/logs/board_dfx_reload.log. Label [board].
 
-usage: KRIA_PW=... python sw/board/measure_dfx.py [--reps 10] [--restore spikgru] [--max-load 0.5]
+usage: KRIA_PW=... python sw/board/measure_dfx.py [--reps 10] [--restore sagru] [--max-load 0.5]
 """
 import argparse
 import csv
@@ -31,10 +31,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "sw" / "board"))
 import remote  # noqa: E402
 
-SRC = "/home/ubuntu/spikgru/dfx/x/lib/firmware/xilinx/k26-dfx-2rp"
+SRC = "/home/ubuntu/sagru/dfx/x/lib/firmware/xilinx/k26-dfx-2rp"
 DST = "/lib/firmware/xilinx/k26-dfx-2rp"
 P0 = DST + "/AES128/AES128_slot0/opendfx_shell_i_RP_0_AES128_inst_0_partial.bin"
-HOST = "/home/ubuntu/spikgru/host"
+HOST = "/home/ubuntu/sagru/host"
 
 PREP = r"""
 set -e
@@ -94,14 +94,14 @@ xmutil unloadapp
 xmutil loadapp %(restore)s
 xmutil listapps
 cat /sys/class/fpga_manager/fpga0/state
-cd %(host)s && ./spikgru_host verify 0xA0000000 golden h16d8relu_w12h12 | tail -1
+cd %(host)s && ./sagru_host verify 0xA0000000 golden h16d8relu_w12h12 | tail -1
 """
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=10)
-    ap.add_argument("--restore", default="spikgru")
+    ap.add_argument("--restore", default="sagru")
     ap.add_argument("--max-load", type=float, default=0.5)
     a = ap.parse_args()
     cli = remote.connect()

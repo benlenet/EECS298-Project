@@ -1,5 +1,5 @@
-Vitis 2026.2 (new CLI), work dir C:\Users\areeb\spikgru-work\build\smoke_lic
-csim: rc=0 10s log=C:\Users\areeb\spikgru-work\build\smoke_lic\csim.log
-synth: rc=0 34s log=C:\Users\areeb\spikgru-work\build\smoke_lic\synth.log
-cosim: rc=0 49s log=C:\Users\areeb\spikgru-work\build\smoke_lic\cosim.log
-impl: rc=0 430s log=C:\Users\areeb\spikgru-work\build\smoke_lic\impl.log
+Vitis 2026.2 (new CLI), work dir C:\Users\areeb\sagru-work\build\smoke_lic
+csim: rc=0 10s log=C:\Users\areeb\sagru-work\build\smoke_lic\csim.log
+synth: rc=0 34s log=C:\Users\areeb\sagru-work\build\smoke_lic\synth.log
+cosim: rc=0 49s log=C:\Users\areeb\sagru-work\build\smoke_lic\cosim.log
+impl: rc=0 430s log=C:\Users\areeb\sagru-work\build\smoke_lic\impl.log

@@ -1,0 +1,31 @@
+model,delay_ms,level,sigma_ms,neurons,all,GCaMP8s,XCaMP-Gf,interneurons,spinal
+ours: deployed generalist,267,native,50,164,0.6644,0.7815,0.6707,0.6819,0.4373
+ours: deployed generalist,267,native,200,164,0.6427,0.665,0.5488,0.682,0.5849
+ours: deployed generalist,267,nu4,50,158,0.5972,0.7642,0.6594,0.5491,0.4023
+ours: deployed generalist,267,nu4,200,158,0.6132,0.6745,0.5525,0.5678,0.5624
+ours: deployed generalist,267,nu8,50,163,0.4956,0.7287,0.6559,0.4556,0.2591
+ours: deployed generalist,267,nu8,200,163,0.5607,0.6962,0.5775,0.525,0.4261
+ours: metadata banks,267,native,50,164,0.7291,0.9164,0.9282,0.6938,0.4793
+ours: metadata banks,267,native,200,164,0.7696,0.8398,0.7475,0.7985,0.5903
+ours: metadata banks,267,nu4,50,158,0.6482,0.8882,0.9164,0.6025,0.4208
+ours: metadata banks,267,nu4,200,158,0.7057,0.8352,0.7653,0.6824,0.551
+ours: metadata banks,267,nu8,50,163,0.5581,0.8383,0.8657,0.476,0.2663
+ours: metadata banks,267,nu8,200,163,0.6278,0.804,0.7395,0.5756,0.3817
+ours: recipe at 100 ms,100,native,50,164,0.6378,0.7991,0.7236,0.6378,0.3133
+ours: recipe at 100 ms,100,native,200,164,0.5807,0.6063,0.5071,0.5968,0.48
+ours: recipe at 100 ms,100,nu4,50,158,0.502,0.7927,0.7291,0.4557,0.2327
+ours: recipe at 100 ms,100,nu4,200,158,0.5203,0.6186,0.5261,0.5077,0.3764
+ours: recipe at 100 ms,100,nu8,50,163,0.4106,0.7214,0.7117,0.3681,0.1196
+ours: recipe at 100 ms,100,nu8,200,163,0.4648,0.6169,0.5168,0.4206,0.252
+team: GRU H16 (their recipe),100,native,50,164,0.6556,0.7604,0.7592,0.6589,0.1842
+team: GRU H16 (their recipe),100,native,200,164,0.6969,0.8603,0.8237,0.6969,0.3513
+team: GRU H16 (their recipe),100,nu4,50,152,0.3924,0.6899,0.7354,0.3642,0.0824
+team: GRU H16 (their recipe),100,nu4,200,152,0.4764,0.8124,0.8141,0.4257,0.1798
+team: GRU H16 (their recipe),100,nu8,50,162,0.2929,0.5905,0.6582,0.2606,0.0759
+team: GRU H16 (their recipe),100,nu8,200,162,0.3399,0.7052,0.7292,0.3258,0.1617
+team: GRU H16 (their recipe),267,native,50,164,0.6513,0.7233,0.6957,0.6699,0.3058
+team: GRU H16 (their recipe),267,native,200,164,0.7692,0.941,0.9279,0.7617,0.4727
+team: GRU H16 (their recipe),267,nu4,50,152,0.444,0.6633,0.6831,0.3964,0.1256
+team: GRU H16 (their recipe),267,nu4,200,152,0.5134,0.9083,0.9147,0.4553,0.2469
+team: GRU H16 (their recipe),267,nu8,50,162,0.3233,0.602,0.6172,0.2981,0.1084
+team: GRU H16 (their recipe),267,nu8,200,162,0.3974,0.8085,0.8208,0.3326,0.2009

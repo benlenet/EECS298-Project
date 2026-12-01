@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Top: session metadata sets a per-neuron bank map that selects one of eight weight banks. Bottom: a delay ensemble runs one ROI through three banks, aligns their outputs in time and averages them."><style>
+.fg text{font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:12.5px;fill:#10151c}
+.fg .t2{fill:#4a5360}
+.fg .tm{fill:#76808d;font-size:11.5px}
+.fg .tb{font-weight:600}
+.fg .tn{font-variant-numeric:tabular-nums}
+.fg .mono{font-family:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;font-size:11.5px;fill:#4a5360}
+.fg .tw{fill:#ffffff;font-weight:600;font-size:12px}
+.fg .lbl{paint-order:stroke;stroke:#fdfdfe;stroke-width:5px;stroke-linejoin:round}
+.fg .box{fill:#eef2f6;stroke:#b4bec9;stroke-width:1}
+.fg .boxhl{fill:#e4eefb;stroke:#2a78d6;stroke-width:1.25}
+.fg .boxo{fill:#fdeee6;stroke:#eb6834;stroke-width:1.25}
+.fg .boxa{fill:#e2f5ee;stroke:#1baf7a;stroke-width:1.25}
+.fg .lane{fill:#f6f8fa;stroke:#e3e7ec;stroke-width:1}
+.fg .cell{fill:#2a78d6}
+.fg .cell0{fill:none;stroke:#b4bec9;stroke-width:1}
+.fg .cellb{fill:#9aa4b0}
+.fg .ln{fill:none;stroke:#4a5360;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.fg .lnthin{fill:none;stroke:#76808d;stroke-width:1}
+.fg .ah{fill:#4a5360}
+.fg .grid{stroke:#e3e7ec;stroke-width:1;fill:none}
+.fg .axis{stroke:#c2c9d2;stroke-width:1;fill:none}
+.fg .in{fill:none;stroke:#4a5360;stroke-width:1.5;stroke-linejoin:round}
+.fg .gt{fill:none;stroke:#9aa4b0;stroke-width:1.5;stroke-linejoin:round}
+.fg .gtw{fill:#9aa4b0;opacity:.22;stroke:none}
+.fg .spk{stroke:#10151c;stroke-width:1.5}
+.fg .l1{fill:none;stroke:#2a78d6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2{fill:none;stroke:#eb6834;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .w1{fill:#2a78d6;opacity:.12;stroke:none}
+.fg .f1{fill:#2a78d6}
+.fg .f2{fill:#eb6834}
+.fg .f3{fill:#1baf7a}
+.fg .fn{fill:#9aa4b0}
+.fg .ring{stroke:#fdfdfe;stroke-width:2}
+.fg .bud{stroke:#10151c;stroke-width:1.25;fill:none}
+.fg .dim{stroke:#10151c;stroke-width:1;fill:none}
+.fg .idle{fill:none;stroke:#c2c9d2;stroke-width:1}
+.fg .fab{fill:#f6f8fa;stroke:#b4bec9;stroke-width:1}
+.fg .s1t{fill:#2a78d6;opacity:.34}
+.fg .s2t{fill:#eb6834;opacity:.36}
+.fg .site0{fill:none;stroke:#c2c9d2;stroke-width:.6}
+.fg .chain{fill:none;stroke:#10151c;stroke-width:1}
+.fg .dash{fill:none;stroke:#4a5360;stroke-width:1;stroke-dasharray:4 3}
+.fg .zoom{fill:none;stroke:#10151c;stroke-width:1.25}
+.fg .zl{fill:none;stroke:#76808d;stroke-width:.8}
+.fg .l1t{fill:none;stroke:#2a78d6;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2t{fill:none;stroke:#eb6834;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .ah1{fill:#2a78d6}
+.fg .ah2{fill:#eb6834}
+.fg .big{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.fg .hd{font-size:14px;font-weight:600}
+.fg .fifo{fill:#fdfdfe;stroke:#1baf7a;stroke-width:1.25}
+</style><rect width="100%" height="100%" fill="#fdfdfe"/><defs><marker id="algo_banks_ensemble-ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto"><path d="M0,0.5 L9,4 L0,7.5 Z" class="ah"/></marker></defs><text x="24.0" y="26.0" class="tb">Choosing weights per neuron</text>
+<rect x="24.0" y="44.0" width="176.0" height="56.0" rx="6" class="box"/>
+<text x="112.0" y="67.5" class="tb" text-anchor="middle">session metadata</text>
+<text x="112.0" y="83.5" class="t2" text-anchor="middle">indicator, cell type per ROI</text>
+<path d="M200.0,72.0 L276.0,72.0" class="ln" marker-end="url(#algo_banks_ensemble-ah)"/>
+<text x="238.0" y="62.0" class="tm lbl" text-anchor="middle">once</text>
+<rect x="276.0" y="44.0" width="150.0" height="56.0" rx="6" class="box"/>
+<text x="351.0" y="67.5" class="tb" text-anchor="middle">bank map</text>
+<text x="351.0" y="83.5" class="t2" text-anchor="middle">3 bits per neuron</text>
+<path d="M426.0,72.0 L490.0,72.0" class="ln" marker-end="url(#algo_banks_ensemble-ah)"/>
+<rect x="490.0" y="44.0" width="53.0" height="56.0" rx="5" class="boxhl"/>
+<text x="516.5" y="76.0" class="tm" text-anchor="middle">general</text>
+<rect x="547.0" y="44.0" width="53.0" height="56.0" rx="5" class="boxhl"/>
+<text x="573.5" y="76.0" class="tm" text-anchor="middle">GCaMP8</text>
+<rect x="604.0" y="44.0" width="53.0" height="56.0" rx="5" class="boxhl"/>
+<text x="630.5" y="68.0" class="tm" text-anchor="middle">inter-</text>
+<text x="630.5" y="83.0" class="tm" text-anchor="middle">neurons</text>
+<rect x="661.0" y="44.0" width="53.0" height="56.0" rx="5" class="boxhl"/>
+<text x="687.5" y="68.0" class="tm" text-anchor="middle">spinal</text>
+<text x="687.5" y="83.0" class="tm" text-anchor="middle">cord</text>
+<rect x="718.0" y="44.0" width="53.0" height="56.0" rx="5" class="boxhl"/>
+<text x="744.5" y="68.0" class="tm" text-anchor="middle">delay</text>
+<text x="744.5" y="83.0" class="tm" text-anchor="middle">d = 2</text>
+<rect x="775.0" y="44.0" width="53.0" height="56.0" rx="5" class="boxhl"/>
+<text x="801.5" y="68.0" class="tm" text-anchor="middle">delay</text>
+<text x="801.5" y="83.0" class="tm" text-anchor="middle">d = 4</text>
+<rect x="832.0" y="44.0" width="53.0" height="56.0" rx="5" class="boxhl"/>
+<text x="858.5" y="68.0" class="tm" text-anchor="middle">delay</text>
+<text x="858.5" y="83.0" class="tm" text-anchor="middle">d = 6</text>
+<rect x="889.0" y="44.0" width="53.0" height="56.0" rx="5" class="box"/>
+<text x="915.5" y="76.0" class="tm" text-anchor="middle">spare</text>
+<text x="942.0" y="122.0" class="tm" text-anchor="end">8 bank slots on chip, 897 words each; a slot is refilled in 5.5 µs. The contents shown are examples.</text>
+<line x1="24.0" y1="150.0" x2="936.0" y2="150.0" class="grid"/>
+<text x="24.0" y="180.0" class="tb">Delay ensemble: three answers with different waiting times, averaged</text>
+<rect x="24.0" y="240.0" width="150.0" height="56.0" rx="6" class="boxo"/>
+<text x="99.0" y="263.5" class="tb" text-anchor="middle">one ROI</text>
+<text x="99.0" y="279.5" class="t2" text-anchor="middle">its ΔF/F sample</text>
+<rect x="246.0" y="204.0" width="150.0" height="36.0" rx="6" class="box"/>
+<text x="321.0" y="226.0" class="tb" text-anchor="middle">slot 1: bank d = 2</text>
+<path d="M174.0,268.0 L212.0,268.0 L212.0,222.0 L246.0,222.0" class="ln" marker-end="url(#algo_banks_ensemble-ah)"/>
+<path d="M396.0,222.0 L530.0,222.0" class="ln" marker-end="url(#algo_banks_ensemble-ah)"/>
+<text x="463.0" y="216.0" class="tm lbl" text-anchor="middle">rate of 67 ms ago</text>
+<rect x="530.0" y="204.0" width="124.0" height="36.0" rx="6" class="box"/>
+<text x="592.0" y="226.0" class="t2" text-anchor="middle">hold 4 frames</text>
+<path d="M654.0,222.0 L694.0,222.0 L694.0,268.0 L724.0,268.0" class="ln" marker-end="url(#algo_banks_ensemble-ah)"/>
+<rect x="246.0" y="248.0" width="150.0" height="36.0" rx="6" class="box"/>
+<text x="321.0" y="270.0" class="tb" text-anchor="middle">slot 2: bank d = 4</text>
+<path d="M174.0,268.0 L212.0,268.0 L212.0,266.0 L246.0,266.0" class="ln" marker-end="url(#algo_banks_ensemble-ah)"/>
+<path d="M396.0,266.0 L530.0,266.0" class="ln" marker-end="url(#algo_banks_ensemble-ah)"/>
+<text x="463.0" y="260.0" class="tm lbl" text-anchor="middle">rate of 133 ms ago</text>
+<rect x="530.0" y="248.0" width="124.0" height="36.0" rx="6" class="box"/>
+<text x="592.0" y="270.0" class="t2" text-anchor="middle">hold 2 frames</text>
+<path d="M654.0,266.0 L694.0,266.0 L694.0,268.0 L724.0,268.0" class="ln" marker-end="url(#algo_banks_ensemble-ah)"/>
+<rect x="246.0" y="292.0" width="150.0" height="36.0" rx="6" class="box"/>
+<text x="321.0" y="314.0" class="tb" text-anchor="middle">slot 3: bank d = 6</text>
+<path d="M174.0,268.0 L212.0,268.0 L212.0,310.0 L246.0,310.0" class="ln" marker-end="url(#algo_banks_ensemble-ah)"/>
+<path d="M396.0,310.0 L530.0,310.0" class="ln" marker-end="url(#algo_banks_ensemble-ah)"/>
+<text x="463.0" y="304.0" class="tm lbl" text-anchor="middle">rate of 200 ms ago</text>
+<rect x="530.0" y="292.0" width="124.0" height="36.0" rx="6" class="box"/>
+<text x="592.0" y="314.0" class="t2" text-anchor="middle">no hold</text>
+<path d="M654.0,310.0 L694.0,310.0 L694.0,268.0 L724.0,268.0" class="ln" marker-end="url(#algo_banks_ensemble-ah)"/>
+<rect x="724.0" y="240.0" width="96.0" height="56.0" rx="6" class="boxhl"/>
+<text x="772.0" y="263.5" class="tb" text-anchor="middle">average</text>
+<text x="772.0" y="279.5" class="t2" text-anchor="middle">of the three</text>
+<path d="M820.0,268.0 L848.0,268.0" class="ln" marker-end="url(#algo_banks_ensemble-ah)"/>
+<rect x="848.0" y="236.0" width="96.0" height="64.0" rx="6" class="boxhl"/>
+<text x="896.0" y="255.5" class="tb" text-anchor="middle">one rate</text>
+<text x="896.0" y="271.5" class="t2" text-anchor="middle">per ROI,</text>
+<text x="896.0" y="287.5" class="t2" text-anchor="middle">200 ms late</text>
+<text x="24.0" y="362.0" class="t2">Cost: three state slots per ROI, so 57,344 neurons become 19,114 ROIs. Gain over the 200 ms model alone: +0.027 r on</text>
+<text x="24.0" y="380.0" class="t2">EXC validation, +0.042 on held-out datasets. Against the deployed 267 ms model it wins on held-out data only.</text></svg>

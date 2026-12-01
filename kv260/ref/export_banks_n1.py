@@ -49,7 +49,7 @@ def constants(path):
 
 def main():
     tag = sys.argv[1]
-    specs = [(os.path.join(r"C:\Users\areeb\spikgru-work\ckpt\phase3", "S0_s0.pt"), None)] + [tuple(a.rsplit(":", 1)) for a in sys.argv[2:5]]
+    specs = [(os.path.join(r"C:\Users\areeb\sagru-work\ckpt\phase3", "S0_s0.pt"), None)] + [tuple(a.rsplit(":", 1)) for a in sys.argv[2:5]]
     banks, clipped = [], []
     for p, _ in specs:
         sd = arrays(p)

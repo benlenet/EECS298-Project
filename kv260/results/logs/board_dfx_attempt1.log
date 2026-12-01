@@ -19,7 +19,7 @@ prepare:
                      Accelerator          Accel_type                            Base           Base_type      #slots(PL+AIE)         Active_slot
 
                 k26-starter-kits            XRT_FLAT                k26-starter-kits            XRT_FLAT               (0+0)                  -1
-                         spikgru            XRT_FLAT                         spikgru            XRT_FLAT               (0+0)                  0,
+                         sagru            XRT_FLAT                         sagru            XRT_FLAT               (0+0)                  0,
                           AES128         SIHA_PL_DFX                     k26-dfx-2rp              PL_DFX               (2+0)                  -1
                           AES192         SIHA_PL_DFX                     k26-dfx-2rp              PL_DFX               (2+0)                  -1
                              DPU         SIHA_PL_DFX                     k26-dfx-2rp              PL_DFX               (2+0)                  -1

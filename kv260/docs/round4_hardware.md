@@ -26,7 +26,7 @@ Written for the fourth round (`PROMPT_ENSEMBLE.md`, phase E6). It covers what ph
 | (ii) shared pool of ensemble states for flagged neurons only | N (1 + f (K − 1)) ≤ 57,344, e.g. 47,787 ROIs at f = 10% | needs a per-neuron flag, but disagreement does not identify bad neurons (E3: AUROC 0.41–0.61), and a slot-indirection table in the kernel; not useful |
 | (iii) shared-core experts (one state, several heads) | 57,344 | N2: sharing the state costs 0.012–0.021 r, which is about the ensemble's gain; not useful |
 
-[analytic]. A 9-bit state, or H = 8, would double the URAM capacity (report section 14), which is the way to recover ROIs if the ensemble is wanted at scale.
+[analytic]. A 9-bit state, or H = 8, would double the URAM capacity (report section 16), which is the way to recover ROIs if the ensemble is wanted at scale.
 
 ## 3. Several passes per frame (fast sampling)
 

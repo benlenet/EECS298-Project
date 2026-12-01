@@ -1,13 +1,13 @@
 """Read-only board check: logs in to the KV260 and prints OS, tools and account facts. Changes nothing.
 usage: KRIA_PW=... python sw/board/probe.py <host> <user>   (password from the environment, never stored)
-Host key is recorded in C:/Users/areeb/spikgru-work/board_known_hosts on first contact."""
+Host key is recorded in C:/Users/areeb/sagru-work/board_known_hosts on first contact."""
 import os
 import sys
 
 import paramiko
 
 HOST, USER = sys.argv[1], sys.argv[2]
-KH = r"C:\Users\areeb\spikgru-work\board_known_hosts"
+KH = r"C:\Users\areeb\sagru-work\board_known_hosts"
 
 cli = paramiko.SSHClient()
 if os.path.exists(KH):

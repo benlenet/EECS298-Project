@@ -1,6 +1,6 @@
-# SpikGRU on the Kria KV260: design report
+# Systolic Array GRU (SA-GRU) on the Kria KV260: design report
 
-Status: **final, 2026-11-30, with the follow-up (N0 to N5), the third round (C0 to C4, C6) and the fourth round (E0 to E7; section 12).** Every phase has run. The kernel runs bit-exact on the KV260 at 250 MHz, and both headline numbers are measured on the board. The follow-up added indicator and cell-type banks (kept, section 8) and tested multi-head look-ahead (not adopted, section 9). The third round (section 11) tested choosing banks and calibrating neurons automatically from the traces. No classifier, self-calibration or count-preserving fine-tune passed its gate, so banks stay metadata-driven, with a logged session-level indicator check as the recommended addition. The EXC test split has been used twice: once for the deployed model, once (labelled) for the follow-up's model families. The third round did not use it. The fourth round (section 12) found that the spike scale cannot be measured reliably from the traces, even at 120 Hz. Disagreement among diverse experts flags large-error frames slightly better than seed-only disagreement. Averaging the generalist at three output delays beats the single model at the same delay. It beats the deployed model on held-out datasets but not on EXC validation, and it costs two thirds of the ROI capacity. Every number carries its evidence label, and "not measured" means exactly that.
+Status: **final, 2026-11-30, with the follow-up (N0 to N5), the third round (C0 to C4, C6), the fourth round (E0 to E7; section 12) and the overnight optimization run (O0 to O6; section 13).** A later run compared the FPGA with the laptop's GPU (section 7, "Against the laptop"; `GPU_REPORT.md`). An offline run on 2026-12-01 tested parallel delays, physics-informed training and Bayesian baselines (section 14; `PHYSICS_REPORT.md`): no idea passed its gate, and the deployed model is unchanged. Every phase has run. The kernel runs bit-exact on the KV260 at 250 MHz, and both headline numbers are measured on the board. The follow-up added indicator and cell-type banks (kept, section 8) and tested multi-head look-ahead (not adopted, section 9). The third round (section 11) tested choosing banks and calibrating neurons automatically from the traces. No classifier, self-calibration or count-preserving fine-tune passed its gate, so banks stay metadata-driven, with a logged session-level indicator check as the recommended addition. The EXC test split has been used twice: once for the deployed model, once (labelled) for the follow-up's model families. The third round did not use it. The fourth round (section 12) found that the spike scale cannot be measured reliably from the traces, even at 120 Hz. Disagreement among diverse experts flags large-error frames slightly better than seed-only disagreement. Averaging the generalist at three output delays beats the single model at the same delay. It beats the deployed model on held-out datasets but not on EXC validation, and it costs two thirds of the ROI capacity. Every number carries its evidence label, and "not measured" means exactly that.
 
 Evidence labels:
 
@@ -30,6 +30,7 @@ X and Y are measured on the KV260 [board]; the follow-up figure is a float simul
 | | Value | Evidence |
 |---|---|---|
 | X | **57,344 neurons.** Paced at 30 Hz, a frame takes 2.26 ms p50, **2.32 ms p99** and 2.36 ms max end to end (write inputs, run the kernel, read outputs). That is 7% of the 33.3 ms budget, so the p99 criterion holds with a 14x margin. Every output was checked against the golden outputs (0 mismatches). | **[board]**, second bitstream (burst interface), 250 MHz (`results/board_bench_250mhz_burst.csv`) |
+| X, latency after section 13 | The same 57,344 neurons now take **0.61 ms p99** end to end (0.59 ms p50), paced at 30 Hz: 1.07 ms from the new host data path on the same bitstream, 0.61 ms with the C = 8 kernel (2 cycles per neuron) that is now on the board. 0 mismatches, including soak runs with every frame checked. | **[board]**, `results/overnight/o1_host.csv`, `o2_board_c8.csv` |
 | Why not more | The hidden state of 57,344 neurons fills 42 of the device's 64 URAM blocks (65.6%; 70% is the resource budget). Logic is 22% of LUTs and 23% of DSPs, and the kernel computes for 0.92 ms of each 33.3 ms frame. N is set by on-chip state memory, not by compute (H5). | [post-impl], [board] |
 | Y | **Median r 0.827 at native noise, 267 ms output delay** (IQR 0.799 to 0.869 over the 28 test cell groups); 0.769 / 0.682 / 0.631 / 0.569 at added noise nu = 2 / 4 / 6 / 8; mean over the five levels 0.695. | **[board]**, test split, deployed bank (`results/board_test.json`) |
 | Y check | The whole test split was streamed through the FPGA (all five noise levels and five noise seeds: 22,384,652 outputs). Every board output is identical to the fixed-point model's, so Y [board] equals Y [fixed-sim] exactly (`results/final_test.json`). | [board], [fixed-sim] |
@@ -115,7 +116,7 @@ Bands are low (native, nu 2), mid (nu 4) and high (nu 6, 8). Validation, three s
 
 ## 5. HLS kernel and design-space exploration (contribution 2)
 
-**Architecture** (`hls/src/spikgru_kernel.h`, shared by every variant):
+**Architecture** (`hls/src/sagru_kernel.h`, shared by every variant):
 
 - One flattened pipelined loop over (neuron, column chunk): C recurrent columns per cycle, the 3H gate rows in parallel, and neurons interleaved so each recurrence has a whole frame to complete.
 - Packed hidden state per neuron in URAM, per-neuron bank map in BRAM, and four writable weight banks in LUTRAM.
@@ -125,8 +126,8 @@ Bands are low (native, nu 2), mid (nu 4) and high (nu 6, 8). Validation, three s
 
 There are two interface variants:
 
-- **Memory-mapped** (`spikgru_top.cpp`): built for the board.
-- **AXI4-Stream** (`spikgru_axis.cpp`): for an AXI DMA; synthesized and verified in C-sim, but no DMA system was built.
+- **Memory-mapped** (`sagru_top.cpp`): built for the board.
+- **AXI4-Stream** (`sagru_axis.cpp`): for an AXI DMA; synthesized and verified in C-sim, but no DMA system was built.
 
 **Verification** [fixed-sim]:
 
@@ -211,9 +212,9 @@ N = 10,000 unless stated; a 30 Hz frame is 33.3 ms. Board figures are medians ov
 
 **System:**
 
-- **Hardware.** Zynq UltraScale+ PS with the KV260 preset, and the HLS kernel at 250 MHz (PL clock 0, read back as 249.999998 MHz). s_axi_control sits on HPM0 at 0xA0000000, and the three m_axi ports go through one SmartConnect to HP0 (128 bit) (`hw/vivado/create_bd.tcl`, `hw/overlay/spikgru.dtso`).
-- **Loading.** The app is loaded with `xmutil loadapp spikgru`; `sw/board/deploy.py` installs everything after a reboot.
-- **Software, without PYNQ.** A `u-dma-buf` buffer (write-combining) and `/dev/mem` registers, driven by `sw/board/spikgru_host.cpp` (modes verify, l01, bench, stream). The host thread runs on core 3 at real-time priority.
+- **Hardware.** Zynq UltraScale+ PS with the KV260 preset, and the HLS kernel at 250 MHz (PL clock 0, read back as 249.999998 MHz). s_axi_control sits on HPM0 at 0xA0000000, and the three m_axi ports go through one SmartConnect to HP0 (128 bit) (`hw/vivado/create_bd.tcl`, `hw/overlay/sagru.dtso`).
+- **Loading.** The app is loaded with `xmutil loadapp sagru`; `sw/board/deploy.py` installs everything after a reboot.
+- **Software, without PYNQ.** A `u-dma-buf` buffer (write-combining) and `/dev/mem` registers, driven by `sw/board/sagru_host.cpp` (modes verify, l01, bench, stream). The host thread runs on core 3 at real-time priority.
 
 **Correctness [board]:**
 
@@ -258,6 +259,7 @@ N = 10,000 unless stated; a 30 Hz frame is 33.3 ms. Board figures are medians ov
 | A53, C++ on four cores | about 14,000 |
 | **FPGA kernel** | **57,344**, at 7% of the budget; on-chip state, not time, is the limit |
 | Laptop, 12 threads | ≥ 100,000 (largest tested; p99 10.9 ms there) |
+| Laptop GPU (RTX 5080 Laptop), tuned, float32 | ≥ 57,344 (largest tested; paced p99 0.46 ms there) [desktop] |
 
 **Against the A53:**
 
@@ -265,7 +267,22 @@ N = 10,000 unless stated; a 30 Hz frame is 33.3 ms. Board figures are medians ov
 - It processes 4x more neurons in real time; the cap is on-chip state memory, not time.
 - It uses about 35x less energy per neuron-step (below).
 
-**Against the laptop:** the FPGA is now faster at every measured N (2.2x at p50 at N = 10,000). The laptop scales further only because its memory is not limited to 57,344 states.
+**Against the laptop's CPU:** the FPGA is faster at every measured N (2.2x at p50 at N = 10,000 with this section's bitstream). The laptop scales further only because its memory is not limited to 57,344 states.
+
+**Against the laptop's GPU** it depends on the metric (GPU run of 2026-11-30, `GPU_REPORT.md`). The numbers below are for the C = 8 kernel of section 13 and a tuned GPU baseline: one fused CUDA kernel reading and writing mapped host memory, kept awake before each frame. Each cell is median / p99 in us; at 57,344 neurons there are 3 runs of 3,000 frames per platform, FPGA [board], GPU [desktop].
+
+| Metric at 57,344 neurons | FPGA | Tuned laptop GPU | Who is ahead |
+|---|---|---|---|
+| Whole-frame latency, back to back | 488 / 509 | 72 / 339 | GPU, median and p99 |
+| Whole-frame latency, paced at 30 Hz | 489 / 504 | 182 / 465 | GPU on the median; the p99 is a split |
+| Streaming latency: inputs arrive in 64 chunks over the frame period, time from the last chunk to its outputs | 12.1 / 13.4 | 44.7 / 351 | FPGA, median and p99 (also with 16 and 512 chunks) |
+| Energy per frame at 30 Hz | 125 mJ (whole module) | at least 461 mJ (GPU board alone; one run each) | FPGA |
+| Frame to decision (a 4-channel readout) | not measured | 84 / 93 back to back | no comparison |
+
+- **Whole frames:** the FPGA is ahead only at small sizes, below about 3,300 neurons back to back and about 13,000 paced (median; interpolated between measured sizes, with single FPGA runs at the smaller sizes). Its time grows by about 10 ns per neuron; the tuned GPU's is nearly flat.
+- **Streaming:** the FPGA is ahead at every size measured, because only the last chunk is left to compute when the last input arrives.
+- The plain PyTorch GPU version first measured (0.24 to 0.30 ms at every size) is 3 to 7 times slower than the tuned one; the FPGA beat it up to about 25,000 neurons.
+- New hardware from that run (a two-lane kernel at one neuron per cycle, a doorbell interface with a clock gate and a fused readout, a state cache refilled from DDR) has not run on the board; see `GPU_REPORT.md`.
 
 **Power [board]** (`results/board_power.csv`, `sw/board/measure_power.py`; SOM total from the SOM's INA260 at 5 Hz, 20 s per condition; the spread between samples is about +-0.12 W, so the means are good to about 0.01 W):
 
@@ -507,7 +524,7 @@ The deployed model under-counts spikes in bursts. Two count-preserving fine-tune
 
 - **Verdict: fail** for all eight combinations. The gate needs burst bias within ±10%, an isolated count between 0.9 and 1.1, and r losses of at most 0.005 (native) and 0.01 (averaged). Nothing was exported.
 - Both losses moved the overall count scale, not the split between a burst and one large transient. The burst penalty narrowed the burst-to-isolated ratio gap from 0.76 vs 1.17 to 0.64 vs 0.73 by lowering every count.
-- Counts also depend on the number format. At native noise the bit-exact deployed model counts 1.01 per isolated spike and −32% in bursts (the figures in section 13). Float gives 1.19 and −24%. The gate was evaluated in float, as specified.
+- Counts also depend on the number format. At native noise the bit-exact deployed model counts 1.01 per isolated spike and −32% in bursts (the figures in section 15). Float gives 1.19 and −24%. The gate was evaluated in float, as specified.
 - **Fixed-point re-check (fourth round, E0):** all candidates and their references re-run through the bit-exact model, same gate [fixed-sim] (`results/c3b_summary_fixed.csv`). In fixed point the deployed generalist reads 1.08 per isolated spike, inside the band, and −27% in bursts; the GCaMP8 bank reads 1.19 and −6%. The verdict does not change: all eight combinations fail. The closest is again the GCaMP8 burst penalty at λ = 3 (burst −0.099, Δr −0.001, isolated 1.25).
 
 ### 11.4 Session policies (C4)
@@ -772,7 +789,92 @@ The simulation used the fast indicators at 120 Hz: GCaMP8f/m/s, GCaMP7f and XCaM
 - **Selection on the same held-out units.** E4's pass came on a second attempt on the same units, and the E4 compute cut reduced the folds to 9 units, leaving one dataset category out (stricter than one dataset). The EXC test split was not used, so no result of this round has an independent confirmation.
 - **One noise realization** in E3–E5 frame-level analyses, five in E2's downstream and E6's fixed-point checks.
 
-## 13. Limitations and threats to validity
+## 13. Overnight optimization (host data path, kernel v3, clock and power)
+
+One unattended run on 2026-11-30 (`PROMPT_OVERNIGHT.md`; the morning report is `OVERNIGHT_REPORT.md`, the record is in `EXPERIMENTS.md` under O0 to O5). No weights and no number formats changed, so the accuracy numbers of sections 1 to 12 stand. Every board number below was taken from a run with 0 mismatches against the golden outputs.
+
+**Host data path, no new bitstream [board]** (`sw/board/sagru_host2.cpp`, `results/overnight/o0_profile.csv`, `o1_host.csv`). At 57,344 neurons the frame time was mostly host copies: input write 547 us, kernel 919 us, output read 782 us.
+
+- The output buffer is now mapped cacheable and invalidated from user space after each kernel call (782 -> 74 us); the input stays write-combining and is written as one prepared frame (547 -> 49 us; for the ensemble each ROI goes straight into its three slots, 217 -> 36 us).
+- The host no longer busy-polls: it sleeps until 40 us before the kernel's known finish time, then polls. Host CPU per frame falls from 2.42 ms to 0.32 ms at the same latency, and the 50 ms real-time throttling stalls of long back-to-back runs disappear.
+- Result, paced at 30 Hz: **end-to-end p99 2.30 -> 1.07 ms at 57,344 neurons**; delay ensemble (19,114 ROIs, including alignment and averaging) 2.32 -> 1.22 ms. The kernel was then 88% of the end-to-end time.
+- Tried and not kept: cacheable input buffer (slower), hand-written NEON averaging (the compiler's is faster), in-place output processing (0.5%). Double buffering works (the buffer addresses can change per call) and raises back-to-back throughput to 1,027 frames/s, but doubles the latency; it is not used at 30 Hz.
+
+**Kernel v3** (`hls/src/sagru_kernel.h`, compile-time flags; golden tag `h16d8relu_w12h12_v3`, `ref/export_v3.py`; testbench cfg 3 to 5; 17 new planted bugs, all caught).
+
+| | v2 (sections 5 to 7) | v3 variant A, C = 4 | v3 variant A, C = 8 | Evidence |
+|---|---|---|---|---|
+| Timing at 250 MHz (WNS) | +0.054 ns | +0.044 ns | +0.028 ns | [post-impl] |
+| LUT / DSP / BRAM36 / URAM | 26,329 / 288 / 27.5 / 42 | 26,928 / 288 / 29 / 42 | 31,377 / 480 / 21 / 42 | [post-impl] |
+| Kernel time per frame, 57,344 neurons | 919 us | 919 us | **460 us** | [board] |
+| End-to-end p50 / p99, new host program | 1,045 / 1,068 us | 1,044 / 1,069 us | **586 / 614 us** | [board] |
+| Delay ensemble, 19,114 ROIs, latency p50 / p99 | 1,135 / 1,216 us | 1,134 / 1,208 us | **675 / 738 us** | [board] |
+| SET_BANKMAP, RESET_STATE at 57,344 neurons | 1,915 us | 230 us (one cycle per neuron) | 230 us | [board] |
+| Bank slots | 4 | 8 | 8 | [board] |
+| Start offset (any contiguous subset per call) | no | yes; a 1,024-neuron map update takes 4.6 us | yes | [board] |
+| Completion interrupt | not wired | wired (UIO) | wired | [board] |
+
+- Variant A is bit-exact on the board (eight banks with shadow-slot prefetch; the stream at the top of the address range in up to three passes per frame; 21,600 outputs each; with polling and with the interrupt). The v2 register map and buffer layouts are unchanged, so the v2 host program runs on it as it is (tag `overnight-known-good-2`).
+- **The interrupt is not the default.** Against the sleep-then-poll loop it saves 5% host CPU and adds 56 us to every frame (p99 1.16 against 1.07 ms): an interrupt wakes the host after the kernel has finished, the hybrid loop is awake before.
+- **Variant B** (one input per ensemble ROI forwarded to its three slots; delay-aligned average computed on chip, one output per ROI, bit-identical to the host's) passes C-sim and runs bit-exact on the board at 200 MHz, where the on-chip combine cuts the ensemble latency by 12.5%, host CPU per frame by 70% and the bytes moved by 67%. **It missed timing at 250 MHz twice** (WNS -0.124 and -0.169 ns): its 96-bit history memory takes 53 BRAM36 and its unregistered cascade read is too slow. It was dropped by the run's two-failures rule; the fix (registered reads, or a smaller history memory) is the first open item.
+- **Frame-boundary pipelining was not built:** all per-call overhead is 1.2 us of 919 us [board], so at most 0.14 us could be gained.
+- **C = 8 recurrent columns per cycle** (the same source with `SG_C=8`; Phase 5 had set it aside on its HLS LUT estimate, which is three times the implemented size): 2 cycles per neuron instead of 4. Timing met at 250 MHz; 26.8% LUT, 38.5% DSP, 14.6% BRAM, 65.6% URAM [post-impl]. Bit-exact on the board: every earlier golden tag with the v2 host program, the v3 checks, and soak runs with every frame checked (2.4 billion outputs). **End-to-end p99 at 57,344 neurons is now 0.61 ms** (2.30 ms before this run), 1,580 frames/s back to back. This is the bitstream left on the board (`overnight-known-good-3`).
+- **One 300 MHz attempt** (variant A, C = 4, from an IP synthesized for 3.333 ns) did not close: WNS -0.349 ns estimated after placement and physical optimization, with routing congestion at level 5 [post-impl, before routing]; the build was stopped after 1 h 46 min of routing without a routed result. Nothing from it was loaded; 250 MHz stays the clock.
+
+**Clock and power [board]** (`results/overnight/o5_clock_*.csv`, `o5_clkscale*.csv`). The PL clock can be changed at run time with one sysfs write; nothing is rebuilt.
+
+| Configuration, 57,344 neurons paced | Paced SOM power | End-to-end p99 | Host CPU per frame |
+|---|---|---|---|
+| C = 4, 250 MHz fixed | 3.67 W | 1.07 ms | 0.32 ms |
+| C = 4, 100 MHz fixed | 3.43 W | 2.46 ms | 0.32 ms |
+| C = 4, 25 MHz fixed | 3.32 W | 9.35 ms | 0.34 ms |
+| C = 4, 250 MHz only while a frame runs, 10 MHz otherwise | 3.30 W | 1.07 ms | 0.99 ms |
+| C = 8, 250 MHz fixed (as left on the board) | 3.78 W | 0.62 ms | 0.32 ms |
+| C = 8, 250 MHz only while a frame runs, 10 MHz otherwise | **3.29 W** | **0.62 ms** | 0.98 ms |
+
+- The power a slow clock saves is idle power, and the kernel works for under 1 ms of every 33.3 ms. Raising the clock 0.6 ms before each frame is due and lowering it after the outputs are read gives the 250 MHz latency at 10 to 13% less power; soak runs of 36,000 paced frames with every output checked had 0 mismatches. Each clock change takes 0.32 ms of host CPU through the kernel's clock framework, hence the higher CPU figure.
+- The C = 8 kernel costs 0.11 W at a fixed 250 MHz (more logic on the clock) and nothing with per-frame scaling. With scaling it beats the start of the run on both axes: 0.62 ms and 3.29 W against 2.30 ms and 3.67 W.
+
+**Capacity [fixed-sim]** (`results/overnight/o3_state9_summary.csv`). A 9-bit state `<9,1>` would pack 86,016 neurons into the same URAM. With the deployed weights it keeps the correlation (drop of the median r at most 0.006 averaged over noise levels) but moves the count calibration (median bias on EXC validation -0.07 -> +0.25). It failed the pre-registered gate; capacity stays at 57,344 neurons / 19,114 ensemble ROIs.
+
+**Algorithm track [float-sim]**, one pre-registered attempt each (`results/overnight/o4_*.csv`):
+
+- **Burst under-counting.** On EXC validation at native noise the deployed recipe counts -24% in bursts (float). Giving the model the neuron's true single-spike size as an input (an oracle) fixes the isolated-spike count (1.17 -> 1.02) and brings bursts to -14% [-24, +4]; a CNN with about 1 s of look-ahead reaches -15% only by counting everything higher (isolated 1.39). Neither reaches +-10%: part of the deficit is per-cell scale, none of it is look-ahead, and about -0.14 remains.
+- **Windowed causal CNN** (48 frames back, 8 or 16 ahead) against the GRU at the same delay: no gain at high noise on EXC validation (+0.002 / -0.006 at nu 6 / 8 for d = 8), at 11 times the MACs. Gate failed. On held-out indicators it is ahead by 0.02 to 0.05 (description only).
+- **GCaMP8 delay ensemble** (d = 4 / 6 / 8): +0.006 r against the single bank, below the +0.01 gate.
+
+## 14. Parallel delays, physics-informed training and Bayesian baselines (physics run)
+
+One offline run on 2026-11-30 and 2026-12-01 (`PROMPT_PHYSICS.md`, milestones R0 to R6; the full account is `PHYSICS_REPORT.md`, the record is in `EXPERIMENTS.md`). It asked whether three ideas work at all: several delays in parallel, physical knowledge in training, and Bayesian baselines. No board work, no change to the deployed model or banks, and the EXC test split was not used.
+
+All numbers are [float-sim]: 3 seeds, EXC validation (28 cell groups) and the held-out datasets (265 cell groups), averaged over native noise and ν = 2, 4, 6, 8. A difference is the median over cell groups of the paired difference, with a 95% bootstrap interval. Every gate was written down before its comparison and tried once.
+
+| ID | Question | Verdict | Key number |
+|---|---|---|---|
+| HR1 | Does mixing delays (d = 2/4/6) beat three averaged seeds of d = 6? | fail | +0.029 [+0.022, +0.033] on the held-out datasets, -0.016 [-0.033, 0.000] on EXC validation (needed +0.01 on both) |
+| HR1b | Do five delays beat three? | fail | +0.001 on both sets |
+| HR2 | Does one 28-unit model match the ensemble? | fail | -0.014 [-0.019, -0.010] on the held-out datasets (limit -0.005) |
+| HR3 | Where does a fixed-lag Bayesian smoother stand? | description | at 267 ms: 0.05 to 0.06 below the GRU on EXC validation, 0.03 above it on the held-out datasets |
+| HR4 | Does photon-like training noise help? | fail | the project's noise already is photon-like; against constant noise +0.001, against a shot-plus-read mixture -0.001 |
+| HR5 | Does a reconstruction loss help generalization? | fail | -0.002 [-0.003, 0.000] on the held-out datasets |
+| HR6 | Does the smoother's estimate help as a GRU input? | fail | +0.002 (d = 4) and -0.007 (d = 8) on EXC validation |
+| HR7 | Do F₀ or the neuropil trace reduce the burst-count bias? | fail | F₀ input 12% larger, neuropil input 11% smaller (needed 25% smaller) |
+
+**The delay curve** (`report/figures/phys_delay_curve.svg`; single models at d = 2 to 8 and 16, the ensembles and the smoother; table in `PHYSICS_REPORT.md`, section 2):
+
+- On EXC validation, look-ahead pays only under noise: at native noise the median r is flat from d = 3 on (0.78 to 0.80); at ν = 8 it climbs from 0.37 (d = 2) to 0.59 (d = 16).
+- On the held-out datasets the GRU's curve is flat at every noise level (0.65 to 0.68 averaged over noise for d = 2 to 16).
+
+**What it means for the design:**
+
+- **Nothing changes in the deployed model.** No idea passed its gate, and every candidate that would have needed a 12-bit re-check failed in float first. A reference run of the d = 2/4/6 ensemble and the single d = 6 and d = 8 models in the deployed number formats differs from float by a median of at most 0.001 in r per cell group, and by up to 0.005 in the median over cell groups [fixed-sim].
+- **The delay ensemble of section 12 is a tool for data unlike the training set.** Against one d = 6 model it gains +0.048 on the held-out datasets, of which +0.018 is plain averaging, and nothing on EXC validation (-0.0003 [-0.019, +0.011]). Under noise its short-delay members hold it back on the training family. Section 12's native-noise figures stand (with 3 seeds: +0.027 and +0.059).
+- **Plain seed averaging gains on both sets, and the gain is small:** +0.010 and +0.018 at d = 6; at the deployed d = 8, +0.007 and +0.009 (described after the fact). It fits the kernel as three bank slots and costs two thirds of the ROI capacity. A single 28-unit model gains about as much at d = 6 (+0.006 and +0.026) for 2.9 times the multiplies, and needs a wider recurrent array.
+- **A self-calibrating smoother beats the generalist GRU on indicators it has not seen** (DS28 to DS33: +0.054 [+0.043, +0.062] with family parameters, +0.079 [+0.067, +0.100] self-calibrated, at d = 8) and loses on indicators it has seen (-0.012 and -0.032). A bank trained on the indicator still beats both (section 8). Feeding its estimate to the GRU does not transfer the advantage: the two-input GRU stays 0.03 below the smoother alone on the held-out datasets.
+- **The smoother is not plausible on this FPGA** [analytic]: 12,000 to 91,000 multiplies per neuron per frame against the GRU's 864, and 50 to 383 kbit of state against 192 bits, which is room for 30 to 240 neurons on the 42 URAM in use.
+- **F₀ predicts a cell's spike size within an indicator** (Spearman's ρ -0.5 to -0.9 in the four datasets with enough cells; log-log slope about -0.8) [descriptive]. As an extra input trained across indicator variants it did not help; its use as a per-cell calibration input inside an indicator-specific bank is untested.
+
+## 15. Limitations and threats to validity
 
 - **Selection on validation.** Model and format choices used the same 28 validation groups, which favours the selected options by an unmeasured amount.
   - The test split (28 other groups) was used once, and it keeps the validation ranking: the GRU is level with or ahead of the CNN at native noise and trails it in the noise-averaged score (by 0.018 on test, 0.013 on validation).
@@ -793,7 +895,7 @@ The simulation used the fast indicators at 120 Hz: GCaMP8f/m/s, GCaMP7f and XCaM
 - **Bursts are under-counted, even in-distribution.** On EXC validation the deployed model counts about 32% fewer spikes than are present in bursts (N0: bursts of 3 or more spikes within 100 ms), while isolated spikes are counted correctly (1.01) [fixed-sim, native noise]. Rates during high-frequency firing are therefore biased low. In float the same model counts 1.19 per isolated spike and −24% in bursts, so absolute counts also depend on the number format. Count-preserving fine-tunes did not fix the burst bias (section 11.3).
 - **Follow-up data.** The held-out indicator and cell-type datasets are few (2 to 7 per group) and come from a handful of labs. Leave-one-dataset-out removes training on the evaluated recordings, but the groups were chosen after seeing N0. The GCaMP7f-only bank rests on 4 test cell groups. The EXC test split has now been used twice; the second use only evaluated families fixed on validation.
 
-## 14. Open items and next steps
+## 16. Open items and next steps
 
 1. **DFX through dfx-mgr is not measured.**
    - On this board's dfx-mgr 2023.1 the daemon crashed once, and a second attempt hung the board until a power cycle (section 6).
@@ -801,12 +903,12 @@ The simulation used the fast indicators at 120 Hz: GCaMP8f/m/s, GCaMP7f and XCaM
 2. **Not done, by choice:**
    - Kria-PYNQ (needs the user's go-ahead);
    - the AXI DMA system for the stream variant;
-   - interrupt-driven completion (it would free the polling core);
+   - (interrupt-driven completion: done in section 13; the sleep-then-poll loop turned out better);
    - K2 fitting through a shared update stage;
    - the co-simulation root cause.
 3. **Possible improvements:**
-   - Widen the 8-bit nmap port; SET_BANKMAP and RESET_STATE would then run at about 1 cycle per neuron instead of 8.5.
-   - Move input and output copies off the A53; they are 60% of the end-to-end frame time at 57,344 neurons.
+   - (Done in section 13: the nmap port is 128 bits wide in kernel v3, one cycle per neuron.)
+   - (Done in section 13 on the host side: the copies fell from 1.33 ms to 0.13 ms; the kernel was then 88% of the frame time.)
    - **To hold more neurons**, the state must drop to 144 bits or fewer per neuron. URAM rows are 72 bits wide: the deployed 16 × 12 bits = 192 bits needs 3 URAM columns, and a 10-bit state (160 bits) still needs 3, so `<10,1>` gains nothing. A 9-bit state, or H = 8, needs 2 columns, i.e. 86,016 neurons in the same 42 URAM. A 9-bit state was not evaluated for accuracy (8-bit lost 0.01 to 0.03).
    - **Follow-up candidates:**
      - per-variant GCaMP8 banks, for the 8s calibration (section 8);
@@ -821,8 +923,17 @@ The simulation used the fast indicators at 120 Hz: GCaMP8f/m/s, GCaMP7f and XCaM
      - Recover the ROI capacity the ensemble costs (3 states per ROI): a 9-bit state, or H = 8.
      - A GCaMP8 delay ensemble, if GCaMP8 banks at short delays can be made to hold (the 2-frame one failed).
 
-## 15. Reproduction
+4. **After the overnight run (section 13):**
+   - Variant B at 250 MHz: registered reads for the ensemble history memory, or a smaller history memory, then one more implementation. Its functions are verified; only timing is missing.
+   - The kernel is 79% of the frame time again with C = 8. C = 16 (one cycle per neuron) would need about 960 DSP, over the 70% budget; a faster clock is the other route (the one 300 MHz attempt of this run was 0.35 ns short after placement, so it needs design changes, not a retry).
+   - Per-frame clock scaling without the firmware call: write the PL clock divider directly (needs the user's go-ahead); this would remove its 0.67 ms of host CPU per frame.
+   - A 9-bit state needs a fine-tune with the 9-bit state in the loop to keep the count calibration; pre-register it before trying.
+   - Per-cell spike size as a model input (estimated, not oracle), and a windowed model for cross-indicator generalization: both are hypotheses from the overnight algorithm track, not results.
+   - Earlier items the run closed: the delay ensemble runs bit-exact on the board at 19,114 ROIs; the GCaMP8 delay ensemble was tested (+0.006 r, not worth three slots).
+5. **After the physics run (section 14):** F₀ as a per-cell calibration input inside an indicator-specific bank; a confirmation of the neuropil input's lower count error (one unregistered observation); the smoother's output as a training target for a bank on an indicator without ground truth; a coarser-grid smoother on the host. All are hypotheses, not results; the list is in `PLAN.md`.
+6. **After the GPU run (`GPU_REPORT.md`):** three designs are built, meet timing at 250 MHz [post-impl], and are unverified on the board (the two-lane kernel, timing met at 250 MHz with +0.002 ns; the doorbell kernel with clock gate and fused readout, +0.108 ns; the DDR state cache without the clock gate, +0.124 ns). The list of what is left is in `PLAN.md`.
 
+## 17. Reproduction
 ```
 # environment: Python venv (env/requirements.txt), Vitis/Vivado 2026.2 with a Basic license, KV260 with Kria Ubuntu 22.04
 python data/...                                    # data pipeline: data/DATASETS.md, EXPERIMENTS.md Phase 1
@@ -834,10 +945,10 @@ python hls/scripts/board_csim.py --local --kernel top --defines SG_C=4 SG_NMAX=6
 python hls/scripts/board_mutants.py --local         # planted-bug test
 python hls/scripts/synth_kernel.py --name k1_c4_n57344 --defines SG_C=4 SG_NMAX=57344 [--steps csim synth package --extra package.output.format=ip_catalog]
 vivado -mode batch -source hw/vivado/create_bd.tcl -tclargs <ip_repo> <out_dir> 250 xilinx.com:kv260_som:part0:1.4 8 Performance_ExplorePostRoutePhysOpt
-dtc -@ -O dtb -o spikgru.dtbo hw/overlay/spikgru.dtso   # app folder /lib/firmware/xilinx/spikgru: spikgru.bit.bin, spikgru.dtbo, shell.json
-python sw/board/deploy.py --bit <spikgru.bit.bin>        # u-dma-buf for the running kernel, bitstream, host build, verify
+dtc -@ -O dtb -o sagru.dtbo hw/overlay/sagru.dtso   # app folder /lib/firmware/xilinx/sagru: sagru.bit.bin, sagru.dtbo, shell.json
+python sw/board/deploy.py --bit <sagru.bit.bin>        # u-dma-buf for the running kernel, bitstream, host build, verify
 python sw/board/run_board_bench.py --label <label> --rt; python sw/board/measure_power.py
-python sw/board/measure_l3.py --app spikgru --bit /lib/firmware/xilinx/spikgru/spikgru.bit.bin --label spikgru; python sw/board/measure_dfx.py
+python sw/board/measure_l3.py --app sagru --bit /lib/firmware/xilinx/sagru/sagru.bit.bin --label sagru; python sw/board/measure_dfx.py
 python ref/final_test.py; python ref/board_test.py export|run-board|score      # test split, once
 python hls/scripts/reconfig_model.py; python hls/scripts/plot_phase6.py; python hls/scripts/plot_phase5.py; python sw/board/plot_phase7.py
 # follow-up (PROMPT_FOLLOWUP.md)
@@ -865,6 +976,16 @@ python ml/e4_stack.py --ensembles <...>; python ml/e4_stack.py --arch cvx --ense
 python ml/e5_bound.py; python ml/e5_triggers.py; python ml/e5_handoff.py                                    # E5
 python ref/export_delay_ensemble.py h16d8relu_w12h12_e6; python hls/scripts/board_csim.py --local --kernel top --tag h16d8relu_w12h12_e6 --defines SG_C=4 SG_NMAX=64
 python ml/e6_ensemble.py                                                                                     # E6 fixed point
+# physics run (PROMPT_PHYSICS.md); the EXC test split is not used
+python data/audit_fields.py; python data/preprocess_extras.py; python ml/r_kernels.py; python ml/r5_f0_check.py   # R0, R5 first check
+python ml/r_smoother_test.py; python ml/r1_bayes.py --sets val; python ml/r1_bayes.py --sets external --seeds 1 --cal-frames 2700 --out results/r1_bayes_external.csv.gz
+<venv_baselines>/python ml/r1_oasis.py                                                                       # R1
+python ml/r_run.py sep5 sep7 sep6x h28 h48 base8 base4 const8 mix8 rec8g_0.1; python ml/r_eval.py r2; python ml/r_eval.py r3a; python ml/r_eval.py r3b --names rec8g_0.1:8   # R2, R3
+python ml/r4_bayes_input.py prepare; python ml/r_run.py bay4 bay8 prep4 prep8                                # R4
+python ml/r4_bayes_input.py eval --sets val --out results/r_eval_r4_val.csv.gz; python ml/r4_bayes_input.py eval --sets external --out results/r_eval_r4_ext.csv.gz
+python ml/r_eval.py names --names prep4:4 prep8:8 --out results/r_eval_r4prep.csv.gz; python ml/r_eval.py post
+python ml/r5_extras.py train; python ml/r5_extras.py eval; python ml/r5_posthoc.py                           # R5
+python ml/r_summary.py all; python ml/r_plot.py; python report/figures/render_png.py phys_delay_curve
 ```
 
 Lab notebook with every command, result file and decision: `EXPERIMENTS.md`. Plan and status: `PLAN.md`. Toolchain: `env/TOOLCHAIN_REPORT.md`.

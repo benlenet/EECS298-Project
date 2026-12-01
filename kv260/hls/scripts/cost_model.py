@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def model(H, C, lanes=1, Ww=12, Wh=16, D=1, nbank=2, mhz=250, N=None, margin=0.9):
-    cyc = math.ceil(H / C)                  # as in hls/src/spikgru_top.cpp: the input term is in the update stage
+    cyc = math.ceil(H / C)                  # as in hls/src/sagru_top.cpp: the input term is in the update stage
     G = 3 * H
     dsp = lanes * (G * C + math.ceil(3 * H / cyc))
     uram_per_4096 = math.ceil(H * Wh / 72)

@@ -5,11 +5,11 @@ Why on the board: Smart App Control on the development laptop refuses locally bu
 ap_int headers, the same check a Vitis C-sim does; results are labeled [fixed-sim], not [board].
 
 usage: python hls/scripts/board_csim.py --kernel top|axis|rom --tag h16d8relu_w12h12 [--defines SG_C=4 SG_NMAX=64] [--name k1]
-  top:  hls/src/spikgru_top.cpp (m_axi; core in spikgru_kernel.h) with hls/tb/tb_top.cpp
-  axis: hls/src/spikgru_axis.cpp (AXI4-Stream; same core) with hls/tb/tb_top.cpp built with -DSG_AXIS. Needs AMD's
+  top:  hls/src/sagru_top.cpp (m_axi; core in sagru_kernel.h) with hls/tb/tb_top.cpp
+  axis: hls/src/sagru_axis.cpp (AXI4-Stream; same core) with hls/tb/tb_top.cpp built with -DSG_AXIS. Needs AMD's
         hls_stream.h, ap_axi_sdata.h and etc/hls_stream_common.h from the local Vitis install; they are copied only
         into the temporary build folder on the board (AMD proprietary: never into the repository).
-  rom: hls/src/spikgru_rom.cpp (banks compiled in) with hls/tb/tb_spikgru.cpp
+  rom: hls/src/sagru_rom.cpp (banks compiled in) with hls/tb/tb_sagru.cpp
 Writes results/logs/csim_<name>.log and appends a row to results/csim_runs.csv.
 """
 import argparse
@@ -25,10 +25,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "sw" / "board"))
 import remote  # noqa: E402
 
-AP_INC = Path(r"C:\Users\areeb\spikgru-work\external\HLS_arbitrary_Precision_Types\include")
-REMOTE_BASE = "spikgru/csim"
-KERNELS = {"top": ("tb_top.cpp", "spikgru_top.cpp"), "axis": ("tb_top.cpp", "spikgru_axis.cpp"),
-           "rom": ("tb_spikgru.cpp", "spikgru_rom.cpp")}
+AP_INC = Path(r"C:\Users\areeb\sagru-work\external\HLS_arbitrary_Precision_Types\include")
+REMOTE_BASE = "sagru/csim"
+KERNELS = {"top": ("tb_top.cpp", "sagru_top.cpp"), "axis": ("tb_top.cpp", "sagru_axis.cpp"), "lanes": ("tb_top.cpp", "sagru_lanes.cpp"),
+           "rom": ("tb_sagru.cpp", "sagru_rom.cpp")}
 VITIS_INC = Path("C:/AMDDesignTools/2026.2/Vitis/include")
 STREAM_HEADERS = ("hls_stream.h", "ap_axi_sdata.h", "etc/hls_stream_common.h")
 
@@ -36,7 +36,7 @@ STREAM_HEADERS = ("hls_stream.h", "ap_axi_sdata.h", "etc/hls_stream_common.h")
 def stage(tag, dst):
     """Copy everything the build needs into dst, keeping the include layout."""
     (dst / "src" / "generated").mkdir(parents=True)
-    for f in ("spikgru_core.h", "spikgru_kernel.h", "spikgru_top.cpp", "spikgru_axis.cpp", "spikgru_rom.cpp"):
+    for f in ("sagru_core.h", "sagru_kernel.h", "sagru_top.cpp", "sagru_axis.cpp", "sagru_rom.cpp", "sagru_lanes.cpp"):
         shutil.copy(ROOT / "hls" / "src" / f, dst / "src" / f)
     gen = ROOT / "hls" / "src" / "generated"
     bank_h = gen / ("banks_%s.h" % tag)
@@ -44,7 +44,7 @@ def stage(tag, dst):
         raise SystemExit("missing %s (run ref/export_golden.py)" % bank_h)
     shutil.copy(bank_h, dst / "src" / "generated" / "sg_config.h")      # the build reads sg_config.h
     (dst / "tb").mkdir()
-    for f in ("tb_spikgru.cpp", "tb_top.cpp"):
+    for f in ("tb_sagru.cpp", "tb_top.cpp"):
         shutil.copy(ROOT / "hls" / "tb" / f, dst / "tb" / f)
     shutil.copytree(AP_INC, dst / "ap_include")
     for h in STREAM_HEADERS:                    # AMD headers for the stream variant, build folder only
@@ -55,7 +55,7 @@ def stage(tag, dst):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kernel", choices=["top", "axis", "rom"], default="top")
+    ap.add_argument("--kernel", choices=["top", "axis", "rom", "lanes"], default="top")
     ap.add_argument("--tag", default="h16d8relu_w12h12")
     ap.add_argument("--name", default=None)
     ap.add_argument("--defines", nargs="*", default=[])
@@ -78,10 +78,10 @@ def main():
             remote.run(cli, "rm -rf ~/%s && mkdir -p ~/%s" % (rdir, rdir), echo=False)
             n = remote.put(cli, st, "/home/ubuntu/" + rdir)
             build = ("cd ~/%s && g++ -std=c++14 %s -Wno-unknown-pragmas %s -Iap_include -Isrc "
-                     "tb/%s src/%s -o tb_spikgru" % (rdir, a.opt, defs, tb, src))
+                     "tb/%s src/%s -o tb_sagru" % (rdir, a.opt, defs, tb, src))
             rc_b, ob, eb = remote.run(cli, build + " 2>&1", timeout=3600, echo=False)    # an H=32 build takes over 15 min on the A53
             if rc_b == 0:
-                rc_r, orun, erun = remote.run(cli, "cd ~/%s && /usr/bin/time -f 'wall %%e s, maxrss %%M kB' ./tb_spikgru golden %s %s 2>&1"
+                rc_r, orun, erun = remote.run(cli, "cd ~/%s && /usr/bin/time -f 'wall %%e s, maxrss %%M kB' ./tb_sagru golden %s %s 2>&1"
                                               % (rdir, a.tag, a.h_active), timeout=3600, echo=False)
             else:
                 rc_r, orun, erun = -1, "", ""
@@ -103,12 +103,12 @@ def run_local(a, st, defs, tb, src):
     env = os.environ.copy()
     env["PATH"] = os.path.dirname(GXX) + os.pathsep + env.get("PATH", "")
     cmd = [GXX, "-std=c++14", a.opt, "-Wno-unknown-pragmas"] + shlex.split(defs) + ["-Iap_include", "-Isrc", "tb/" + tb,
-                                                                                  "src/" + src, "-o", "tb_spikgru.exe"]
+                                                                                  "src/" + src, "-o", "tb_sagru.exe"]
     b = subprocess.run(cmd, cwd=st, capture_output=True, text=True, env=env)
     orun, rc_r = "", -1
     if b.returncode == 0:
         t0 = dt.datetime.now()
-        r = subprocess.run([str(st / "tb_spikgru.exe"), "golden", a.tag, a.h_active], cwd=st, capture_output=True, text=True, env=env)
+        r = subprocess.run([str(st / "tb_sagru.exe"), "golden", a.tag, a.h_active], cwd=st, capture_output=True, text=True, env=env)
         orun, rc_r = r.stdout + r.stderr + "wall %.1f s\n" % (dt.datetime.now() - t0).total_seconds(), r.returncode
     ver = subprocess.run([GXX, "--version"], capture_output=True, text=True, env=env).stdout.splitlines()[0]
     n = sum(1 for _ in st.rglob("*") if _.is_file())
@@ -118,7 +118,7 @@ def run_local(a, st, defs, tb, src):
 def finish(a, name, n, info, build, ob, rc_b, orun, rc_r):
     log = ROOT / "results" / "logs" / ("csim_%s.log" % name)
     now = dt.datetime.now().isoformat(timespec="seconds")
-    text = ("date %s\nhost %s\nfiles copied %d\n$ %s\n%s\nbuild rc %d\n$ ./tb_spikgru golden %s\n%s\nrun rc %d\n"
+    text = ("date %s\nhost %s\nfiles copied %d\n$ %s\n%s\nbuild rc %d\n$ ./tb_sagru golden %s\n%s\nrun rc %d\n"
             % (now, info.strip().replace("\n", "; "), n, build, ob, rc_b, a.tag, orun, rc_r))
     log.write_text(text, encoding="utf-8")
     m = re.findall(r"output mismatches (\d+), state mismatches \(first 32 frames\) (\d+)", orun)    # one line per h_active

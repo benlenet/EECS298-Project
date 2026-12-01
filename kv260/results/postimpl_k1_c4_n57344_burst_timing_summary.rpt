@@ -3,8 +3,8 @@ Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanc
 | Tool Version      : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
 | Date              : Sat Nov 28 19:26:55 2026
 | Host              : (redacted)
-| Command           : report_timing_summary -file C:/Users/areeb/spikgru-work/build/vivado_k1_c4_n57344_wide/timing_summary.rpt
-| Design            : spikgru_wrapper
+| Command           : report_timing_summary -file C:/Users/areeb/sagru-work/build/vivado_k1_c4_n57344_wide/timing_summary.rpt
+| Design            : sagru_wrapper
 | Device            : xck26-sfvc784
 | Speed File        : -2LV  PRODUCTION 1.31 12-08-2025
 | Design State      : Physopt postRoute
@@ -202,9 +202,9 @@ PW    :            0  Failing Endpoints,  Worst Slack        0.500ns,  Total Vio
 Max Delay Paths
 --------------------------------------------------------------------------------------
 Slack (MET) :             0.054ns  (required time - arrival time)
-  Source:                 spikgru_i/spikgru_0/inst/bank_map_U/ram_reg_bram_3/CLKARDCLK
+  Source:                 sagru_i/sagru_0/inst/bank_map_U/ram_reg_bram_3/CLKARDCLK
                             (rising edge-triggered cell RAMB36E2 clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
-  Destination:            spikgru_i/spikgru_0/inst/p_ZL4Wi_m_45_U/ram_reg_0_3_3_3_psdsp/D
+  Destination:            sagru_i/sagru_0/inst/p_ZL4Wi_m_45_U/ram_reg_0_3_3_3_psdsp/D
                             (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
   Path Group:             clk_pl_0
   Path Type:              Setup (Max at Slow Process Corner)
@@ -226,37 +226,37 @@ Slack (MET) :             0.054ns  (required time - arrival time)
   -------------------------------------------------------------------    -------------------
                          (clock clk_pl_0 rise edge)
                                                       0.000     0.000 r  
-    PS8_X0Y0             PS8                          0.000     0.000 r  spikgru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
-                         net (fo=1, routed)           0.229     0.229    spikgru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
     BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
-                                                      0.038     0.267 r  spikgru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
-    X0Y3 (CLOCK_ROOT)    net (fo=48922, routed)       2.418     2.685    spikgru_i/spikgru_0/inst/bank_map_U/ap_clk
-    RAMB36_X0Y29         RAMB36E2                                     r  spikgru_i/spikgru_0/inst/bank_map_U/ram_reg_bram_3/CLKARDCLK
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y3 (CLOCK_ROOT)    net (fo=48922, routed)       2.418     2.685    sagru_i/sagru_0/inst/bank_map_U/ap_clk
+    RAMB36_X0Y29         RAMB36E2                                     r  sagru_i/sagru_0/inst/bank_map_U/ram_reg_bram_3/CLKARDCLK
   -------------------------------------------------------------------    -------------------
     RAMB36_X0Y29         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTADOUT[1])
-                                                      0.296     2.981 r  spikgru_i/spikgru_0/inst/bank_map_U/ram_reg_bram_3/DOUTADOUT[1]
-                         net (fo=38, routed)          1.867     4.848    spikgru_i/spikgru_0/inst/bank_map_U/grp_sg_frame_fu_1616_p_ZL4WO_m_15_address0[1]
+                                                      0.296     2.981 r  sagru_i/sagru_0/inst/bank_map_U/ram_reg_bram_3/DOUTADOUT[1]
+                         net (fo=38, routed)          1.867     4.848    sagru_i/sagru_0/inst/bank_map_U/grp_sg_frame_fu_1616_p_ZL4WO_m_15_address0[1]
     SLICE_X7Y204         LUT3 (Prop_A6LUT_SLICEM_I0_O)
-                                                      0.083     4.931 r  spikgru_i/spikgru_0/inst/bank_map_U/ram_reg_0_3_0_0_i_3__0_replica/O
-                         net (fo=60, routed)          0.322     5.254    spikgru_i/spikgru_0/inst/p_ZL4Wi_m_45_U/ram_reg_0_3_3_3/A1
+                                                      0.083     4.931 r  sagru_i/sagru_0/inst/bank_map_U/ram_reg_0_3_0_0_i_3__0_replica/O
+                         net (fo=60, routed)          0.322     5.254    sagru_i/sagru_0/inst/p_ZL4Wi_m_45_U/ram_reg_0_3_3_3/A1
     SLICE_X7Y202         RAMS32 (Prop_F5LUT_SLICEM_ADR1_O)
-                                                      0.200     5.454 r  spikgru_i/spikgru_0/inst/p_ZL4Wi_m_45_U/ram_reg_0_3_3_3/SP/O
-                         net (fo=1, routed)           0.627     6.081    spikgru_i/spikgru_0/inst/p_ZL4Wi_m_45_U/p_ZL4Wi_m_45_q0[3]
-    SLICE_X13Y198        FDRE                                         r  spikgru_i/spikgru_0/inst/p_ZL4Wi_m_45_U/ram_reg_0_3_3_3_psdsp/D
+                                                      0.200     5.454 r  sagru_i/sagru_0/inst/p_ZL4Wi_m_45_U/ram_reg_0_3_3_3/SP/O
+                         net (fo=1, routed)           0.627     6.081    sagru_i/sagru_0/inst/p_ZL4Wi_m_45_U/p_ZL4Wi_m_45_q0[3]
+    SLICE_X13Y198        FDRE                                         r  sagru_i/sagru_0/inst/p_ZL4Wi_m_45_U/ram_reg_0_3_3_3_psdsp/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk_pl_0 rise edge)
                                                       4.000     4.000 r  
-    PS8_X0Y0             PS8                          0.000     4.000 r  spikgru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
-                         net (fo=1, routed)           0.181     4.181    spikgru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
     BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
-                                                      0.035     4.216 r  spikgru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
-    X0Y3 (CLOCK_ROOT)    net (fo=48922, routed)       1.921     6.137    spikgru_i/spikgru_0/inst/p_ZL4Wi_m_45_U/ap_clk
-    SLICE_X13Y198        FDRE                                         r  spikgru_i/spikgru_0/inst/p_ZL4Wi_m_45_U/ram_reg_0_3_3_3_psdsp/C
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y3 (CLOCK_ROOT)    net (fo=48922, routed)       1.921     6.137    sagru_i/sagru_0/inst/p_ZL4Wi_m_45_U/ap_clk
+    SLICE_X13Y198        FDRE                                         r  sagru_i/sagru_0/inst/p_ZL4Wi_m_45_U/ram_reg_0_3_3_3_psdsp/C
                          clock pessimism              0.074     6.211    
                          clock uncertainty           -0.122     6.089    
     SLICE_X13Y198        FDRE (Setup_HFF2_SLICEM_C_D)
-                                                      0.046     6.135    spikgru_i/spikgru_0/inst/p_ZL4Wi_m_45_U/ram_reg_0_3_3_3_psdsp
+                                                      0.046     6.135    sagru_i/sagru_0/inst/p_ZL4Wi_m_45_U/ram_reg_0_3_3_3_psdsp
   -------------------------------------------------------------------
                          required time                          6.135    
                          arrival time                          -6.081    
@@ -270,9 +270,9 @@ Slack (MET) :             0.054ns  (required time - arrival time)
 Min Delay Paths
 --------------------------------------------------------------------------------------
 Slack (MET) :             0.008ns  (arrival time - required time)
-  Source:                 spikgru_i/spikgru_0/inst/p_ZL5BHN_m_15_U/q0_reg[13]/C
+  Source:                 sagru_i/sagru_0/inst/p_ZL5BHN_m_15_U/q0_reg[13]/C
                             (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
-  Destination:            spikgru_i/spikgru_0/inst/grp_sg_frame_fu_1616/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_710/p_ZL5BHN_m_15_load_reg_32898_pp0_iter7_reg_reg[13]_srl4/D
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1616/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_710/p_ZL5BHN_m_15_load_reg_32898_pp0_iter7_reg_reg[13]_srl4/D
                             (rising edge-triggered cell SRL16E clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
   Path Group:             clk_pl_0
   Path Type:              Hold (Min at Slow Process Corner)
@@ -290,30 +290,30 @@ Slack (MET) :             0.008ns  (arrival time - required time)
   -------------------------------------------------------------------    -------------------
                          (clock clk_pl_0 rise edge)
                                                       0.000     0.000 r  
-    PS8_X0Y0             PS8                          0.000     0.000 r  spikgru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
-                         net (fo=1, routed)           0.181     0.181    spikgru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     0.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
     BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
-                                                      0.035     0.216 r  spikgru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
-    X0Y3 (CLOCK_ROOT)    net (fo=48922, routed)       1.928     2.144    spikgru_i/spikgru_0/inst/p_ZL5BHN_m_15_U/ap_clk
-    SLICE_X13Y187        FDRE                                         r  spikgru_i/spikgru_0/inst/p_ZL5BHN_m_15_U/q0_reg[13]/C
+                                                      0.035     0.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y3 (CLOCK_ROOT)    net (fo=48922, routed)       1.928     2.144    sagru_i/sagru_0/inst/p_ZL5BHN_m_15_U/ap_clk
+    SLICE_X13Y187        FDRE                                         r  sagru_i/sagru_0/inst/p_ZL5BHN_m_15_U/q0_reg[13]/C
   -------------------------------------------------------------------    -------------------
     SLICE_X13Y187        FDRE (Prop_FFF_SLICEM_C_Q)
-                                                      0.111     2.255 r  spikgru_i/spikgru_0/inst/p_ZL5BHN_m_15_U/q0_reg[13]/Q
-                         net (fo=1, routed)           0.086     2.341    spikgru_i/spikgru_0/inst/grp_sg_frame_fu_1616/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_710/p_ZL5BHN_m_15_load_reg_32898_pp0_iter8_reg_reg[39]__0_0[13]
-    SLICE_X13Y186        SRL16E                                       r  spikgru_i/spikgru_0/inst/grp_sg_frame_fu_1616/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_710/p_ZL5BHN_m_15_load_reg_32898_pp0_iter7_reg_reg[13]_srl4/D
+                                                      0.111     2.255 r  sagru_i/sagru_0/inst/p_ZL5BHN_m_15_U/q0_reg[13]/Q
+                         net (fo=1, routed)           0.086     2.341    sagru_i/sagru_0/inst/grp_sg_frame_fu_1616/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_710/p_ZL5BHN_m_15_load_reg_32898_pp0_iter8_reg_reg[39]__0_0[13]
+    SLICE_X13Y186        SRL16E                                       r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1616/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_710/p_ZL5BHN_m_15_load_reg_32898_pp0_iter7_reg_reg[13]_srl4/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk_pl_0 rise edge)
                                                       0.000     0.000 r  
-    PS8_X0Y0             PS8                          0.000     0.000 r  spikgru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
-                         net (fo=1, routed)           0.229     0.229    spikgru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
     BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
-                                                      0.038     0.267 r  spikgru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
-    X0Y3 (CLOCK_ROOT)    net (fo=48922, routed)       2.214     2.481    spikgru_i/spikgru_0/inst/grp_sg_frame_fu_1616/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_710/ap_clk
-    SLICE_X13Y186        SRL16E                                       r  spikgru_i/spikgru_0/inst/grp_sg_frame_fu_1616/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_710/p_ZL5BHN_m_15_load_reg_32898_pp0_iter7_reg_reg[13]_srl4/CLK
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y3 (CLOCK_ROOT)    net (fo=48922, routed)       2.214     2.481    sagru_i/sagru_0/inst/grp_sg_frame_fu_1616/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_710/ap_clk
+    SLICE_X13Y186        SRL16E                                       r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1616/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_710/p_ZL5BHN_m_15_load_reg_32898_pp0_iter7_reg_reg[13]_srl4/CLK
                          clock pessimism             -0.218     2.262    
     SLICE_X13Y186        SRL16E (Hold_F5LUT_SLICEM_CLK_D)
-                                                      0.070     2.332    spikgru_i/spikgru_0/inst/grp_sg_frame_fu_1616/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_710/p_ZL5BHN_m_15_load_reg_32898_pp0_iter7_reg_reg[13]_srl4
+                                                      0.070     2.332    sagru_i/sagru_0/inst/grp_sg_frame_fu_1616/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_710/p_ZL5BHN_m_15_load_reg_32898_pp0_iter7_reg_reg[13]_srl4
   -------------------------------------------------------------------
                          required time                         -2.332    
                          arrival time                           2.341    
@@ -329,12 +329,12 @@ Pulse Width Checks
 Clock Name:         clk_pl_0
 Waveform(ns):       { 0.000 2.000 }
 Period(ns):         4.000
-Sources:            { spikgru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0] }
+Sources:            { sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0] }
 
 Check Type        Corner  Lib Pin          Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
-Min Period        n/a     PS8/MAXIGP0ACLK  n/a            3.000         4.000       1.000      PS8_X0Y0  spikgru_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
-Low Pulse Width   Slow    PS8/MAXIGP0ACLK  n/a            1.500         2.000       0.500      PS8_X0Y0  spikgru_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
-High Pulse Width  Slow    PS8/MAXIGP0ACLK  n/a            1.500         2.000       0.500      PS8_X0Y0  spikgru_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+Min Period        n/a     PS8/MAXIGP0ACLK  n/a            3.000         4.000       1.000      PS8_X0Y0  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+Low Pulse Width   Slow    PS8/MAXIGP0ACLK  n/a            1.500         2.000       0.500      PS8_X0Y0  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+High Pulse Width  Slow    PS8/MAXIGP0ACLK  n/a            1.500         2.000       0.500      PS8_X0Y0  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
 
 
 

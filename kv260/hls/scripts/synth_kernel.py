@@ -1,9 +1,9 @@
-"""Vitis HLS run of the SpikGRU kernel: C-sim against the golden vectors, C-synthesis, optionally co-sim and
+"""Vitis HLS run of the SA-GRU kernel: C-sim against the golden vectors, C-synthesis, optionally co-sim and
 out-of-context implementation; parses the reports into one row of results/hls_sweep.csv.
 
 usage: python hls/scripts/synth_kernel.py --name k1_c4_n4096 [--kernel top|axis] [--tag h16d8relu_w12h12]
            [--defines SG_C=4 SG_NMAX=4096] [--clock-ns 4] [--steps csim synth] [--h-active 16] [--frames 900]
-Sources are staged in a space-free folder under spikgru-work/build (the repository path has a space);
+Sources are staged in a space-free folder under sagru-work/build (the repository path has a space);
 headers are found through -I, so generated/sg_config.h keeps its relative include.
 Labels: csim [fixed-sim], synth numbers [HLS-est], impl numbers [post-impl].
 """
@@ -18,8 +18,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BUILD = Path(r"C:\Users\areeb\spikgru-work\build")
-TOPS = {"top": ("spikgru_top.cpp", "spikgru_top"), "axis": ("spikgru_axis.cpp", "spikgru_axis")}
+BUILD = Path(r"C:\Users\areeb\sagru-work\build")
+TOPS = {"top": ("sagru_top.cpp", "sagru_top"), "axis": ("sagru_axis.cpp", "sagru_axis"),
+        "lanes": ("sagru_lanes.cpp", "sagru_top")}
 
 
 def stage(name, tag):
@@ -30,7 +31,7 @@ def stage(name, tag):
         except PermissionError:                 # Windows may briefly hold freshly written files (e.g. a scan)
             st = BUILD / (name + "_stage_" + dt.datetime.now().strftime("%H%M%S"))
     (st / "src" / "generated").mkdir(parents=True)
-    for f in ("spikgru_core.h", "spikgru_kernel.h", "spikgru_top.cpp", "spikgru_axis.cpp"):
+    for f in ("sagru_core.h", "sagru_kernel.h", "sagru_top.cpp", "sagru_axis.cpp", "sagru_lanes.cpp"):
         shutil.copy(ROOT / "hls" / "src" / f, st / "src" / f)
     shutil.copy(ROOT / "hls" / "src" / "generated" / ("banks_%s.h" % tag), st / "src" / "generated" / "sg_config.h")
     (st / "tb").mkdir()

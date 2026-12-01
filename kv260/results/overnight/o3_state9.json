@@ -1,0 +1,68 @@
+{
+ "ensemble / external": {
+  "drop_native": -0.0037,
+  "drop_avg": -0.0141,
+  "bias_change": -0.0927,
+  "burst_change": -0.0088,
+  "pass": false
+ },
+ "ensemble / val": {
+  "drop_native": -0.0026,
+  "drop_avg": 0.0015,
+  "bias_change": -0.0259,
+  "burst_change": -0.0224,
+  "pass": true
+ },
+ "gcamp8 / heldout_gcamp8": {
+  "drop_native": 0.0053,
+  "drop_avg": 0.0061,
+  "bias_change": -0.0443,
+  "burst_change": -0.0105,
+  "pass": false
+ },
+ "generalist / external": {
+  "drop_native": -0.0037,
+  "drop_avg": 0.0024,
+  "bias_change": 0.0181,
+  "burst_change": -0.0091,
+  "pass": true
+ },
+ "generalist / val": {
+  "drop_native": 0.0015,
+  "drop_avg": 0.006,
+  "bias_change": 0.3132,
+  "burst_change": -0.0329,
+  "pass": false
+ },
+ "gate_pass": false,
+ "acc_integer_bits": {
+  "generalist": {
+   "h12": 9,
+   "h9": 8
+  },
+  "sep2": {
+   "h12": 9,
+   "h9": 8
+  },
+  "sep4": {
+   "h12": 8,
+   "h9": 8
+  },
+  "sep6": {
+   "h12": 9,
+   "h9": 8
+  },
+  "gcamp8_DS30": {
+   "h12": 8,
+   "h9": 8
+  },
+  "gcamp8_DS31": {
+   "h12": 8,
+   "h9": 8
+  },
+  "gcamp8_DS32": {
+   "h12": 8,
+   "h9": 8
+  }
+ }
+}

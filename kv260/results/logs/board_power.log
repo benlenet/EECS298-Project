@@ -2,7 +2,7 @@ date 2026-11-28T19:49:35
 5.15.0-1080-xilinx-zynqmp
 0.70 0.83 0.45 3/393 3678
 apt_running 3
-                         spikgru            XRT_FLAT                         spikgru            XRT_FLAT               (0+0)                  0,
+                         sagru            XRT_FLAT                         sagru            XRT_FLAT               (0+0)                  0,
 1333333
 
 == idle (rc 0): 95 samples, mean 3.748 W over 20.0 s
