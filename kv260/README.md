@@ -80,7 +80,7 @@ C-sim needs a local Vitis install: the script copies AMD's `ap_int` headers into
 - **The training and evaluation code (`ml/`), the datasets and the lab notebook.** They live in the author's full project. Scripts in `ref/` that export banks or run the test split import that code and will not run on their own. The integer reference, its tests, the golden vectors and the kernel do run on their own.
 - **Bitstreams and AMD headers.**
 - **Per-cell-group evaluation tables.** Only their summaries are here.
-- **Absolute paths.** Some scripts point to local working folders (`C:/Users/areeb/sagru-work/...`) for checkpoints, data and build output; adjust them before running.
+- **Absolute paths.** Some scripts point to local working folders (`C:/Users/areeb/sagru-work/...`) for checkpoints, data and build output; adjust them before running. Kernel C-sim (`hls/scripts/board_csim.py`, also used by `board_mutants.py`) reads the ap_int header folder from `SAGRU_AP_INC`, and `ref/board_test.py` its working folder from `SAGRU_BOARD_TEST_WORK`; both fall back to the original paths.
 
 ## Naming
 

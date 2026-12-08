@@ -24,6 +24,8 @@ The common setting is **GCaMP (mostly 6f) in mouse or monkey cortex, in vivo, ab
 
 For our output delay D: D = 3 frames (100 ms) fits the internal-model limit; D up to 30 frames (1 s) fits reinforcement-learning experiments.
 
+The presented model, SA-GRU ([kv260/](../../kv260/)), uses D = 8 frames (267 ms). That fits reinforcement-learning loops and lies within the 200–500 ms total of the two-photon BMIs above, but not the 100 ms internal-model limit; the paper should motivate it from the first two.
+
 ## Prior real-time processing systems
 
 | System | Key | What it does | How we differ |

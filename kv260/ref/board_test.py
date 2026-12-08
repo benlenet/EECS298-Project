@@ -33,7 +33,7 @@ from datasets import load  # noqa: E402
 from eval import evaluate  # noqa: E402
 from final_test import deployed  # noqa: E402
 
-WORK = r"C:\Users\areeb\sagru-work\board_test"
+WORK = os.environ.get("SAGRU_BOARD_TEST_WORK", r"C:\Users\areeb\sagru-work\board_test")
 REMOTE = "/home/ubuntu/sagru/test"
 HOST = "/home/ubuntu/sagru/host"
 TAG = "h16d8relu_w12h12"

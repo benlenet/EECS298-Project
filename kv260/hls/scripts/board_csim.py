@@ -15,6 +15,7 @@ Writes results/logs/csim_<name>.log and appends a row to results/csim_runs.csv.
 import argparse
 import csv
 import datetime as dt
+import os
 import re
 import shutil
 import sys
@@ -25,7 +26,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "sw" / "board"))
 import remote  # noqa: E402
 
-AP_INC = Path(r"C:\Users\areeb\sagru-work\external\HLS_arbitrary_Precision_Types\include")
+# AMD's open-source ap_int headers (github.com/Xilinx/HLS_arbitrary_Precision_Types); set SAGRU_AP_INC on other machines.
+AP_INC = Path(os.environ.get("SAGRU_AP_INC", r"C:\Users\areeb\sagru-work\external\HLS_arbitrary_Precision_Types\include"))
 REMOTE_BASE = "sagru/csim"
 KERNELS = {"top": ("tb_top.cpp", "sagru_top.cpp"), "axis": ("tb_top.cpp", "sagru_axis.cpp"), "lanes": ("tb_top.cpp", "sagru_lanes.cpp"),
            "rom": ("tb_sagru.cpp", "sagru_rom.cpp")}

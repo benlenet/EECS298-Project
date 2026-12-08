@@ -6,7 +6,7 @@ Condensed from the research guide (Nov 2, 2026). Each step has an exit check: do
 |---|---|---|
 | A compact causal GRU predicts spike rates well | Pearson correlation vs. ground truth on held-out neurons, per noise bin | 2–3 |
 | Fixed-point HLS keeps that accuracy | Float → fixed correlation drop; bit-exact C-sim / co-sim / board vs. reference | 4–5 |
-| The board returns every rate [L] µs after each frame, lower than CPU and Arm | Per-frame latency (p50 / p99, end to end and kernel only) vs. N, against the desktop GRU, the Arm GRU and OASIS at the same N; resources | 6–8 |
+| The board returns every rate soon after each frame, lower than CPU and Arm. SA-GRU: 0.61 ms p99 at 57,344 neurons, r 0.827 ([kv260/](kv260/), measured on the board) | Per-frame latency (p50 / p99, end to end and kernel only) vs. N, against the desktop GRU, the Arm GRU and OASIS at the same N; resources | 6–8 |
 
 ## Steps
 
@@ -25,6 +25,8 @@ Condensed from the research guide (Nov 2, 2026). Each step has an exit check: do
 | 10 | Paper + slides | 9–10 | All | Areeb (slides) | [paper/](paper/) | Two rehearsals |
 
 ## Fixed choices (change only with a note here)
+
+**Presented model (decided Dec 7, after every result below was in).** The paper and slides present **SA-GRU** ([kv260/](kv260/)), and its code and results are the source of truth for the headline. Its protocol is its own and replaces the ones below for every headline number: the 18 excitatory CASCADE datasets (DS03–DS20, 202 neurons) at 30 Hz, its own train / validation / test split, an output delay of 8 frames (267 ms), a target smoothed with σ = 50 ms, 12-bit weights and state, and median r over cell groups ([kv260/report/DESIGN_REPORT.md](kv260/report/DESIGN_REPORT.md), sections 1–4). The 30 Hz and native-rate results below stay as supporting studies (cell screening, H sweep, fixed-point margins, CASCADE lookahead). Their numbers are not on SA-GRU's protocol and must not sit beside its numbers as if they were.
 
 **Protocol change (decided Nov 29, before any native-rate selection results).** The accuracy results move to Yue's native-rate setup ([bench/native_cnn_gru.md](bench/native_cnn_gru.md)); the 30 Hz choices below stay as the record of the earlier protocol and still define the HLS test vectors.
 
@@ -125,9 +127,10 @@ Predicted ranking at equal H from S1 alone: MiRU-2 (~3×), then MGU, Li-GRU and 
 | The output delay already spends the latency budget: D = 3 frames (100 ms) equals hira2024closedloop's 100 ms internal-model limit, and frame readout adds about one more frame | Report total feedback delay = acquisition + D + compute latency; compute latency matters for the claim, but the paper must not imply it alone sets the loop delay |
 | Per-frame DMA overhead can dominate kernel time | Measure kernel-only and end-to-end time separately (Step 7) |
 | Week 8 is overloaded | Step 9 dropped Nov 23; HLS starts on random weights in Week 6 |
-| Three hardware models with three protocols (Dec 7): the chosen native-rate GRU H = 64 has no kernel build; the board-measured SA-GRU ([kv260/](kv260/)) uses its own data (18 EXC datasets), delay (267 ms, past the 100 ms closed-loop limit used here) and target (σ = 50 ms); the CNN-GRU bitstream lost selection and is ≈ 66 ms per frame | Before submission, the team picks which model the paper's [L] and [Y] describe, and says in the paper which protocol each number comes from |
-| The board numbers' training code and data are outside this repository ([kv260/README.md](kv260/README.md), "Not included"); some scripts hold absolute paths | Add the training code or state the gap in the paper; fix the paths or note them |
-| [L] and [Y] in [README.md](README.md) are still placeholders | Fill in once the headline model is chosen, each traceable to a log |
+| Three hardware models with three protocols (Dec 7) | Resolved Dec 7: SA-GRU is presented (see Fixed choices). The paper says which protocol each supporting number comes from |
+| SA-GRU's 267 ms output delay is past the 100 ms internal-model limit this repository used to motivate D = 3 ([paper/notes/realtime_use_cases.md](paper/notes/realtime_use_cases.md)) | The paper motivates 267 ms from the same source's ≤ 1 s reinforcement-learning loops and 200–500 ms two-photon BMIs, not from the 100 ms limit. The design report's 133 ms GCaMP8 bank (matches 267 ms at native noise, float only) is the shorter-delay option to mention |
+| SA-GRU's training and evaluation code (`ml/`), datasets and bitstreams are not in this repository; 13 scripts in `kv260/ref/`, `kv260/sw/baselines/` and `kv260/report/figures/` import `ml/` and will not run, and about 20 result files the reports cite (the follow-up and later rounds' `n*`, `c*`, `r*` tables) are missing. The headline's evidence files are present (`board_test.json`, `final_test.json`, `board_bench_250mhz_burst.csv`, `overnight/o1_host.csv`, `overnight/o2_board_c8.csv`) | Areeb adds `ml/` and the missing result files, or the paper and `kv260/README.md` say they are not included. The kernel, integer reference, golden vectors and their tests run without them |
+| Absolute paths in kv260 scripts | Kernel C-sim reads `SAGRU_AP_INC` and `ref/board_test.py` reads `SAGRU_BOARD_TEST_WORK` (Dec 7); other paths are in logs and Vivado reports, which are records |
 | `main` has none of this branch's work (still at `dddc64a`) | Merge this branch into `main` by pull request and tag the commit the paper's numbers come from |
 
 ## Decision rules (confirmed Nov 23, before any results)

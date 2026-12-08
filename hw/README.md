@@ -1,6 +1,8 @@
 # KV260 integration (Step 7)
 
-Not started. The plan:
+The presented design's block design and board software are in [kv260/hw/](../kv260/hw/) and [kv260/sw/board/](../kv260/sw/board/): SA-GRU, built and measured on the board. The plan below is for the earlier kernel in [hls/](../hls/) and was not carried out.
+
+The plan:
 
 1. Package the kernel as IP: set `package.output.syn=true` in [hls/hls_config.cfg](../hls/hls_config.cfg) and rerun `v++ -c --mode hls`.
 2. Vivado 2026.2 project for the KV260 board files. Block design: Zynq UltraScale+ MPSoC → AXI DMA (MM2S → kernel `in`, kernel `out` → S2MM); kernel `s_axi_control` and the DMA's AXI-Lite on an HPM port; kernel `m_axi_gmem` on an HP port. Run connection automation, then validate.
