@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fg" viewBox="0 0 540 372" width="540" height="372" role="img" aria-label="Share of each FPGA resource used by the design: URAM at 65.6% is close to the 70% budget, everything else is below 40%."><style>
+.fg text{font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:12.5px;fill:#10151c}
+.fg .t2{fill:#4a5360}
+.fg .tm{fill:#76808d;font-size:11.5px}
+.fg .tb{font-weight:600}
+.fg .tn{font-variant-numeric:tabular-nums}
+.fg .mono{font-family:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;font-size:11.5px;fill:#4a5360}
+.fg .tw{fill:#ffffff;font-weight:600;font-size:12px}
+.fg .lbl{paint-order:stroke;stroke:#fdfdfe;stroke-width:5px;stroke-linejoin:round}
+.fg .box{fill:#eef2f6;stroke:#b4bec9;stroke-width:1}
+.fg .boxhl{fill:#e4eefb;stroke:#2a78d6;stroke-width:1.25}
+.fg .boxo{fill:#fdeee6;stroke:#eb6834;stroke-width:1.25}
+.fg .boxa{fill:#e2f5ee;stroke:#1baf7a;stroke-width:1.25}
+.fg .lane{fill:#f6f8fa;stroke:#e3e7ec;stroke-width:1}
+.fg .cell{fill:#2a78d6}
+.fg .cell0{fill:none;stroke:#b4bec9;stroke-width:1}
+.fg .cellb{fill:#9aa4b0}
+.fg .ln{fill:none;stroke:#4a5360;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.fg .lnthin{fill:none;stroke:#76808d;stroke-width:1}
+.fg .ah{fill:#4a5360}
+.fg .grid{stroke:#e3e7ec;stroke-width:1;fill:none}
+.fg .axis{stroke:#c2c9d2;stroke-width:1;fill:none}
+.fg .in{fill:none;stroke:#4a5360;stroke-width:1.5;stroke-linejoin:round}
+.fg .gt{fill:none;stroke:#9aa4b0;stroke-width:1.5;stroke-linejoin:round}
+.fg .gtw{fill:#9aa4b0;opacity:.22;stroke:none}
+.fg .spk{stroke:#10151c;stroke-width:1.5}
+.fg .l1{fill:none;stroke:#2a78d6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2{fill:none;stroke:#eb6834;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .w1{fill:#2a78d6;opacity:.12;stroke:none}
+.fg .f1{fill:#2a78d6}
+.fg .f2{fill:#eb6834}
+.fg .f3{fill:#1baf7a}
+.fg .fn{fill:#9aa4b0}
+.fg .ring{stroke:#fdfdfe;stroke-width:2}
+.fg .bud{stroke:#10151c;stroke-width:1.25;fill:none}
+.fg .dim{stroke:#10151c;stroke-width:1;fill:none}
+.fg .idle{fill:none;stroke:#c2c9d2;stroke-width:1}
+.fg .fab{fill:#f6f8fa;stroke:#b4bec9;stroke-width:1}
+.fg .s1t{fill:#2a78d6;opacity:.34}
+.fg .s2t{fill:#eb6834;opacity:.36}
+.fg .site0{fill:none;stroke:#c2c9d2;stroke-width:.6}
+.fg .chain{fill:none;stroke:#10151c;stroke-width:1}
+.fg .dash{fill:none;stroke:#4a5360;stroke-width:1;stroke-dasharray:4 3}
+.fg .zoom{fill:none;stroke:#10151c;stroke-width:1.25}
+.fg .zl{fill:none;stroke:#76808d;stroke-width:.8}
+.fg .l1t{fill:none;stroke:#2a78d6;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2t{fill:none;stroke:#eb6834;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .ah1{fill:#2a78d6}
+.fg .ah2{fill:#eb6834}
+.fg .big{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.fg .hd{font-size:14px;font-weight:600}
+.fg .fifo{fill:#fdfdfe;stroke:#1baf7a;stroke-width:1.25}
+</style><rect width="100%" height="100%" fill="#fdfdfe"/><defs><marker id="hw_resources-ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto"><path d="M0,0.5 L9,4 L0,7.5 Z" class="ah"/></marker></defs><line x1="124.0" y1="60.0" x2="124.0" y2="300.0" class="axis"/>
+<text x="124.0" y="320.0" class="tm tn" text-anchor="middle">0%</text>
+<line x1="210.5" y1="60.0" x2="210.5" y2="300.0" class="grid"/>
+<text x="210.5" y="320.0" class="tm tn" text-anchor="middle">25%</text>
+<line x1="297.0" y1="60.0" x2="297.0" y2="300.0" class="grid"/>
+<text x="297.0" y="320.0" class="tm tn" text-anchor="middle">50%</text>
+<line x1="383.5" y1="60.0" x2="383.5" y2="300.0" class="grid"/>
+<text x="383.5" y="320.0" class="tm tn" text-anchor="middle">75%</text>
+<line x1="470.0" y1="60.0" x2="470.0" y2="300.0" class="grid"/>
+<text x="470.0" y="320.0" class="tm tn" text-anchor="middle">100%</text>
+<text x="112.0" y="93.0" class="t2" text-anchor="end">LUT</text>
+<path d="M124.0,78.0 h88.7 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-88.7 Z" class="fn" data-tip="LUT: 26.8% of the device"/>
+<text x="224.7" y="93.0" class="t2 tn">26.8%</text>
+<text x="112.0" y="139.0" class="t2" text-anchor="end">Flip-flops</text>
+<path d="M124.0,124.0 h62.8 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-62.8 Z" class="fn" data-tip="Flip-flops: 19.3% of the device"/>
+<text x="198.8" y="139.0" class="t2 tn">19.3%</text>
+<text x="112.0" y="185.0" class="t2" text-anchor="end">DSP</text>
+<path d="M124.0,170.0 h129.2 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-129.2 Z" class="fn" data-tip="DSP: 38.5% of the device"/>
+<text x="265.2" y="185.0" class="t2 tn">38.5%</text>
+<text x="112.0" y="231.0" class="t2" text-anchor="end">Block RAM</text>
+<path d="M124.0,216.0 h46.5 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-46.5 Z" class="fn" data-tip="Block RAM: 14.6% of the device"/>
+<text x="182.5" y="231.0" class="t2 tn">14.6%</text>
+<text x="112.0" y="277.0" class="t2" text-anchor="end">URAM</text>
+<path d="M124.0,262.0 h223.0 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-223.0 Z" class="f1" data-tip="URAM: 65.6% of the device"/>
+<text x="343.0" y="277.5" class="tw tn" text-anchor="end">65.6%</text>
+<line x1="366.2" y1="52.0" x2="366.2" y2="300.0" class="bud"/>
+<text x="372.2" y="58.0" class="tb">70% budget</text>
+<text x="297.0" y="342.0" class="tm" text-anchor="middle">share of the XCK26 device used</text>
+<text x="24.0" y="28.0" class="tm">8-column kernel, as loaded on the board</text></svg>

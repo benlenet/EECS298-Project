@@ -1,0 +1,5 @@
+Vitis 2026.2 (new CLI), work dir C:\Users\areeb\sagru-work\build\axis_c4_n57344
+csim: rc=0 74s log=C:\Users\areeb\sagru-work\build\axis_c4_n57344\csim.log
+synth: rc=0 135s log=C:\Users\areeb\sagru-work\build\axis_c4_n57344\synth.log
+
+{'date': '2026-11-28T12:48:02', 'name': 'axis_c4_n57344', 'kernel': 'axis', 'tag': 'h16d8relu_w12h12', 'defines': 'SG_C=4 SG_NMAX=57344', 'clock_target_ns': 4.0, 'steps': 'csim synth', 'rc_csim': '0', 'rc_synth': '0', 'rc_cosim': '', 'rc_impl': '', 'csim': 'PASS', 'csim_mismatches': 0, 'est_clock_ns': '2.920', 'target_ns': '4.00', 'loop_nc_ii': '1', 'loop_nc_depth': '34', 'BRAM_18K': '36', 'DSP': '288', 'FF': '48316', 'LUT': '63224', 'URAM': '42'}

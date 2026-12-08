@@ -1,0 +1,5 @@
+Vitis 2026.2 (new CLI), work dir C:\Users\areeb\sagru-work\build\cosim_e_bram
+synth: rc=0 116s log=C:\Users\areeb\sagru-work\build\cosim_e_bram\synth.log
+cosim: rc=1 18s log=C:\Users\areeb\sagru-work\build\cosim_e_bram\cosim.log
+
+{'date': '2026-11-28T13:09:26', 'name': 'cosim_e_bram', 'kernel': 'top', 'tag': 'h16d8relu_w12h12', 'defines': 'SG_C=4 SG_NMAX=1024 SG_COSIM SG_STATE_BRAM', 'clock_target_ns': 4.0, 'steps': 'synth cosim', 'rc_csim': '', 'rc_synth': '0', 'rc_cosim': '1', 'rc_impl': '', 'csim': '', 'csim_mismatches': '', 'est_clock_ns': '2.920', 'target_ns': '4.00', 'loop_nc_ii': '1', 'loop_nc_depth': '44', 'BRAM_18K': '42', 'DSP': '288', 'FF': '53862', 'LUT': '67131', 'URAM': '0'}

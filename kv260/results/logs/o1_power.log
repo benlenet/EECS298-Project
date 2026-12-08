@@ -1,0 +1,23 @@
+date 2026-11-30T01:01:15
+5.15.0-1080-xilinx-zynqmp
+0.23 0.41 0.33 1/379 40289
+                         sagru            XRT_FLAT                         sagru            XRT_FLAT               (0+0)                  0,
+1333333
+
+== idle (rc 0): 137 samples, mean 3.5998 W
+
+== single_base_poll (rc 0): 141 samples, mean 3.6732 W
+label,mode,slots,rois,frames,paced,buf,in,out,wait,dbuf,avg,in_p50,in_p99,start_p50,run_p50,run_p99,out_p50,out_p99,post_p50,post_p99,e2e_p50,e2e_p99,e2e_max,lat_p50,lat_p99,period_us,cpu_per_frame_us,polls_per_frame,checked,mismatches,avg_checked,avg_mismatches
+pw_single_base,single,57344,0,1200,1,wc,legacy,copy,poll,0,,548.2,613.5,0.5,918.8,919.3,782.2,855.5,0.1,0.2,2250.7,2357.8,2417.9,2250.8,2357.9,33335.2,2403.0,6818,27954900,0,0,0
+== single_best_poll (rc 0): 141 samples, mean 3.6670 W
+pw_single_best_poll,single,57344,0,1200,1,mixed,copy,copy,poll,0,,56.9,70.4,0.5,918.7,919.1,79.1,90.3,0.1,0.4,1054.5,1080.1,1211.4,1054.6,1080.3,33334.2,1209.8,6858,27954900,0,0,0
+== single_best_hybrid (rc 0): 142 samples, mean 3.6550 W
+pw_single_best_hybrid,single,57344,0,1200,1,mixed,copy,copy,hybrid,0,,56.7,71.7,0.5,918.8,942.9,79.4,102.7,0.1,0.3,1056.6,1096.1,1209.8,1056.7,1096.3,33334.3,430.4,986,27954900,0,0,0
+== ens_base_poll (rc 0): 141 samples, mean 3.6791 W
+pw_ens_base,ens,57342,19114,1200,1,wc,legacy,copy,poll,0,scalar,218.1,221.7,0.4,918.7,919.2,782.3,862.6,117.2,165.5,1919.6,2008.4,2132.0,2037.3,2156.7,33335.0,2227.5,6820,51607800,0,17126144,0
+== ens_best_poll (rc 0): 142 samples, mean 3.6744 W
+pw_ens_best_poll,ens,57342,19114,1200,1,mixed,direct,copy,poll,0,scalar,36.8,41.5,0.5,918.7,919.1,75.2,107.5,126.4,200.0,1031.1,1068.7,1153.5,1158.1,1255.1,33334.3,1348.8,6856,51607800,0,17126144,0
+== ens_best_hybrid (rc 0): 142 samples, mean 3.6611 W
+pw_ens_best_hybrid,ens,57342,19114,1200,1,mixed,direct,copy,hybrid,0,scalar,36.7,41.4,0.4,918.8,919.3,75.2,99.4,122.1,183.6,1030.9,1059.0,1173.9,1153.0,1240.7,33334.3,566.0,997,51607800,0,17126144,0
+== idle_after (rc 0): 137 samples, mean 3.6070 W
+

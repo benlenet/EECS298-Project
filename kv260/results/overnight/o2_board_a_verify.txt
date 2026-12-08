@@ -1,0 +1,12 @@
+v3verify,a_poll,cfg0_prefetch_8banks,frames,900,checked,21600,mismatches,0
+v3verify,a_poll,cfg3_offset_passes,frames,900,checked,21600,mismatches,0
+v3verify,a_poll,total,calls,3200,mismatches,0,V3 RESULT PASS
+v3verify,a_irq,cfg0_prefetch_8banks,frames,900,checked,21600,mismatches,0
+v3verify,a_irq,cfg3_offset_passes,frames,900,checked,21600,mismatches,0
+v3verify,a_irq,total,calls,3200,mismatches,0,V3 RESULT PASS
+maptime,a,N,57344,bankmap_p50_us,229.9,bankmap_p99_us,230.3,reset_p50_us,229.9,reset_p99_us,230.3
+maptime,a,N,10000,bankmap_p50_us,40.5,bankmap_p99_us,40.9,reset_p50_us,40.5,reset_p99_us,40.9
+maptime,a,N,1024,bankmap_p50_us,4.6,bankmap_p99_us,5.0,reset_p50_us,4.6,reset_p99_us,5.0
+# v2 bitstream (md5 d789a468), same program
+maptime,v2_bitstream,N,57344,bankmap_p50_us,1914.8,bankmap_p99_us,1926.6,reset_p50_us,1914.9,reset_p99_us,1929.0
+maptime,v2_bitstream,N,10000,bankmap_p50_us,334.3,bankmap_p99_us,337.9,reset_p50_us,334.3,reset_p99_us,339.8

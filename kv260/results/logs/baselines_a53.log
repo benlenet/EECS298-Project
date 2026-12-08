@@ -1,0 +1,17 @@
+date 2026-11-25T15:57:40
+governor userspace freq_khz 1333333
+Linux 5.15.0-1062-xilinx-zynqmp aarch64
+numpy 1.21.5
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.2) 11.4.0
+$ gru_bench.py (numpy-stream)
+numpy-stream  N=   100  p50    1.560 ms  p99    1.671 ms  (check |dy| 3.6e-06)
+numpy-stream  N=  1000  p50   13.097 ms  p99   13.325 ms  (check |dy| 3.6e-06)
+numpy-stream  N= 10000  p50  131.832 ms  p99  132.603 ms  (check |dy| 3.6e-06)
+
+rc 0
+$ cd /home/ubuntu/sagru/baselines && g++ -std=c++14 -O3 -Wno-unknown-pragmas -DSG_NMAX=1000 -Iap_include -Isrc bench_kernel.cpp src/sagru_top.cpp -o bench
+
+rc 0
+$ ./bench golden h16d8relu_w12h12 100 100 1000
+
+rc 0

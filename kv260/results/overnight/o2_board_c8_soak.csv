@@ -1,0 +1,4 @@
+label,mode,slots,rois,frames,paced,buf,in,out,wait,dbuf,avg,in_p50,in_p99,start_p50,run_p50,run_p99,out_p50,out_p99,post_p50,post_p99,e2e_p50,e2e_p99,e2e_max,lat_p50,lat_p99,period_us,cpu_per_frame_us,polls_per_frame,checked,mismatches,avg_checked,avg_mismatches
+c8_soak_b2b,single,57344,0,30000,0,mixed,copy,copy,hybrid,0,,48.5,56.2,0.5,460.1,475.3,73.7,102.0,0.1,0.2,583.0,614.5,763.5,583.2,614.7,729.3,301.0,138,931830000,0,0,0
+c8_soak_ens_b2b,ens,57342,19114,20000,0,mixed,direct,copy,hybrid,0,scalar,35.6,59.2,0.5,460.1,460.6,73.7,98.1,88.8,117.0,569.9,599.0,741.2,658.8,696.3,849.4,420.9,133,1146840000,0,380521512,0
+c8_soak_paced_clkscale,single,57344,0,9000,1,mixed,copy,copy,hybrid,0,,51.0,63.2,0.5,460.1,460.4,73.8,88.8,0.1,0.4,585.4,612.5,745.9,585.5,612.9,33333.5,994.8,151,279549000,0,0,0

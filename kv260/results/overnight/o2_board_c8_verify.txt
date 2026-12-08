@@ -1,0 +1,9 @@
+v3verify,c8_poll,cfg0_prefetch_8banks,frames,900,checked,21600,mismatches,0
+v3verify,c8_poll,cfg3_offset_passes,frames,900,checked,21600,mismatches,0
+v3verify,c8_poll,total,calls,3200,mismatches,0,V3 RESULT PASS
+v3verify,c8_irq,cfg0_prefetch_8banks,frames,900,checked,21600,mismatches,0
+v3verify,c8_irq,cfg3_offset_passes,frames,900,checked,21600,mismatches,0
+v3verify,c8_irq,total,calls,3200,mismatches,0,V3 RESULT PASS
+maptime,c8,N,57344,bankmap_p50_us,229.9,bankmap_p99_us,230.2,reset_p50_us,229.9,reset_p99_us,230.2
+maptime,c8,N,10000,bankmap_p50_us,40.5,bankmap_p99_us,41.0,reset_p50_us,40.5,reset_p99_us,40.8
+maptime,c8,N,1024,bankmap_p50_us,4.6,bankmap_p99_us,5.0,reset_p50_us,4.6,reset_p99_us,4.9

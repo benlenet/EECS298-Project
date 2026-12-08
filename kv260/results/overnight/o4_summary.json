@@ -1,0 +1,73 @@
+{
+ "burst": {
+  "S0": {
+   "burst_bias": -0.2377,
+   "isolated": 1.1652,
+   "r": 0.7825,
+   "bias": -0.0301
+  },
+  "oracle": {
+   "burst_bias": -0.1377,
+   "ci": [
+    -0.236,
+    0.0448
+   ],
+   "isolated": 1.0171,
+   "r": 0.7842,
+   "bias": 0.0019,
+   "within_10pct": false
+  },
+  "cnn": {
+   "burst_bias": -0.149,
+   "ci": [
+    -0.2936,
+    0.1464
+   ],
+   "isolated": 1.3901,
+   "r": 0.7937,
+   "bias": 0.1872,
+   "within_10pct": false
+  },
+  "outcome": "neither fixes it: an information limit for GCaMP6 at 30 Hz"
+ },
+ "win8": {
+  "d_median_r_nu6": 0.0015,
+  "ci_nu6": [
+   -0.0239,
+   0.0192
+  ],
+  "d_median_r_nu8": -0.0055,
+  "ci_nu8": [
+   -0.0251,
+   0.0106
+  ],
+  "gate_pass": false,
+  "cost": {
+   "params": 9169,
+   "macs_per_output": 9120,
+   "window_frames": 57,
+   "input_buffer_words": 25,
+   "feature_buffer_words": 544
+  }
+ },
+ "win16": {
+  "d_median_r_nu6": 0.003,
+  "ci_nu6": [
+   -0.0181,
+   0.0304
+  ],
+  "d_median_r_nu8": 0.0027,
+  "ci_nu8": [
+   -0.0347,
+   0.0238
+  ],
+  "gate_pass": false,
+  "cost": {
+   "params": 9297,
+   "macs_per_output": 9248,
+   "window_frames": 65,
+   "input_buffer_words": 33,
+   "feature_buffer_words": 544
+  }
+ }
+}

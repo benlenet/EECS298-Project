@@ -1,0 +1,14 @@
+date 2026-11-30T01:19:06
+host laptop (g++.exe (MinGW-W64 x86_64-msvcrt-posix-seh, built by Brecht Sanders) 9.5.0)
+files copied 29
+$ -std=c++14 -O2 -Wno-unknown-pragmas -DSG_C=4 -DSG_NMAX=64 -Iap_include -Isrc tb/tb_top.cpp src/sagru_top.cpp -o tb_sagru.exe
+
+build rc 0
+$ ./tb_sagru golden h16d8relu_w12h12
+h_active 16 (SG_H 16, C 4): frames 900, neurons 24, banks 4 (decoy differs in 128 words): output mismatches 0, state mismatches (first 32 frames) 0, status ok (33300 frames)
+memory interface errors (y padding lanes, writes past ceil(n/8) words, writes by other commands): 0
+RESULT PASS
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 3
+wall 6.1 s
+
+run rc 0

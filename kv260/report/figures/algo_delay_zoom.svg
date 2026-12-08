@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-label="One isolated spike: the fluorescence rises after the spike, and the model answers 8 frames, 267 ms, later."><style>
+.fg text{font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:12.5px;fill:#10151c}
+.fg .t2{fill:#4a5360}
+.fg .tm{fill:#76808d;font-size:11.5px}
+.fg .tb{font-weight:600}
+.fg .tn{font-variant-numeric:tabular-nums}
+.fg .mono{font-family:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;font-size:11.5px;fill:#4a5360}
+.fg .tw{fill:#ffffff;font-weight:600;font-size:12px}
+.fg .lbl{paint-order:stroke;stroke:#fdfdfe;stroke-width:5px;stroke-linejoin:round}
+.fg .box{fill:#eef2f6;stroke:#b4bec9;stroke-width:1}
+.fg .boxhl{fill:#e4eefb;stroke:#2a78d6;stroke-width:1.25}
+.fg .boxo{fill:#fdeee6;stroke:#eb6834;stroke-width:1.25}
+.fg .boxa{fill:#e2f5ee;stroke:#1baf7a;stroke-width:1.25}
+.fg .lane{fill:#f6f8fa;stroke:#e3e7ec;stroke-width:1}
+.fg .cell{fill:#2a78d6}
+.fg .cell0{fill:none;stroke:#b4bec9;stroke-width:1}
+.fg .cellb{fill:#9aa4b0}
+.fg .ln{fill:none;stroke:#4a5360;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.fg .lnthin{fill:none;stroke:#76808d;stroke-width:1}
+.fg .ah{fill:#4a5360}
+.fg .grid{stroke:#e3e7ec;stroke-width:1;fill:none}
+.fg .axis{stroke:#c2c9d2;stroke-width:1;fill:none}
+.fg .in{fill:none;stroke:#4a5360;stroke-width:1.5;stroke-linejoin:round}
+.fg .gt{fill:none;stroke:#9aa4b0;stroke-width:1.5;stroke-linejoin:round}
+.fg .gtw{fill:#9aa4b0;opacity:.22;stroke:none}
+.fg .spk{stroke:#10151c;stroke-width:1.5}
+.fg .l1{fill:none;stroke:#2a78d6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2{fill:none;stroke:#eb6834;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .w1{fill:#2a78d6;opacity:.12;stroke:none}
+.fg .f1{fill:#2a78d6}
+.fg .f2{fill:#eb6834}
+.fg .f3{fill:#1baf7a}
+.fg .fn{fill:#9aa4b0}
+.fg .ring{stroke:#fdfdfe;stroke-width:2}
+.fg .bud{stroke:#10151c;stroke-width:1.25;fill:none}
+.fg .dim{stroke:#10151c;stroke-width:1;fill:none}
+.fg .idle{fill:none;stroke:#c2c9d2;stroke-width:1}
+.fg .fab{fill:#f6f8fa;stroke:#b4bec9;stroke-width:1}
+.fg .s1t{fill:#2a78d6;opacity:.34}
+.fg .s2t{fill:#eb6834;opacity:.36}
+.fg .site0{fill:none;stroke:#c2c9d2;stroke-width:.6}
+.fg .chain{fill:none;stroke:#10151c;stroke-width:1}
+.fg .dash{fill:none;stroke:#4a5360;stroke-width:1;stroke-dasharray:4 3}
+.fg .zoom{fill:none;stroke:#10151c;stroke-width:1.25}
+.fg .zl{fill:none;stroke:#76808d;stroke-width:.8}
+.fg .l1t{fill:none;stroke:#2a78d6;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2t{fill:none;stroke:#eb6834;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .ah1{fill:#2a78d6}
+.fg .ah2{fill:#eb6834}
+.fg .big{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.fg .hd{font-size:14px;font-weight:600}
+.fg .fifo{fill:#fdfdfe;stroke:#1baf7a;stroke-width:1.25}
+</style><rect width="100%" height="100%" fill="#fdfdfe"/><defs><marker id="algo_delay_zoom-ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto"><path d="M0,0.5 L9,4 L0,7.5 Z" class="ah"/></marker></defs><text x="64.0" y="24.0" class="tb">Fluorescence ΔF/F</text>
+<line x1="64.0" y1="109.3" x2="936.0" y2="109.3" class="axis"/>
+<text x="56.0" y="113.3" class="tm tn" text-anchor="end">0.0</text>
+<line x1="64.0" y1="74.7" x2="936.0" y2="74.7" class="grid"/>
+<text x="56.0" y="78.7" class="tm tn" text-anchor="end">0.2</text>
+<line x1="64.0" y1="40.0" x2="936.0" y2="40.0" class="grid"/>
+<text x="56.0" y="44.0" class="tm tn" text-anchor="end">0.4</text>
+<path d="M64.0,103.9 L80.8,100.9 L97.5,90.5 L114.3,92.8 L131.1,93.6 L147.8,91.1 L164.6,105.2 L181.4,97.1 L198.2,93.3 L214.9,98.9 L231.7,95.8 L248.5,95.4 L265.2,97.1 L282.0,99.5 L298.8,97.6 L315.5,78.7 L332.3,70.4 L349.1,70.2 L365.8,76.1 L382.6,68.3 L399.4,74.2 L416.2,66.4 L432.9,72.8 L449.7,70.2 L466.5,71.7 L483.2,76.3 L500.0,76.5 L516.8,78.9 L533.5,79.3 L550.3,86.6 L567.1,81.5 L583.8,85.5 L600.6,90.0 L617.4,85.3 L634.2,79.9 L650.9,74.4 L667.7,81.1 L684.5,88.7 L701.2,89.8 L718.0,81.3 L734.8,84.7 L751.5,90.5 L768.3,95.3 L785.1,93.9 L801.8,77.9 L818.6,89.0 L835.4,86.7 L852.2,84.8 L868.9,97.9 L885.7,88.4 L902.5,88.1 L919.2,91.5 L936.0,97.3" class="in"/>
+<circle cx="64.0" cy="103.9" r="2" class="fn"/>
+<circle cx="80.8" cy="100.9" r="2" class="fn"/>
+<circle cx="97.5" cy="90.5" r="2" class="fn"/>
+<circle cx="114.3" cy="92.8" r="2" class="fn"/>
+<circle cx="131.1" cy="93.6" r="2" class="fn"/>
+<circle cx="147.8" cy="91.1" r="2" class="fn"/>
+<circle cx="164.6" cy="105.2" r="2" class="fn"/>
+<circle cx="181.4" cy="97.1" r="2" class="fn"/>
+<circle cx="198.2" cy="93.3" r="2" class="fn"/>
+<circle cx="214.9" cy="98.9" r="2" class="fn"/>
+<circle cx="231.7" cy="95.8" r="2" class="fn"/>
+<circle cx="248.5" cy="95.4" r="2" class="fn"/>
+<circle cx="265.2" cy="97.1" r="2" class="fn"/>
+<circle cx="282.0" cy="99.5" r="2" class="fn"/>
+<circle cx="298.8" cy="97.6" r="2" class="fn"/>
+<circle cx="315.5" cy="78.7" r="2" class="fn"/>
+<circle cx="332.3" cy="70.4" r="2" class="fn"/>
+<circle cx="349.1" cy="70.2" r="2" class="fn"/>
+<circle cx="365.8" cy="76.1" r="2" class="fn"/>
+<circle cx="382.6" cy="68.3" r="2" class="fn"/>
+<circle cx="399.4" cy="74.2" r="2" class="fn"/>
+<circle cx="416.2" cy="66.4" r="2" class="fn"/>
+<circle cx="432.9" cy="72.8" r="2" class="fn"/>
+<circle cx="449.7" cy="70.2" r="2" class="fn"/>
+<circle cx="466.5" cy="71.7" r="2" class="fn"/>
+<circle cx="483.2" cy="76.3" r="2" class="fn"/>
+<circle cx="500.0" cy="76.5" r="2" class="fn"/>
+<circle cx="516.8" cy="78.9" r="2" class="fn"/>
+<circle cx="533.5" cy="79.3" r="2" class="fn"/>
+<circle cx="550.3" cy="86.6" r="2" class="fn"/>
+<circle cx="567.1" cy="81.5" r="2" class="fn"/>
+<circle cx="583.8" cy="85.5" r="2" class="fn"/>
+<circle cx="600.6" cy="90.0" r="2" class="fn"/>
+<circle cx="617.4" cy="85.3" r="2" class="fn"/>
+<circle cx="634.2" cy="79.9" r="2" class="fn"/>
+<circle cx="650.9" cy="74.4" r="2" class="fn"/>
+<circle cx="667.7" cy="81.1" r="2" class="fn"/>
+<circle cx="684.5" cy="88.7" r="2" class="fn"/>
+<circle cx="701.2" cy="89.8" r="2" class="fn"/>
+<circle cx="718.0" cy="81.3" r="2" class="fn"/>
+<circle cx="734.8" cy="84.7" r="2" class="fn"/>
+<circle cx="751.5" cy="90.5" r="2" class="fn"/>
+<circle cx="768.3" cy="95.3" r="2" class="fn"/>
+<circle cx="785.1" cy="93.9" r="2" class="fn"/>
+<circle cx="801.8" cy="77.9" r="2" class="fn"/>
+<circle cx="818.6" cy="89.0" r="2" class="fn"/>
+<circle cx="835.4" cy="86.7" r="2" class="fn"/>
+<circle cx="852.2" cy="84.8" r="2" class="fn"/>
+<circle cx="868.9" cy="97.9" r="2" class="fn"/>
+<circle cx="885.7" cy="88.4" r="2" class="fn"/>
+<circle cx="902.5" cy="88.1" r="2" class="fn"/>
+<circle cx="919.2" cy="91.5" r="2" class="fn"/>
+<circle cx="936.0" cy="97.3" r="2" class="fn"/>
+<text x="64.0" y="172.0" class="tb">Spike rate (spikes/s)</text>
+<line x1="214.0" y1="168.0" x2="232.0" y2="168.0" class="gt"/>
+<text x="238.0" y="172.0" class="t2">true rate</text>
+<line x1="323.0" y1="168.0" x2="341.0" y2="168.0" class="lnthin"/>
+<text x="347.0" y="172.0" class="t2">true rate delayed 8 frames (training target)</text>
+<line x1="677.0" y1="168.0" x2="695.0" y2="168.0" class="l1"/>
+<text x="701.0" y="172.0" class="t2">model output as it is produced</text>
+<line x1="64.0" y1="268.0" x2="936.0" y2="268.0" class="axis"/>
+<text x="56.0" y="272.0" class="tm tn" text-anchor="end">0</text>
+<line x1="64.0" y1="228.0" x2="936.0" y2="228.0" class="grid"/>
+<text x="56.0" y="232.0" class="tm tn" text-anchor="end">6</text>
+<line x1="64.0" y1="188.0" x2="936.0" y2="188.0" class="grid"/>
+<text x="56.0" y="192.0" class="tm tn" text-anchor="end">12</text>
+<path d="M64.0,268.0 L64.0,268.0 L80.8,268.0 L97.5,268.0 L114.3,268.0 L131.1,268.0 L147.8,268.0 L164.6,268.0 L181.4,267.8 L198.2,266.5 L214.9,260.8 L231.7,246.1 L248.5,225.4 L265.2,214.8 L282.0,225.4 L298.8,246.1 L315.5,260.8 L332.3,266.5 L349.1,267.8 L365.8,268.0 L382.6,268.0 L399.4,268.0 L416.2,268.0 L432.9,268.0 L449.7,268.0 L466.5,268.0 L483.2,268.0 L500.0,268.0 L516.8,268.0 L533.5,268.0 L550.3,268.0 L567.1,268.0 L583.8,268.0 L600.6,268.0 L617.4,268.0 L634.2,268.0 L650.9,268.0 L667.7,268.0 L684.5,268.0 L701.2,268.0 L718.0,268.0 L734.8,268.0 L751.5,268.0 L768.3,268.0 L785.1,268.0 L801.8,268.0 L818.6,268.0 L835.4,268.0 L852.2,268.0 L868.9,268.0 L885.7,268.0 L902.5,268.0 L919.2,268.0 L936.0,268.0 L936.0,268.0 Z" class="gtw"/>
+<path d="M64.0,268.0 L80.8,268.0 L97.5,268.0 L114.3,268.0 L131.1,268.0 L147.8,268.0 L164.6,268.0 L181.4,267.8 L198.2,266.5 L214.9,260.8 L231.7,246.1 L248.5,225.4 L265.2,214.8 L282.0,225.4 L298.8,246.1 L315.5,260.8 L332.3,266.5 L349.1,267.8 L365.8,268.0 L382.6,268.0 L399.4,268.0 L416.2,268.0 L432.9,268.0 L449.7,268.0 L466.5,268.0 L483.2,268.0 L500.0,268.0 L516.8,268.0 L533.5,268.0 L550.3,268.0 L567.1,268.0 L583.8,268.0 L600.6,268.0 L617.4,268.0 L634.2,268.0 L650.9,268.0 L667.7,268.0 L684.5,268.0 L701.2,268.0 L718.0,268.0 L734.8,268.0 L751.5,268.0 L768.3,268.0 L785.1,268.0 L801.8,268.0 L818.6,268.0 L835.4,268.0 L852.2,268.0 L868.9,268.0 L885.7,268.0 L902.5,268.0 L919.2,268.0 L936.0,268.0" class="gt"/>
+<path d="M64.0,268.0 L80.8,268.0 L97.5,268.0 L114.3,268.0 L131.1,268.0 L147.8,268.0 L164.6,268.0 L181.4,268.0 L198.2,268.0 L214.9,268.0 L231.7,268.0 L248.5,268.0 L265.2,268.0 L282.0,268.0 L298.8,268.0 L315.5,267.8 L332.3,266.5 L349.1,260.8 L365.8,246.1 L382.6,225.4 L399.4,214.8 L416.2,225.4 L432.9,246.1 L449.7,260.8 L466.5,266.5 L483.2,267.8 L500.0,268.0 L516.8,268.0 L533.5,268.0 L550.3,268.0 L567.1,268.0 L583.8,268.0 L600.6,268.0 L617.4,268.0 L634.2,268.0 L650.9,268.0 L667.7,268.0 L684.5,268.0 L701.2,268.0 L718.0,268.0 L734.8,268.0 L751.5,268.0 L768.3,268.0 L785.1,268.0 L801.8,268.0 L818.6,268.0 L835.4,268.0 L852.2,268.0 L868.9,268.0 L885.7,268.0 L902.5,268.0 L919.2,268.0 L936.0,268.0" class="lnthin"/>
+<path d="M64.0,268.0 L80.8,268.0 L97.5,268.0 L114.3,268.0 L131.1,268.0 L147.8,268.0 L164.6,268.0 L181.4,268.0 L198.2,268.0 L214.9,268.0 L231.7,268.0 L248.5,268.0 L265.2,268.0 L282.0,268.0 L298.8,268.0 L315.5,268.0 L332.3,264.5 L349.1,262.3 L365.8,258.4 L382.6,244.2 L399.4,227.6 L416.2,213.7 L432.9,210.6 L449.7,219.2 L466.5,234.6 L483.2,251.4 L500.0,264.5 L516.8,268.0 L533.5,268.0 L550.3,268.0 L567.1,268.0 L583.8,268.0 L600.6,268.0 L617.4,268.0 L634.2,268.0 L650.9,268.0 L667.7,268.0 L684.5,268.0 L701.2,268.0 L718.0,266.2 L734.8,263.5 L751.5,266.0 L768.3,268.0 L785.1,268.0 L801.8,268.0 L818.6,268.0 L835.4,268.0 L852.2,268.0 L868.9,268.0 L885.7,268.0 L902.5,268.0 L919.2,268.0 L936.0,268.0" class="l1"/>
+<circle cx="64.0" cy="268.0" r="2.5" class="f1"/>
+<circle cx="80.8" cy="268.0" r="2.5" class="f1"/>
+<circle cx="97.5" cy="268.0" r="2.5" class="f1"/>
+<circle cx="114.3" cy="268.0" r="2.5" class="f1"/>
+<circle cx="131.1" cy="268.0" r="2.5" class="f1"/>
+<circle cx="147.8" cy="268.0" r="2.5" class="f1"/>
+<circle cx="164.6" cy="268.0" r="2.5" class="f1"/>
+<circle cx="181.4" cy="268.0" r="2.5" class="f1"/>
+<circle cx="198.2" cy="268.0" r="2.5" class="f1"/>
+<circle cx="214.9" cy="268.0" r="2.5" class="f1"/>
+<circle cx="231.7" cy="268.0" r="2.5" class="f1"/>
+<circle cx="248.5" cy="268.0" r="2.5" class="f1"/>
+<circle cx="265.2" cy="268.0" r="2.5" class="f1"/>
+<circle cx="282.0" cy="268.0" r="2.5" class="f1"/>
+<circle cx="298.8" cy="268.0" r="2.5" class="f1"/>
+<circle cx="315.5" cy="268.0" r="2.5" class="f1"/>
+<circle cx="332.3" cy="264.5" r="2.5" class="f1"/>
+<circle cx="349.1" cy="262.3" r="2.5" class="f1"/>
+<circle cx="365.8" cy="258.4" r="2.5" class="f1"/>
+<circle cx="382.6" cy="244.2" r="2.5" class="f1"/>
+<circle cx="399.4" cy="227.6" r="2.5" class="f1"/>
+<circle cx="416.2" cy="213.7" r="2.5" class="f1"/>
+<circle cx="432.9" cy="210.6" r="2.5" class="f1"/>
+<circle cx="449.7" cy="219.2" r="2.5" class="f1"/>
+<circle cx="466.5" cy="234.6" r="2.5" class="f1"/>
+<circle cx="483.2" cy="251.4" r="2.5" class="f1"/>
+<circle cx="500.0" cy="264.5" r="2.5" class="f1"/>
+<circle cx="516.8" cy="268.0" r="2.5" class="f1"/>
+<circle cx="533.5" cy="268.0" r="2.5" class="f1"/>
+<circle cx="550.3" cy="268.0" r="2.5" class="f1"/>
+<circle cx="567.1" cy="268.0" r="2.5" class="f1"/>
+<circle cx="583.8" cy="268.0" r="2.5" class="f1"/>
+<circle cx="600.6" cy="268.0" r="2.5" class="f1"/>
+<circle cx="617.4" cy="268.0" r="2.5" class="f1"/>
+<circle cx="634.2" cy="268.0" r="2.5" class="f1"/>
+<circle cx="650.9" cy="268.0" r="2.5" class="f1"/>
+<circle cx="667.7" cy="268.0" r="2.5" class="f1"/>
+<circle cx="684.5" cy="268.0" r="2.5" class="f1"/>
+<circle cx="701.2" cy="268.0" r="2.5" class="f1"/>
+<circle cx="718.0" cy="266.2" r="2.5" class="f1"/>
+<circle cx="734.8" cy="263.5" r="2.5" class="f1"/>
+<circle cx="751.5" cy="266.0" r="2.5" class="f1"/>
+<circle cx="768.3" cy="268.0" r="2.5" class="f1"/>
+<circle cx="785.1" cy="268.0" r="2.5" class="f1"/>
+<circle cx="801.8" cy="268.0" r="2.5" class="f1"/>
+<circle cx="818.6" cy="268.0" r="2.5" class="f1"/>
+<circle cx="835.4" cy="268.0" r="2.5" class="f1"/>
+<circle cx="852.2" cy="268.0" r="2.5" class="f1"/>
+<circle cx="868.9" cy="268.0" r="2.5" class="f1"/>
+<circle cx="885.7" cy="268.0" r="2.5" class="f1"/>
+<circle cx="902.5" cy="268.0" r="2.5" class="f1"/>
+<circle cx="919.2" cy="268.0" r="2.5" class="f1"/>
+<circle cx="936.0" cy="268.0" r="2.5" class="f1"/>
+<line x1="265.2" y1="40.0" x2="265.2" y2="118.0" class="spk"/>
+<line x1="265.2" y1="188.0" x2="265.2" y2="268.0" class="spk"/>
+<text x="259.2" y="52.0" class="tb lbl" text-anchor="end">spike</text>
+<path d="M265.2,137.0 L265.2,147.0" class="dim"/>
+<path d="M399.4,137.0 L399.4,147.0" class="dim"/>
+<path d="M266.2,142.0 L398.4,142.0" class="dim" marker-end="url(#algo_delay_zoom-ah)"/>
+<text x="407.4" y="146.0" class="tb">output delay: 8 frames = 267 ms</text>
+<line x1="64.0" y1="268.0" x2="64.0" y2="273.0" class="axis"/>
+<text x="64.0" y="287.0" class="tm tn" text-anchor="middle">-400</text>
+<line x1="164.6" y1="268.0" x2="164.6" y2="273.0" class="axis"/>
+<text x="164.6" y="287.0" class="tm tn" text-anchor="middle">-200</text>
+<line x1="265.2" y1="268.0" x2="265.2" y2="273.0" class="axis"/>
+<text x="265.2" y="287.0" class="tm tn" text-anchor="middle">0</text>
+<line x1="365.8" y1="268.0" x2="365.8" y2="273.0" class="axis"/>
+<text x="365.8" y="287.0" class="tm tn" text-anchor="middle">200</text>
+<line x1="466.5" y1="268.0" x2="466.5" y2="273.0" class="axis"/>
+<text x="466.5" y="287.0" class="tm tn" text-anchor="middle">400</text>
+<line x1="567.1" y1="268.0" x2="567.1" y2="273.0" class="axis"/>
+<text x="567.1" y="287.0" class="tm tn" text-anchor="middle">600</text>
+<line x1="667.7" y1="268.0" x2="667.7" y2="273.0" class="axis"/>
+<text x="667.7" y="287.0" class="tm tn" text-anchor="middle">800</text>
+<line x1="768.3" y1="268.0" x2="768.3" y2="273.0" class="axis"/>
+<text x="768.3" y="287.0" class="tm tn" text-anchor="middle">1000</text>
+<line x1="868.9" y1="268.0" x2="868.9" y2="273.0" class="axis"/>
+<text x="868.9" y="287.0" class="tm tn" text-anchor="middle">1200</text>
+<text x="500.0" y="308.0" class="tm" text-anchor="middle">time relative to the spike (ms); each dot is one 30 Hz frame</text></svg>

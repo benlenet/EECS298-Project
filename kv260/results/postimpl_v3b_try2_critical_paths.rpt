@@ -1,0 +1,779 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date              : Mon Nov 30 04:08:03 2026
+| Host              : (redacted)
+| Command           : report_timing -setup -max_paths 10 -nworst 1 -file C:/Users/areeb/sagru-work/build/vivado_v3b2/critical_paths.rpt
+| Design            : sagru_wrapper
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.31 12-08-2025
+| Design State      : Physopt postRoute
+| Temperature Grade : C
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.169ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.100ns  (logic 3.330ns (81.220%)  route 0.770ns (18.780%))
+  Logic Levels:           8  (LUT5=1 RAMB36E2=7)
+  Clock Path Skew:        0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.525ns = ( 7.525 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.702ns
+    Clock Pessimism Removal (CPR):    0.185ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.435ns (routing 1.548ns, distribution 1.887ns)
+  Clock Net Delay (Destination): 3.309ns (routing 1.414ns, distribution 1.895ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.435     3.702    sagru_i/sagru_0/inst/ens_hist_U/ap_clk
+    RAMB36_X0Y29         RAMB36E2                                     r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X0Y29         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKBWRCLK_CASDOUTB[0])
+                                                      1.654     5.356 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     5.384    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0_n_119
+    RAMB36_X0Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_CASDOUTB[0])
+                                                      0.247     5.631 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_1/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     5.659    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_1_n_119
+    RAMB36_X0Y31         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_CASDOUTB[0])
+                                                      0.247     5.906 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_2/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     5.934    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_2_n_119
+    RAMB36_X0Y32         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_CASDOUTB[0])
+                                                      0.247     6.181 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_3/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     6.209    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_3_n_119
+    RAMB36_X0Y33         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_CASDOUTB[0])
+                                                      0.247     6.456 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_4/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     6.484    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_4_n_119
+    RAMB36_X0Y34         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_CASDOUTB[0])
+                                                      0.247     6.731 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_5/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     6.759    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_5_n_119
+    RAMB36_X0Y35         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_CASDOUTB[0])
+                                                      0.247     7.006 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_6/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     7.034    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_6_n_119
+    RAMB36_X0Y36         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_DOUTBDOUT[0])
+                                                      0.136     7.170 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_7/DOUTBDOUT[0]
+                         net (fo=1, routed)           0.507     7.677    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_7_n_183
+    SLICE_X27Y210        LUT5 (Prop_A6LUT_SLICEL_I4_O)
+                                                      0.058     7.735 r  sagru_i/sagru_0/inst/ens_hist_U/hist_fu_1182[0]_i_1/O
+                         net (fo=1, routed)           0.067     7.802    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[89]_0[0]
+    SLICE_X27Y210        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.309     7.525    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ap_clk
+    SLICE_X27Y210        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[0]/C
+                         clock pessimism              0.185     7.710    
+                         clock uncertainty           -0.122     7.588    
+    SLICE_X27Y210        FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.044     7.632    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[0]
+  -------------------------------------------------------------------
+                         required time                          7.632    
+                         arrival time                          -7.802    
+  -------------------------------------------------------------------
+                         slack                                 -0.169    
+
+Slack (VIOLATED) :        -0.155ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/or_ln192_reg_29364_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_32/ENARDEN
+                            (rising edge-triggered cell RAMB36E2 clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.349ns  (logic 0.786ns (23.467%)  route 2.563ns (76.533%))
+  Logic Levels:           5  (LUT4=1 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.222ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.136ns = ( 7.136 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.543ns
+    Clock Pessimism Removal (CPR):    0.185ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.276ns (routing 1.548ns, distribution 1.728ns)
+  Clock Net Delay (Destination): 2.920ns (routing 1.414ns, distribution 1.506ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.276     3.543    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ap_clk
+    SLICE_X30Y146        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/or_ln192_reg_29364_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X30Y146        FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.114     3.657 f  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/or_ln192_reg_29364_reg[0]/Q
+                         net (fo=3, routed)           0.184     3.841    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/mac_muladd_16s_12s_40s_41_4_1_U249/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/or_ln192_reg_29364[0]
+    SLICE_X30Y147        LUT5 (Prop_F6LUT_SLICEL_I0_O)
+                                                      0.187     4.028 f  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/mac_muladd_16s_12s_40s_41_4_1_U249/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_184_reg_33416_reg_i_19/O
+                         net (fo=174, routed)         0.124     4.151    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/mac_muladd_16s_12s_40s_41_4_1_U129/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/raddr_fu_1174_reg[8]_rep__0_0
+    SLICE_X31Y147        LUT4 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.149     4.300 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/mac_muladd_16s_12s_40s_41_4_1_U129/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/y_j0_fu_1154[14]_i_4/O
+                         net (fo=92, routed)          0.472     4.773    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/mac_muladd_16s_12s_40s_41_4_1_U129_n_111
+    SLICE_X44Y147        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.058     4.831 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ram_reg_bram_0_i_50/O
+                         net (fo=1, routed)           0.046     4.877    sagru_i/sagru_0/inst/grp_sg_map_fu_948/sg_map_apply_U0/grp_sg_map_apply_Pipeline_MAP_APPLY_fu_76/grp_sg_frame_fu_1644_ens_hist_we1
+    SLICE_X44Y147        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.057     4.934 r  sagru_i/sagru_0/inst/grp_sg_map_fu_948/sg_map_apply_U0/grp_sg_map_apply_Pipeline_MAP_APPLY_fu_76/ram_reg_bram_0_i_47/O
+                         net (fo=34, routed)          0.847     5.781    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ens_hist_we1
+    SLICE_X44Y212        LUT6 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.221     6.002 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ram_reg_bram_13_i_1/O
+                         net (fo=2, routed)           0.890     6.892    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_32_0
+    RAMB36_X2Y41         RAMB36E2                                     r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_32/ENARDEN
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       2.920     7.136    sagru_i/sagru_0/inst/ens_hist_U/ap_clk
+    RAMB36_X2Y41         RAMB36E2                                     r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_32/CLKARDCLK
+                         clock pessimism              0.185     7.321    
+                         clock uncertainty           -0.122     7.199    
+    RAMB36_X2Y41         RAMB36E2 (Setup_RAMB36E2_RAMB36_CLKARDCLK_ENARDEN)
+                                                     -0.462     6.737    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_32
+  -------------------------------------------------------------------
+                         required time                          6.737    
+                         arrival time                          -6.892    
+  -------------------------------------------------------------------
+                         slack                                 -0.155    
+
+Slack (VIOLATED) :        -0.134ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[11]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.077ns  (logic 3.202ns (78.538%)  route 0.875ns (21.462%))
+  Logic Levels:           8  (LUT5=1 RAMB36E2=7)
+  Clock Path Skew:        0.018ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.535ns = ( 7.535 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.702ns
+    Clock Pessimism Removal (CPR):    0.185ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.435ns (routing 1.548ns, distribution 1.887ns)
+  Clock Net Delay (Destination): 3.319ns (routing 1.414ns, distribution 1.905ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.435     3.702    sagru_i/sagru_0/inst/ens_hist_U/ap_clk
+    RAMB36_X0Y29         RAMB36E2                                     r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X0Y29         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKBWRCLK_CASDOUTB[11])
+                                                      1.526     5.228 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CASDOUTB[11]
+                         net (fo=1, routed)           0.026     5.254    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0_n_108
+    RAMB36_X0Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[11]_CASDOUTB[11])
+                                                      0.247     5.501 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_1/CASDOUTB[11]
+                         net (fo=1, routed)           0.026     5.527    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_1_n_108
+    RAMB36_X0Y31         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[11]_CASDOUTB[11])
+                                                      0.247     5.774 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_2/CASDOUTB[11]
+                         net (fo=1, routed)           0.026     5.800    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_2_n_108
+    RAMB36_X0Y32         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[11]_CASDOUTB[11])
+                                                      0.247     6.047 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_3/CASDOUTB[11]
+                         net (fo=1, routed)           0.026     6.073    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_3_n_108
+    RAMB36_X0Y33         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[11]_CASDOUTB[11])
+                                                      0.247     6.320 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_4/CASDOUTB[11]
+                         net (fo=1, routed)           0.026     6.346    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_4_n_108
+    RAMB36_X0Y34         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[11]_CASDOUTB[11])
+                                                      0.247     6.593 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_5/CASDOUTB[11]
+                         net (fo=1, routed)           0.026     6.619    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_5_n_108
+    RAMB36_X0Y35         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[11]_CASDOUTB[11])
+                                                      0.247     6.866 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_6/CASDOUTB[11]
+                         net (fo=1, routed)           0.026     6.892    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_6_n_108
+    RAMB36_X0Y36         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[11]_DOUTBDOUT[11])
+                                                      0.136     7.028 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_7/DOUTBDOUT[11]
+                         net (fo=1, routed)           0.625     7.653    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_7_n_172
+    SLICE_X26Y210        LUT5 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.058     7.711 r  sagru_i/sagru_0/inst/ens_hist_U/hist_fu_1182[11]_i_1/O
+                         net (fo=1, routed)           0.068     7.779    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[89]_0[11]
+    SLICE_X26Y210        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.319     7.535    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ap_clk
+    SLICE_X26Y210        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[11]/C
+                         clock pessimism              0.185     7.720    
+                         clock uncertainty           -0.122     7.598    
+    SLICE_X26Y210        FDRE (Setup_HFF2_SLICEL_C_D)
+                                                      0.046     7.644    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[11]
+  -------------------------------------------------------------------
+                         required time                          7.644    
+                         arrival time                          -7.779    
+  -------------------------------------------------------------------
+                         slack                                 -0.134    
+
+Slack (VIOLATED) :        -0.127ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_8/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[14]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.087ns  (logic 3.324ns (81.331%)  route 0.763ns (18.669%))
+  Logic Levels:           8  (LUT5=1 RAMB36E2=7)
+  Clock Path Skew:        0.038ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.540ns = ( 7.540 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.768ns
+    Clock Pessimism Removal (CPR):    0.265ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.501ns (routing 1.548ns, distribution 1.953ns)
+  Clock Net Delay (Destination): 3.324ns (routing 1.414ns, distribution 1.910ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.501     3.768    sagru_i/sagru_0/inst/ens_hist_U/ap_clk
+    RAMB36_X0Y37         RAMB36E2                                     r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_8/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X0Y37         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKBWRCLK_CASDOUTB[14])
+                                                      1.518     5.286 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_8/CASDOUTB[14]
+                         net (fo=1, routed)           0.029     5.315    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_8_n_105
+    RAMB36_X0Y38         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[14]_CASDOUTB[14])
+                                                      0.247     5.562 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_9/CASDOUTB[14]
+                         net (fo=1, routed)           0.029     5.591    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_9_n_105
+    RAMB36_X0Y39         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[14]_CASDOUTB[14])
+                                                      0.247     5.838 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_10/CASDOUTB[14]
+                         net (fo=1, routed)           0.029     5.867    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_10_n_105
+    RAMB36_X0Y40         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[14]_CASDOUTB[14])
+                                                      0.247     6.114 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_11/CASDOUTB[14]
+                         net (fo=1, routed)           0.029     6.143    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_11_n_105
+    RAMB36_X0Y41         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[14]_CASDOUTB[14])
+                                                      0.247     6.390 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_12/CASDOUTB[14]
+                         net (fo=1, routed)           0.029     6.419    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_12_n_105
+    RAMB36_X0Y42         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[14]_CASDOUTB[14])
+                                                      0.247     6.666 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_13/CASDOUTB[14]
+                         net (fo=1, routed)           0.029     6.695    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_13_n_105
+    RAMB36_X0Y43         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[14]_CASDOUTB[14])
+                                                      0.247     6.942 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_14/CASDOUTB[14]
+                         net (fo=1, routed)           0.029     6.971    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_14_n_105
+    RAMB36_X0Y44         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[14]_DOUTBDOUT[14])
+                                                      0.136     7.107 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_15/DOUTBDOUT[14]
+                         net (fo=1, routed)           0.490     7.597    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_15_n_169
+    SLICE_X27Y208        LUT5 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.188     7.785 r  sagru_i/sagru_0/inst/ens_hist_U/hist_fu_1182[14]_i_1/O
+                         net (fo=1, routed)           0.070     7.855    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[89]_0[14]
+    SLICE_X27Y208        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.324     7.540    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ap_clk
+    SLICE_X27Y208        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[14]/C
+                         clock pessimism              0.265     7.805    
+                         clock uncertainty           -0.122     7.684    
+    SLICE_X27Y208        FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.044     7.728    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[14]
+  -------------------------------------------------------------------
+                         required time                          7.728    
+                         arrival time                          -7.855    
+  -------------------------------------------------------------------
+                         slack                                 -0.127    
+
+Slack (VIOLATED) :        -0.122ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/or_ln192_reg_29364_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/h_mem_U/ram_reg_uram_40/EN_B
+                            (rising edge-triggered cell URAM288 clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.346ns  (logic 0.630ns (18.827%)  route 2.716ns (81.173%))
+  Logic Levels:           4  (LUT4=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.224ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.131ns = ( 7.131 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.543ns
+    Clock Pessimism Removal (CPR):    0.188ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.276ns (routing 1.548ns, distribution 1.728ns)
+  Clock Net Delay (Destination): 2.915ns (routing 1.414ns, distribution 1.501ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.276     3.543    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ap_clk
+    SLICE_X30Y146        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/or_ln192_reg_29364_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X30Y146        FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.114     3.657 f  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/or_ln192_reg_29364_reg[0]/Q
+                         net (fo=3, routed)           0.184     3.841    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/mac_muladd_16s_12s_40s_41_4_1_U249/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/or_ln192_reg_29364[0]
+    SLICE_X30Y147        LUT5 (Prop_F6LUT_SLICEL_I0_O)
+                                                      0.187     4.028 f  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/mac_muladd_16s_12s_40s_41_4_1_U249/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_184_reg_33416_reg_i_19/O
+                         net (fo=174, routed)         0.211     4.239    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/mac_muladd_16s_12s_40s_41_4_1_U122/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/q0_reg[0]_2
+    SLICE_X30Y146        LUT4 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.058     4.297 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/mac_muladd_16s_12s_40s_41_4_1_U122/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_184_reg_33416_reg_i_20/O
+                         net (fo=105, routed)         0.903     5.199    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/full_n_reg_1
+    SLICE_X46Y124        LUT6 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.136     5.335 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ram_reg_uram_4_i_88/O
+                         net (fo=14, routed)          0.250     5.585    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/h_mem_we1
+    SLICE_X45Y120        LUT5 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.135     5.720 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ram_reg_uram_4_i_2/O
+                         net (fo=3, routed)           1.169     6.889    sagru_i/sagru_0/inst/h_mem_U/h_cur_12_fu_1242[0]_i_5_1
+    URAM288_X0Y12        URAM288                                      r  sagru_i/sagru_0/inst/h_mem_U/ram_reg_uram_40/EN_B
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       2.915     7.131    sagru_i/sagru_0/inst/h_mem_U/ap_clk
+    URAM288_X0Y12        URAM288                                      r  sagru_i/sagru_0/inst/h_mem_U/ram_reg_uram_40/CLK
+                         clock pessimism              0.188     7.319    
+                         clock uncertainty           -0.122     7.197    
+    URAM288_X0Y12        URAM288 (Setup_URAM_288K_INST_URAM288_CLK_EN_B)
+                                                     -0.430     6.767    sagru_i/sagru_0/inst/h_mem_U/ram_reg_uram_40
+  -------------------------------------------------------------------
+                         required time                          6.767    
+                         arrival time                          -6.889    
+  -------------------------------------------------------------------
+                         slack                                 -0.122    
+
+Slack (VIOLATED) :        -0.105ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[16]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.067ns  (logic 3.221ns (79.198%)  route 0.846ns (20.802%))
+  Logic Levels:           8  (LUT5=1 RAMB36E2=7)
+  Clock Path Skew:        0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.554ns = ( 7.554 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.702ns
+    Clock Pessimism Removal (CPR):    0.185ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.435ns (routing 1.548ns, distribution 1.887ns)
+  Clock Net Delay (Destination): 3.338ns (routing 1.414ns, distribution 1.924ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.435     3.702    sagru_i/sagru_0/inst/ens_hist_U/ap_clk
+    RAMB36_X0Y29         RAMB36E2                                     r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X0Y29         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKBWRCLK_CASDOUTB[16])
+                                                      1.513     5.215 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CASDOUTB[16]
+                         net (fo=1, routed)           0.026     5.241    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0_n_103
+    RAMB36_X0Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[16]_CASDOUTB[16])
+                                                      0.247     5.488 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_1/CASDOUTB[16]
+                         net (fo=1, routed)           0.026     5.514    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_1_n_103
+    RAMB36_X0Y31         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[16]_CASDOUTB[16])
+                                                      0.247     5.761 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_2/CASDOUTB[16]
+                         net (fo=1, routed)           0.026     5.787    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_2_n_103
+    RAMB36_X0Y32         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[16]_CASDOUTB[16])
+                                                      0.247     6.034 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_3/CASDOUTB[16]
+                         net (fo=1, routed)           0.026     6.060    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_3_n_103
+    RAMB36_X0Y33         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[16]_CASDOUTB[16])
+                                                      0.247     6.307 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_4/CASDOUTB[16]
+                         net (fo=1, routed)           0.026     6.333    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_4_n_103
+    RAMB36_X0Y34         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[16]_CASDOUTB[16])
+                                                      0.247     6.580 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_5/CASDOUTB[16]
+                         net (fo=1, routed)           0.026     6.606    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_5_n_103
+    RAMB36_X0Y35         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[16]_CASDOUTB[16])
+                                                      0.247     6.853 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_6/CASDOUTB[16]
+                         net (fo=1, routed)           0.026     6.879    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_6_n_103
+    RAMB36_X0Y36         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[16]_DOUTBDOUT[16])
+                                                      0.136     7.015 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_7/DOUTBDOUT[16]
+                         net (fo=1, routed)           0.637     7.652    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_7_n_167
+    SLICE_X25Y203        LUT5 (Prop_H5LUT_SLICEM_I4_O)
+                                                      0.090     7.742 r  sagru_i/sagru_0/inst/ens_hist_U/hist_fu_1182[16]_i_1/O
+                         net (fo=1, routed)           0.027     7.769    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[89]_0[16]
+    SLICE_X25Y203        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[16]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.338     7.554    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ap_clk
+    SLICE_X25Y203        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[16]/C
+                         clock pessimism              0.185     7.739    
+                         clock uncertainty           -0.122     7.617    
+    SLICE_X25Y203        FDRE (Setup_HFF2_SLICEM_C_D)
+                                                      0.046     7.663    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[16]
+  -------------------------------------------------------------------
+                         required time                          7.663    
+                         arrival time                          -7.769    
+  -------------------------------------------------------------------
+                         slack                                 -0.105    
+
+Slack (VIOLATED) :        -0.103ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/h_mem_U/ram_reg_uram_46/CLK
+                            (rising edge-triggered cell URAM288 clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/h_cur_14_fu_1250_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.112ns  (logic 1.928ns (61.954%)  route 1.184ns (38.046%))
+  Logic Levels:           2  (LUT6=2)
+  Clock Path Skew:        -0.913ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.061ns = ( 7.061 - 4.000 ) 
+    Source Clock Delay      (SCD):    4.174ns
+    Clock Pessimism Removal (CPR):    0.200ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.907ns (routing 1.548ns, distribution 2.359ns)
+  Clock Net Delay (Destination): 2.845ns (routing 1.414ns, distribution 1.431ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.907     4.174    sagru_i/sagru_0/inst/h_mem_U/ap_clk
+    URAM288_X0Y10        URAM288                                      r  sagru_i/sagru_0/inst/h_mem_U/ram_reg_uram_46/CLK
+  -------------------------------------------------------------------    -------------------
+    URAM288_X0Y10        URAM288 (Prop_URAM_288K_INST_URAM288_CLK_DOUT_A[33])
+                                                      1.618     5.792 r  sagru_i/sagru_0/inst/h_mem_U/ram_reg_uram_46/DOUT_A[33]
+                         net (fo=1, routed)           0.725     6.517    sagru_i/sagru_0/inst/h_mem_U/ram_reg_uram_46_n_440
+    SLICE_X44Y52         LUT6 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.083     6.600 r  sagru_i/sagru_0/inst/h_mem_U/h_cur_14_fu_1250[9]_i_4/O
+                         net (fo=1, routed)           0.389     6.989    sagru_i/sagru_0/inst/h_mem_U/h_cur_14_fu_1250[9]_i_4_n_52
+    SLICE_X44Y65         LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.227     7.216 r  sagru_i/sagru_0/inst/h_mem_U/h_cur_14_fu_1250[9]_i_1/O
+                         net (fo=1, routed)           0.070     7.286    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/h_mem_q0[177]
+    SLICE_X44Y65         FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/h_cur_14_fu_1250_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       2.845     7.061    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ap_clk
+    SLICE_X44Y65         FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/h_cur_14_fu_1250_reg[9]/C
+                         clock pessimism              0.200     7.261    
+                         clock uncertainty           -0.122     7.139    
+    SLICE_X44Y65         FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.044     7.183    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/h_cur_14_fu_1250_reg[9]
+  -------------------------------------------------------------------
+                         required time                          7.183    
+                         arrival time                          -7.286    
+  -------------------------------------------------------------------
+                         slack                                 -0.103    
+
+Slack (VIOLATED) :        -0.100ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_19/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[36]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.082ns  (logic 3.364ns (82.411%)  route 0.718ns (17.589%))
+  Logic Levels:           8  (LUT5=1 RAMB36E2=7)
+  Clock Path Skew:        0.059ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.429ns = ( 7.429 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.555ns
+    Clock Pessimism Removal (CPR):    0.185ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.288ns (routing 1.548ns, distribution 1.740ns)
+  Clock Net Delay (Destination): 3.213ns (routing 1.414ns, distribution 1.799ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.288     3.555    sagru_i/sagru_0/inst/ens_hist_U/ap_clk
+    RAMB36_X1Y35         RAMB36E2                                     r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_19/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y35         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKBWRCLK_CASDOUTB[0])
+                                                      1.654     5.209 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_19/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     5.237    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_19_n_119
+    RAMB36_X1Y36         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_CASDOUTB[0])
+                                                      0.247     5.484 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_20/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     5.512    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_20_n_119
+    RAMB36_X1Y37         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_CASDOUTB[0])
+                                                      0.247     5.759 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_21/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     5.787    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_21_n_119
+    RAMB36_X1Y38         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_CASDOUTB[0])
+                                                      0.247     6.034 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_22/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     6.062    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_22_n_119
+    RAMB36_X1Y39         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_CASDOUTB[0])
+                                                      0.247     6.309 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_23/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     6.337    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_23_n_119
+    RAMB36_X1Y40         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_CASDOUTB[0])
+                                                      0.247     6.584 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_24/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     6.612    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_24_n_119
+    RAMB36_X1Y41         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_CASDOUTB[0])
+                                                      0.247     6.859 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_25/CASDOUTB[0]
+                         net (fo=1, routed)           0.028     6.887    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_25_n_119
+    RAMB36_X1Y42         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[0]_DOUTBDOUT[0])
+                                                      0.136     7.023 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_26/DOUTBDOUT[0]
+                         net (fo=1, routed)           0.495     7.518    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_26_n_183
+    SLICE_X49Y210        LUT5 (Prop_A5LUT_SLICEL_I4_O)
+                                                      0.092     7.610 r  sagru_i/sagru_0/inst/ens_hist_U/hist_fu_1182[36]_i_1/O
+                         net (fo=1, routed)           0.027     7.637    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[89]_0[36]
+    SLICE_X49Y210        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[36]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.213     7.429    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ap_clk
+    SLICE_X49Y210        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[36]/C
+                         clock pessimism              0.185     7.614    
+                         clock uncertainty           -0.122     7.492    
+    SLICE_X49Y210        FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.044     7.536    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[36]
+  -------------------------------------------------------------------
+                         required time                          7.536    
+                         arrival time                          -7.637    
+  -------------------------------------------------------------------
+                         slack                                 -0.100    
+
+Slack (VIOLATED) :        -0.089ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.037ns  (logic 3.247ns (80.431%)  route 0.790ns (19.569%))
+  Logic Levels:           8  (LUT5=1 RAMB36E2=7)
+  Clock Path Skew:        0.023ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.540ns = ( 7.540 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.702ns
+    Clock Pessimism Removal (CPR):    0.185ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.435ns (routing 1.548ns, distribution 1.887ns)
+  Clock Net Delay (Destination): 3.324ns (routing 1.414ns, distribution 1.910ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.435     3.702    sagru_i/sagru_0/inst/ens_hist_U/ap_clk
+    RAMB36_X0Y29         RAMB36E2                                     r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X0Y29         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKBWRCLK_CASDOUTB[3])
+                                                      1.572     5.274 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CASDOUTB[3]
+                         net (fo=1, routed)           0.025     5.299    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0_n_116
+    RAMB36_X0Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[3]_CASDOUTB[3])
+                                                      0.247     5.546 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_1/CASDOUTB[3]
+                         net (fo=1, routed)           0.025     5.571    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_1_n_116
+    RAMB36_X0Y31         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[3]_CASDOUTB[3])
+                                                      0.247     5.818 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_2/CASDOUTB[3]
+                         net (fo=1, routed)           0.025     5.843    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_2_n_116
+    RAMB36_X0Y32         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[3]_CASDOUTB[3])
+                                                      0.247     6.090 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_3/CASDOUTB[3]
+                         net (fo=1, routed)           0.025     6.115    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_3_n_116
+    RAMB36_X0Y33         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[3]_CASDOUTB[3])
+                                                      0.247     6.362 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_4/CASDOUTB[3]
+                         net (fo=1, routed)           0.025     6.387    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_4_n_116
+    RAMB36_X0Y34         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[3]_CASDOUTB[3])
+                                                      0.247     6.634 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_5/CASDOUTB[3]
+                         net (fo=1, routed)           0.025     6.659    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_5_n_116
+    RAMB36_X0Y35         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[3]_CASDOUTB[3])
+                                                      0.247     6.906 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_6/CASDOUTB[3]
+                         net (fo=1, routed)           0.025     6.931    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_6_n_116
+    RAMB36_X0Y36         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[3]_DOUTBDOUT[3])
+                                                      0.136     7.067 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_7/DOUTBDOUT[3]
+                         net (fo=1, routed)           0.551     7.618    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_7_n_180
+    SLICE_X27Y208        LUT5 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.057     7.675 r  sagru_i/sagru_0/inst/ens_hist_U/hist_fu_1182[3]_i_1/O
+                         net (fo=1, routed)           0.064     7.739    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[89]_0[3]
+    SLICE_X27Y208        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.324     7.540    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ap_clk
+    SLICE_X27Y208        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[3]/C
+                         clock pessimism              0.185     7.725    
+                         clock uncertainty           -0.122     7.603    
+    SLICE_X27Y208        FDRE (Setup_GFF2_SLICEL_C_D)
+                                                      0.046     7.649    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[3]
+  -------------------------------------------------------------------
+                         required time                          7.649    
+                         arrival time                          -7.739    
+  -------------------------------------------------------------------
+                         slack                                 -0.089    
+
+Slack (VIOLATED) :        -0.087ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.031ns  (logic 3.231ns (80.154%)  route 0.800ns (19.846%))
+  Logic Levels:           8  (LUT5=1 RAMB36E2=7)
+  Clock Path Skew:        0.019ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.536ns = ( 7.536 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.702ns
+    Clock Pessimism Removal (CPR):    0.185ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.435ns (routing 1.548ns, distribution 1.887ns)
+  Clock Net Delay (Destination): 3.320ns (routing 1.414ns, distribution 1.906ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.435     3.702    sagru_i/sagru_0/inst/ens_hist_U/ap_clk
+    RAMB36_X0Y29         RAMB36E2                                     r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X0Y29         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKBWRCLK_CASDOUTB[7])
+                                                      1.555     5.257 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0/CASDOUTB[7]
+                         net (fo=1, routed)           0.028     5.285    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_0_n_112
+    RAMB36_X0Y30         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[7]_CASDOUTB[7])
+                                                      0.247     5.532 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_1/CASDOUTB[7]
+                         net (fo=1, routed)           0.028     5.560    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_1_n_112
+    RAMB36_X0Y31         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[7]_CASDOUTB[7])
+                                                      0.247     5.807 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_2/CASDOUTB[7]
+                         net (fo=1, routed)           0.028     5.835    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_2_n_112
+    RAMB36_X0Y32         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[7]_CASDOUTB[7])
+                                                      0.247     6.082 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_3/CASDOUTB[7]
+                         net (fo=1, routed)           0.028     6.110    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_3_n_112
+    RAMB36_X0Y33         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[7]_CASDOUTB[7])
+                                                      0.247     6.357 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_4/CASDOUTB[7]
+                         net (fo=1, routed)           0.028     6.385    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_4_n_112
+    RAMB36_X0Y34         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[7]_CASDOUTB[7])
+                                                      0.247     6.632 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_5/CASDOUTB[7]
+                         net (fo=1, routed)           0.028     6.660    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_5_n_112
+    RAMB36_X0Y35         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[7]_CASDOUTB[7])
+                                                      0.247     6.907 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_6/CASDOUTB[7]
+                         net (fo=1, routed)           0.028     6.935    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_6_n_112
+    RAMB36_X0Y36         RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINB[7]_DOUTBDOUT[7])
+                                                      0.136     7.071 r  sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_7/DOUTBDOUT[7]
+                         net (fo=1, routed)           0.536     7.607    sagru_i/sagru_0/inst/ens_hist_U/ram_reg_bram_7_n_176
+    SLICE_X27Y206        LUT5 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.058     7.665 r  sagru_i/sagru_0/inst/ens_hist_U/hist_fu_1182[7]_i_1/O
+                         net (fo=1, routed)           0.068     7.733    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[89]_0[7]
+    SLICE_X27Y206        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X2Y2 (CLOCK_ROOT)    net (fo=53198, routed)       3.320     7.536    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/ap_clk
+    SLICE_X27Y206        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[7]/C
+                         clock pessimism              0.185     7.721    
+                         clock uncertainty           -0.122     7.599    
+    SLICE_X27Y206        FDRE (Setup_HFF2_SLICEL_C_D)
+                                                      0.046     7.645    sagru_i/sagru_0/inst/grp_sg_frame_fu_1644/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_742/hist_fu_1182_reg[7]
+  -------------------------------------------------------------------
+                         required time                          7.645    
+                         arrival time                          -7.733    
+  -------------------------------------------------------------------
+                         slack                                 -0.087    
+
+
+
+

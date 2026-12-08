@@ -1,0 +1,632 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date              : Mon Nov 30 21:48:37 2026
+| Host              : (redacted)
+| Command           : report_timing -setup -max_paths 10 -nworst 1 -file C:/Users/areeb/sagru-work/build/vivado_g3c/critical_paths.rpt
+| Design            : sagru_wrapper
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.31 12-08-2025
+| Design State      : Physopt postRoute
+| Temperature Grade : C
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.124ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[13]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.104ns  (logic 0.195ns (6.282%)  route 2.909ns (93.718%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.123ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.974ns = ( 6.974 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.295ns
+    Clock Pessimism Removal (CPR):    0.197ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.028ns (routing 1.681ns, distribution 1.347ns)
+  Clock Net Delay (Destination): 2.758ns (routing 1.538ns, distribution 1.220ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       3.028     3.295    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ap_clk
+    SLICE_X32Y117        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y117        FDRE (Prop_DFF2_SLICEM_C_Q)
+                                                      0.115     3.410 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/Q
+                         net (fo=43, routed)          1.853     5.262    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg[11]
+    SLICE_X20Y28         LUT3 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.080     5.342 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/p_reg_reg_i_2__149/O
+                         net (fo=33, routed)          1.056     6.399    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/A[13]
+    DSP48E2_X7Y1         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       2.758     6.974    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/CLK
+    DSP48E2_X7Y1         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.197     7.171    
+                         clock uncertainty           -0.122     7.049    
+    DSP48E2_X7Y1         DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[13])
+                                                     -0.526     6.523    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          6.523    
+                         arrival time                          -6.399    
+  -------------------------------------------------------------------
+                         slack                                  0.124    
+
+Slack (MET) :             0.129ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[21]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.118ns  (logic 0.195ns (6.255%)  route 2.923ns (93.745%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.123ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.974ns = ( 6.974 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.295ns
+    Clock Pessimism Removal (CPR):    0.197ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.028ns (routing 1.681ns, distribution 1.347ns)
+  Clock Net Delay (Destination): 2.758ns (routing 1.538ns, distribution 1.220ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       3.028     3.295    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ap_clk
+    SLICE_X32Y117        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y117        FDRE (Prop_DFF2_SLICEM_C_Q)
+                                                      0.115     3.410 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/Q
+                         net (fo=43, routed)          1.853     5.262    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg[11]
+    SLICE_X20Y28         LUT3 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.080     5.342 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/p_reg_reg_i_2__149/O
+                         net (fo=33, routed)          1.070     6.412    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/A[21]
+    DSP48E2_X7Y1         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[21]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       2.758     6.974    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/CLK
+    DSP48E2_X7Y1         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.197     7.171    
+                         clock uncertainty           -0.122     7.049    
+    DSP48E2_X7Y1         DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[21])
+                                                     -0.508     6.541    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          6.541    
+                         arrival time                          -6.412    
+  -------------------------------------------------------------------
+                         slack                                  0.129    
+
+Slack (MET) :             0.133ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_16s_12s_40s_41_4_1_U443/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_reg_reg/DSP_C_DATA_INST/C[42]
+                            (rising edge-triggered cell DSP_C_DATA clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.069ns  (logic 0.949ns (30.926%)  route 2.120ns (69.074%))
+  Logic Levels:           6  (CARRY8=5 LUT5=1)
+  Clock Path Skew:        -0.317ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.948ns = ( 6.948 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.507ns
+    Clock Pessimism Removal (CPR):    0.242ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.240ns (routing 1.681ns, distribution 1.559ns)
+  Clock Net Delay (Destination): 2.732ns (routing 1.538ns, distribution 1.194ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       3.240     3.507    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/CLK
+    DSP48E2_X4Y4         DSP_OUTPUT                                   r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X4Y4         DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[6])
+                                                      0.275     3.782 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_OUTPUT_INST/P[6]
+                         net (fo=3, routed)           1.253     5.035    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg_n_152
+    SLICE_X26Y45         LUT5 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.137     5.172 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg_i_78__4/O
+                         net (fo=1, routed)           0.012     5.184    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg_i_78__4_n_53
+    SLICE_X26Y45         CARRY8 (Prop_CARRY8_SLICEL_S[6]_CO[7])
+                                                      0.171     5.355 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg_i_5__19/CO[7]
+                         net (fo=1, routed)           0.030     5.385    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg_i_5__19_n_53
+    SLICE_X26Y46         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     5.450 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg_i_4__19/CO[7]
+                         net (fo=1, routed)           0.030     5.480    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg_i_4__19_n_53
+    SLICE_X26Y47         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     5.545 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg_i_3__19__0/CO[7]
+                         net (fo=1, routed)           0.030     5.575    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg_i_3__19__0_n_53
+    SLICE_X26Y48         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     5.640 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg_i_2__4__0/CO[7]
+                         net (fo=1, routed)           0.030     5.670    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg_i_2__4__0_n_53
+    SLICE_X26Y49         CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.171     5.841 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U395/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg_i_1__4__0/O[7]
+                         net (fo=9, routed)           0.735     6.576    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_16s_12s_40s_41_4_1_U443/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_reg_reg/C[42]
+    DSP48E2_X11Y19       DSP_C_DATA                                   r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_16s_12s_40s_41_4_1_U443/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_reg_reg/DSP_C_DATA_INST/C[42]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       2.732     6.948    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_16s_12s_40s_41_4_1_U443/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_reg_reg/CLK
+    DSP48E2_X11Y19       DSP_C_DATA                                   r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_16s_12s_40s_41_4_1_U443/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_reg_reg/DSP_C_DATA_INST/CLK
+                         clock pessimism              0.242     7.190    
+                         clock uncertainty           -0.122     7.069    
+    DSP48E2_X11Y19       DSP_C_DATA (Setup_DSP_C_DATA_DSP48E2_CLK_C[42])
+                                                     -0.360     6.709    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_16s_12s_40s_41_4_1_U443/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_reg_reg/DSP_C_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          6.709    
+                         arrival time                          -6.576    
+  -------------------------------------------------------------------
+                         slack                                  0.133    
+
+Slack (MET) :             0.139ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[15]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.090ns  (logic 0.195ns (6.312%)  route 2.895ns (93.688%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.123ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.974ns = ( 6.974 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.295ns
+    Clock Pessimism Removal (CPR):    0.197ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.028ns (routing 1.681ns, distribution 1.347ns)
+  Clock Net Delay (Destination): 2.758ns (routing 1.538ns, distribution 1.220ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       3.028     3.295    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ap_clk
+    SLICE_X32Y117        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y117        FDRE (Prop_DFF2_SLICEM_C_Q)
+                                                      0.115     3.410 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/Q
+                         net (fo=43, routed)          1.853     5.262    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg[11]
+    SLICE_X20Y28         LUT3 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.080     5.342 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/p_reg_reg_i_2__149/O
+                         net (fo=33, routed)          1.042     6.384    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/A[15]
+    DSP48E2_X7Y1         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       2.758     6.974    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/CLK
+    DSP48E2_X7Y1         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.197     7.171    
+                         clock uncertainty           -0.122     7.049    
+    DSP48E2_X7Y1         DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[15])
+                                                     -0.526     6.523    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          6.523    
+                         arrival time                          -6.384    
+  -------------------------------------------------------------------
+                         slack                                  0.139    
+
+Slack (MET) :             0.141ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[29]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.091ns  (logic 0.195ns (6.308%)  route 2.896ns (93.692%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.123ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.974ns = ( 6.974 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.295ns
+    Clock Pessimism Removal (CPR):    0.197ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.028ns (routing 1.681ns, distribution 1.347ns)
+  Clock Net Delay (Destination): 2.758ns (routing 1.538ns, distribution 1.220ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       3.028     3.295    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ap_clk
+    SLICE_X32Y117        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y117        FDRE (Prop_DFF2_SLICEM_C_Q)
+                                                      0.115     3.410 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/Q
+                         net (fo=43, routed)          1.853     5.262    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg[11]
+    SLICE_X20Y28         LUT3 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.080     5.342 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/p_reg_reg_i_2__149/O
+                         net (fo=33, routed)          1.043     6.386    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/A[29]
+    DSP48E2_X7Y1         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[29]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       2.758     6.974    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/CLK
+    DSP48E2_X7Y1         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.197     7.171    
+                         clock uncertainty           -0.122     7.049    
+    DSP48E2_X7Y1         DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[29])
+                                                     -0.522     6.527    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          6.527    
+                         arrival time                          -6.386    
+  -------------------------------------------------------------------
+                         slack                                  0.141    
+
+Slack (MET) :             0.143ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/ys_U/full_n_reg/C
+                            (rising edge-triggered cell FDSE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_26_4_1_U247/sagru_top_mac_muladd_12s_12s_26s_26_4_1_DSP48_0_U/p_reg_reg/DSP_OUTPUT_INST/CEP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.169ns  (logic 0.519ns (16.379%)  route 2.650ns (83.621%))
+  Logic Levels:           3  (BUFGCE=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.172ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.943ns = ( 6.943 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.312ns
+    Clock Pessimism Removal (CPR):    0.197ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.045ns (routing 1.681ns, distribution 1.364ns)
+  Clock Net Delay (Destination): 2.727ns (routing 1.538ns, distribution 1.189ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       3.045     3.312    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/ys_U/ap_clk
+    SLICE_X26Y113        FDSE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/ys_U/full_n_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X26Y113        FDSE (Prop_DFF_SLICEL_C_Q)
+                                                      0.114     3.426 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/ys_U/full_n_reg/Q
+                         net (fo=5, routed)           0.133     3.559    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/SG_LUT_TANH_U/ys_full_n
+    SLICE_X26Y111        LUT6 (Prop_E6LUT_SLICEL_I3_O)
+                                                      0.223     3.782 f  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/SG_LUT_TANH_U/p_16_reg_41848_reg_i_17/O
+                         net (fo=6, routed)           0.256     4.038    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ama_submuladd_12s_11s_11ns_22s_24_4_1_U472/sagru_top_ama_submuladd_12s_11s_11ns_22s_24_4_1_DSP48_0_U/ap_block_pp0_stage0_11001_grp1
+    SLICE_X26Y102        LUT5 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.138     4.176 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ama_submuladd_12s_11s_11ns_22s_24_4_1_U472/sagru_top_ama_submuladd_12s_11s_11ns_22s_24_4_1_DSP48_0_U/p_16_reg_41848_reg_i_1_lopt_replica/O
+                         net (fo=1, routed)           0.639     4.815    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ama_submuladd_12s_11s_11ns_22s_24_4_1_U472/sagru_top_ama_submuladd_12s_11s_11ns_22s_24_4_1_DSP48_0_U/O_replN
+    BUFGCE_X0Y24         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     4.859 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ama_submuladd_12s_11s_11ns_22s_24_4_1_U472/sagru_top_ama_submuladd_12s_11s_11ns_22s_24_4_1_DSP48_0_U/CEP_BUFG_inst/O
+                         net (fo=30825, routed)       1.622     6.480    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_26_4_1_U247/sagru_top_mac_muladd_12s_12s_26s_26_4_1_DSP48_0_U/p_reg_reg/CEP
+    DSP48E2_X9Y2         DSP_OUTPUT                                   r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_26_4_1_U247/sagru_top_mac_muladd_12s_12s_26s_26_4_1_DSP48_0_U/p_reg_reg/DSP_OUTPUT_INST/CEP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       2.727     6.943    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_26_4_1_U247/sagru_top_mac_muladd_12s_12s_26s_26_4_1_DSP48_0_U/p_reg_reg/CLK
+    DSP48E2_X9Y2         DSP_OUTPUT                                   r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_26_4_1_U247/sagru_top_mac_muladd_12s_12s_26s_26_4_1_DSP48_0_U/p_reg_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.197     7.140    
+                         clock uncertainty           -0.122     7.018    
+    DSP48E2_X9Y2         DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_CEP)
+                                                     -0.395     6.623    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_26_4_1_U247/sagru_top_mac_muladd_12s_12s_26s_26_4_1_DSP48_0_U/p_reg_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          6.623    
+                         arrival time                          -6.480    
+  -------------------------------------------------------------------
+                         slack                                  0.143    
+
+Slack (MET) :             0.143ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[22]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.126ns  (logic 0.195ns (6.239%)  route 2.931ns (93.761%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.123ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.974ns = ( 6.974 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.295ns
+    Clock Pessimism Removal (CPR):    0.197ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.028ns (routing 1.681ns, distribution 1.347ns)
+  Clock Net Delay (Destination): 2.758ns (routing 1.538ns, distribution 1.220ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       3.028     3.295    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ap_clk
+    SLICE_X32Y117        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y117        FDRE (Prop_DFF2_SLICEM_C_Q)
+                                                      0.115     3.410 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/Q
+                         net (fo=43, routed)          1.853     5.262    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg[11]
+    SLICE_X20Y28         LUT3 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.080     5.342 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/p_reg_reg_i_2__149/O
+                         net (fo=33, routed)          1.078     6.420    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/A[22]
+    DSP48E2_X7Y1         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[22]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       2.758     6.974    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/CLK
+    DSP48E2_X7Y1         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.197     7.171    
+                         clock uncertainty           -0.122     7.049    
+    DSP48E2_X7Y1         DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[22])
+                                                     -0.486     6.563    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          6.563    
+                         arrival time                          -6.420    
+  -------------------------------------------------------------------
+                         slack                                  0.143    
+
+Slack (MET) :             0.145ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/ys_U/full_n_reg/C
+                            (rising edge-triggered cell FDSE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_26_4_1_U239/sagru_top_mac_muladd_12s_12s_26s_26_4_1_DSP48_0_U/p_reg_reg/DSP_OUTPUT_INST/CEP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.169ns  (logic 0.519ns (16.379%)  route 2.650ns (83.621%))
+  Logic Levels:           3  (BUFGCE=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.169ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.945ns = ( 6.945 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.312ns
+    Clock Pessimism Removal (CPR):    0.197ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.045ns (routing 1.681ns, distribution 1.364ns)
+  Clock Net Delay (Destination): 2.729ns (routing 1.538ns, distribution 1.191ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       3.045     3.312    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/ys_U/ap_clk
+    SLICE_X26Y113        FDSE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/ys_U/full_n_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X26Y113        FDSE (Prop_DFF_SLICEL_C_Q)
+                                                      0.114     3.426 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/ys_U/full_n_reg/Q
+                         net (fo=5, routed)           0.133     3.559    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/SG_LUT_TANH_U/ys_full_n
+    SLICE_X26Y111        LUT6 (Prop_E6LUT_SLICEL_I3_O)
+                                                      0.223     3.782 f  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/SG_LUT_TANH_U/p_16_reg_41848_reg_i_17/O
+                         net (fo=6, routed)           0.256     4.038    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ama_submuladd_12s_11s_11ns_22s_24_4_1_U472/sagru_top_ama_submuladd_12s_11s_11ns_22s_24_4_1_DSP48_0_U/ap_block_pp0_stage0_11001_grp1
+    SLICE_X26Y102        LUT5 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.138     4.176 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ama_submuladd_12s_11s_11ns_22s_24_4_1_U472/sagru_top_ama_submuladd_12s_11s_11ns_22s_24_4_1_DSP48_0_U/p_16_reg_41848_reg_i_1_lopt_replica/O
+                         net (fo=1, routed)           0.639     4.815    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ama_submuladd_12s_11s_11ns_22s_24_4_1_U472/sagru_top_ama_submuladd_12s_11s_11ns_22s_24_4_1_DSP48_0_U/O_replN
+    BUFGCE_X0Y24         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     4.859 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ama_submuladd_12s_11s_11ns_22s_24_4_1_U472/sagru_top_ama_submuladd_12s_11s_11ns_22s_24_4_1_DSP48_0_U/CEP_BUFG_inst/O
+                         net (fo=30825, routed)       1.622     6.480    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_26_4_1_U239/sagru_top_mac_muladd_12s_12s_26s_26_4_1_DSP48_0_U/p_reg_reg/CEP
+    DSP48E2_X11Y22       DSP_OUTPUT                                   r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_26_4_1_U239/sagru_top_mac_muladd_12s_12s_26s_26_4_1_DSP48_0_U/p_reg_reg/DSP_OUTPUT_INST/CEP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       2.729     6.945    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_26_4_1_U239/sagru_top_mac_muladd_12s_12s_26s_26_4_1_DSP48_0_U/p_reg_reg/CLK
+    DSP48E2_X11Y22       DSP_OUTPUT                                   r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_26_4_1_U239/sagru_top_mac_muladd_12s_12s_26s_26_4_1_DSP48_0_U/p_reg_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.197     7.142    
+                         clock uncertainty           -0.122     7.020    
+    DSP48E2_X11Y22       DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_CEP)
+                                                     -0.395     6.625    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_26_4_1_U239/sagru_top_mac_muladd_12s_12s_26s_26_4_1_DSP48_0_U/p_reg_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          6.625    
+                         arrival time                          -6.480    
+  -------------------------------------------------------------------
+                         slack                                  0.145    
+
+Slack (MET) :             0.146ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[23]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.067ns  (logic 0.195ns (6.357%)  route 2.872ns (93.643%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.123ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.974ns = ( 6.974 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.295ns
+    Clock Pessimism Removal (CPR):    0.197ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.028ns (routing 1.681ns, distribution 1.347ns)
+  Clock Net Delay (Destination): 2.758ns (routing 1.538ns, distribution 1.220ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       3.028     3.295    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ap_clk
+    SLICE_X32Y117        FDRE                                         r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y117        FDRE (Prop_DFF2_SLICEM_C_Q)
+                                                      0.115     3.410 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg_reg[11]__0/Q
+                         net (fo=43, routed)          1.853     5.262    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/h_cur_47_reg_41780_pp0_iter9_reg[11]
+    SLICE_X20Y28         LUT3 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.080     5.342 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/p_reg_reg_i_2__149/O
+                         net (fo=33, routed)          1.020     6.362    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/A[23]
+    DSP48E2_X7Y1         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[23]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       2.758     6.974    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/CLK
+    DSP48E2_X7Y1         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.197     7.171    
+                         clock uncertainty           -0.122     7.049    
+    DSP48E2_X7Y1         DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[23])
+                                                     -0.541     6.508    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_12s_12s_26s_27_4_1_U377/sagru_top_mac_muladd_12s_12s_26s_27_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          6.508    
+                         arrival time                          -6.362    
+  -------------------------------------------------------------------
+                         slack                                  0.146    
+
+Slack (MET) :             0.147ns  (required time - arrival time)
+  Source:                 sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/sext_ln98_reg_40972_pp0_iter10_reg_reg[7]_srl7/CLK
+                            (rising edge-triggered cell SRL16E clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_16s_12s_40s_41_4_1_U423/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[7]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clk_pl_0  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (clk_pl_0 rise@4.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.099ns  (logic 0.544ns (17.554%)  route 2.555ns (82.446%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.135ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.962ns = ( 6.962 - 4.000 ) 
+    Source Clock Delay      (SCD):    3.294ns
+    Clock Pessimism Removal (CPR):    0.197ns
+  Clock Uncertainty:      0.122ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.233ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.027ns (routing 1.681ns, distribution 1.346ns)
+  Clock Net Delay (Destination): 2.746ns (routing 1.538ns, distribution 1.208ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       3.027     3.294    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/ap_clk
+    SLICE_X29Y98         SRL16E                                       r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/sext_ln98_reg_40972_pp0_iter10_reg_reg[7]_srl7/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y98         SRL16E (Prop_H6LUT_SLICEM_CLK_Q)
+                                                      0.544     3.838 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/sext_ln98_reg_40972_pp0_iter10_reg_reg[7]_srl7/Q
+                         net (fo=32, routed)          2.555     6.393    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_16s_12s_40s_41_4_1_U423/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_reg_reg/A[7]
+    DSP48E2_X7Y0         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_16s_12s_40s_41_4_1_U423/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/A[7]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      4.000     4.000 r  
+    PS8_X0Y0             PS8                          0.000     4.000 r  sagru_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     4.181    sagru_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y90        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     4.216 r  sagru_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=74445, routed)       2.746     6.962    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_16s_12s_40s_41_4_1_U423/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_reg_reg/CLK
+    DSP48E2_X7Y0         DSP_A_B_DATA                                 r  sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_16s_12s_40s_41_4_1_U423/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.197     7.159    
+                         clock uncertainty           -0.122     7.037    
+    DSP48E2_X7Y0         DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[7])
+                                                     -0.497     6.540    sagru_i/sagru_0/inst/grp_sg_frame_fu_1733/run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_U0/grp_run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC_fu_1152/mac_muladd_16s_12s_40s_41_4_1_U423/sagru_top_mac_muladd_16s_12s_40s_41_4_1_DSP48_0_U/p_reg_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          6.540    
+                         arrival time                          -6.393    
+  -------------------------------------------------------------------
+                         slack                                  0.147    
+
+
+
+

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fg" viewBox="0 0 540 372" width="540" height="372" role="img" aria-label="Paced power against end-to-end latency: slowing a fixed clock trades latency for power, while raising the clock per frame reaches the lowest power at the lowest latency."><style>
+.fg text{font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:12.5px;fill:#10151c}
+.fg .t2{fill:#4a5360}
+.fg .tm{fill:#76808d;font-size:11.5px}
+.fg .tb{font-weight:600}
+.fg .tn{font-variant-numeric:tabular-nums}
+.fg .mono{font-family:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;font-size:11.5px;fill:#4a5360}
+.fg .tw{fill:#ffffff;font-weight:600;font-size:12px}
+.fg .lbl{paint-order:stroke;stroke:#fdfdfe;stroke-width:5px;stroke-linejoin:round}
+.fg .box{fill:#eef2f6;stroke:#b4bec9;stroke-width:1}
+.fg .boxhl{fill:#e4eefb;stroke:#2a78d6;stroke-width:1.25}
+.fg .boxo{fill:#fdeee6;stroke:#eb6834;stroke-width:1.25}
+.fg .boxa{fill:#e2f5ee;stroke:#1baf7a;stroke-width:1.25}
+.fg .lane{fill:#f6f8fa;stroke:#e3e7ec;stroke-width:1}
+.fg .cell{fill:#2a78d6}
+.fg .cell0{fill:none;stroke:#b4bec9;stroke-width:1}
+.fg .cellb{fill:#9aa4b0}
+.fg .ln{fill:none;stroke:#4a5360;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.fg .lnthin{fill:none;stroke:#76808d;stroke-width:1}
+.fg .ah{fill:#4a5360}
+.fg .grid{stroke:#e3e7ec;stroke-width:1;fill:none}
+.fg .axis{stroke:#c2c9d2;stroke-width:1;fill:none}
+.fg .in{fill:none;stroke:#4a5360;stroke-width:1.5;stroke-linejoin:round}
+.fg .gt{fill:none;stroke:#9aa4b0;stroke-width:1.5;stroke-linejoin:round}
+.fg .gtw{fill:#9aa4b0;opacity:.22;stroke:none}
+.fg .spk{stroke:#10151c;stroke-width:1.5}
+.fg .l1{fill:none;stroke:#2a78d6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2{fill:none;stroke:#eb6834;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .w1{fill:#2a78d6;opacity:.12;stroke:none}
+.fg .f1{fill:#2a78d6}
+.fg .f2{fill:#eb6834}
+.fg .f3{fill:#1baf7a}
+.fg .fn{fill:#9aa4b0}
+.fg .ring{stroke:#fdfdfe;stroke-width:2}
+.fg .bud{stroke:#10151c;stroke-width:1.25;fill:none}
+.fg .dim{stroke:#10151c;stroke-width:1;fill:none}
+.fg .idle{fill:none;stroke:#c2c9d2;stroke-width:1}
+.fg .fab{fill:#f6f8fa;stroke:#b4bec9;stroke-width:1}
+.fg .s1t{fill:#2a78d6;opacity:.34}
+.fg .s2t{fill:#eb6834;opacity:.36}
+.fg .site0{fill:none;stroke:#c2c9d2;stroke-width:.6}
+.fg .chain{fill:none;stroke:#10151c;stroke-width:1}
+.fg .dash{fill:none;stroke:#4a5360;stroke-width:1;stroke-dasharray:4 3}
+.fg .zoom{fill:none;stroke:#10151c;stroke-width:1.25}
+.fg .zl{fill:none;stroke:#76808d;stroke-width:.8}
+.fg .l1t{fill:none;stroke:#2a78d6;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2t{fill:none;stroke:#eb6834;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .ah1{fill:#2a78d6}
+.fg .ah2{fill:#eb6834}
+.fg .big{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.fg .hd{font-size:14px;font-weight:600}
+.fg .fifo{fill:#fdfdfe;stroke:#1baf7a;stroke-width:1.25}
+</style><rect width="100%" height="100%" fill="#fdfdfe"/><defs><marker id="hw_power_latency-ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto"><path d="M0,0.5 L9,4 L0,7.5 Z" class="ah"/></marker></defs><circle cx="30" cy="20" r="4.5" class="f1"/>
+<text x="42.0" y="24.0" class="t2">clock fixed</text>
+<circle cx="136" cy="20" r="4.5" class="f2"/>
+<text x="148.0" y="24.0" class="t2">250 MHz only around each frame, 10 MHz otherwise</text>
+<line x1="60.0" y1="300.0" x2="510.0" y2="300.0" class="grid"/>
+<text x="52.0" y="304.0" class="tm tn" text-anchor="end">3.2</text>
+<line x1="60.0" y1="267.1" x2="510.0" y2="267.1" class="grid"/>
+<line x1="60.0" y1="234.3" x2="510.0" y2="234.3" class="grid"/>
+<text x="52.0" y="238.3" class="tm tn" text-anchor="end">3.4</text>
+<line x1="60.0" y1="201.4" x2="510.0" y2="201.4" class="grid"/>
+<line x1="60.0" y1="168.6" x2="510.0" y2="168.6" class="grid"/>
+<text x="52.0" y="172.6" class="tm tn" text-anchor="end">3.6</text>
+<line x1="60.0" y1="135.7" x2="510.0" y2="135.7" class="grid"/>
+<line x1="60.0" y1="102.9" x2="510.0" y2="102.9" class="grid"/>
+<text x="52.0" y="106.9" class="tm tn" text-anchor="end">3.8</text>
+<line x1="60.0" y1="70.0" x2="510.0" y2="70.0" class="grid"/>
+<line x1="89.5" y1="300.0" x2="89.5" y2="305.0" class="axis"/>
+<text x="89.5" y="320.0" class="tm tn" text-anchor="middle">0.5</text>
+<line x1="181.2" y1="300.0" x2="181.2" y2="305.0" class="axis"/>
+<text x="181.2" y="320.0" class="tm tn" text-anchor="middle">1</text>
+<line x1="272.9" y1="300.0" x2="272.9" y2="305.0" class="axis"/>
+<text x="272.9" y="320.0" class="tm tn" text-anchor="middle">2</text>
+<line x1="394.2" y1="300.0" x2="394.2" y2="305.0" class="axis"/>
+<text x="394.2" y="320.0" class="tm tn" text-anchor="middle">5</text>
+<line x1="485.9" y1="300.0" x2="485.9" y2="305.0" class="axis"/>
+<text x="485.9" y="320.0" class="tm tn" text-anchor="middle">10</text>
+<text x="60.0" y="58.0" class="tm">paced power of the module (W)</text>
+<text x="285.0" y="342.0" class="tm" text-anchor="middle">end-to-end latency, 99th percentile (ms, log scale)</text>
+<path d="M191.4,146.2 L257.5,198.1 L300.3,225.4 L387.7,248.1 L477.0,260.9" class="lnthin"/>
+<circle cx="191.4" cy="146.2" r="5" class="f1 ring" data-tip="4-column kernel, fixed 250 MHz: 1.08 ms, 3.668 W"/>
+<text x="200.4" y="139.2" class="tm tn">250 MHz</text>
+<circle cx="257.5" cy="198.1" r="5" class="f1 ring" data-tip="4-column kernel, fixed 143 MHz: 1.78 ms, 3.510 W"/>
+<text x="266.5" y="191.1" class="tm tn">143</text>
+<circle cx="300.3" cy="225.4" r="5" class="f1 ring" data-tip="4-column kernel, fixed 100 MHz: 2.46 ms, 3.427 W"/>
+<text x="309.3" y="218.4" class="tm tn">100</text>
+<circle cx="387.7" cy="248.1" r="5" class="f1 ring" data-tip="4-column kernel, fixed 50 MHz: 4.76 ms, 3.358 W"/>
+<text x="396.7" y="241.1" class="tm tn">50</text>
+<circle cx="477.0" cy="260.9" r="5" class="f1 ring" data-tip="4-column kernel, fixed 25 MHz: 9.35 ms, 3.319 W"/>
+<text x="486.0" y="253.9" class="tm tn">25 MHz</text>
+<text x="330.0" y="165.0" class="t2">4-column kernel,</text>
+<text x="330.0" y="180.0" class="t2">slower fixed clocks</text>
+<circle cx="118.8" cy="109.1" r="5" class="f1 ring" data-tip="8-column kernel, fixed 250 MHz: 0.62 ms, 3.781 W"/>
+<text x="128.8" y="113.1" class="t2">8-column kernel, 250 MHz</text>
+<circle cx="195.4" cy="268.1" r="5" class="f2 ring" data-tip="4-column kernel, clock raised per frame: 1.11 ms, 3.297 W"/>
+<circle cx="118.0" cy="270.1" r="5" class="f2 ring" data-tip="8-column kernel, clock raised per frame: 0.62 ms, 3.291 W"/>
+<text x="205.4" y="272.1" class="t2 lbl">4-column kernel</text>
+<text x="64.0" y="293.1" class="tb lbl">8-column kernel: 0.62 ms, 3.29 W</text></svg>

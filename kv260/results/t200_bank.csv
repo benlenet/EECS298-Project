@@ -1,0 +1,37 @@
+level,sigma_ms,cat,vs,n,r_200bank,r_other,diff,lo,hi
+native,50,GCaMP8s,team: GRU H16 (their recipe) (267 ms),38,0.7063,0.7233,-0.002,-0.0154,0.0036
+native,50,GCaMP8s,team: GRU H16 (their recipe) (100 ms),38,0.7063,0.7604,-0.0365,-0.052,-0.0201
+native,50,GCaMP8s,"ours: GCaMP8 bank, 50 ms target (267 ms)",39,0.7063,0.9137,-0.1934,-0.2131,-0.1742
+native,50,XCaMP-Gf,team: GRU H16 (their recipe) (267 ms),8,0.7319,0.6957,0.0294,0.0103,0.0468
+native,50,XCaMP-Gf,team: GRU H16 (their recipe) (100 ms),8,0.7319,0.7592,-0.0298,-0.0458,0.0033
+native,50,XCaMP-Gf,"ours: GCaMP8 bank, 50 ms target (267 ms)",8,0.7319,0.9282,-0.1991,-0.22,-0.1479
+native,200,GCaMP8s,team: GRU H16 (their recipe) (267 ms),38,0.9413,0.941,0.003,-0.0028,0.0085
+native,200,GCaMP8s,team: GRU H16 (their recipe) (100 ms),38,0.9413,0.8603,0.0827,0.071,0.0898
+native,200,GCaMP8s,"ours: GCaMP8 bank, 50 ms target (267 ms)",39,0.9413,0.8393,0.1037,0.0948,0.1091
+native,200,XCaMP-Gf,team: GRU H16 (their recipe) (267 ms),8,0.9213,0.9279,0.0,-0.0305,0.0169
+native,200,XCaMP-Gf,team: GRU H16 (their recipe) (100 ms),8,0.9213,0.8237,0.0693,0.0592,0.1128
+native,200,XCaMP-Gf,"ours: GCaMP8 bank, 50 ms target (267 ms)",8,0.9213,0.7475,0.1697,0.1528,0.1914
+nu4,50,GCaMP8s,team: GRU H16 (their recipe) (267 ms),38,0.6982,0.6633,0.0337,0.0301,0.0416
+nu4,50,GCaMP8s,team: GRU H16 (their recipe) (100 ms),38,0.6982,0.6899,0.0247,0.0104,0.0338
+nu4,50,GCaMP8s,"ours: GCaMP8 bank, 50 ms target (267 ms)",38,0.6982,0.8882,-0.174,-0.1914,-0.1669
+nu4,50,XCaMP-Gf,team: GRU H16 (their recipe) (267 ms),5,0.7197,0.6831,0.0522,0.0252,0.0974
+nu4,50,XCaMP-Gf,team: GRU H16 (their recipe) (100 ms),5,0.7197,0.7354,0.0333,-0.0382,0.0494
+nu4,50,XCaMP-Gf,"ours: GCaMP8 bank, 50 ms target (267 ms)",5,0.7197,0.9164,-0.1598,-0.2207,-0.1258
+nu4,200,GCaMP8s,team: GRU H16 (their recipe) (267 ms),38,0.9331,0.9083,0.0187,0.0129,0.0318
+nu4,200,GCaMP8s,team: GRU H16 (their recipe) (100 ms),38,0.9331,0.8124,0.1153,0.1074,0.1255
+nu4,200,GCaMP8s,"ours: GCaMP8 bank, 50 ms target (267 ms)",38,0.9331,0.8352,0.0951,0.0847,0.1039
+nu4,200,XCaMP-Gf,team: GRU H16 (their recipe) (267 ms),5,0.9518,0.9147,0.0404,-0.0231,0.0756
+nu4,200,XCaMP-Gf,team: GRU H16 (their recipe) (100 ms),5,0.9518,0.8141,0.1209,0.0753,0.1635
+nu4,200,XCaMP-Gf,"ours: GCaMP8 bank, 50 ms target (267 ms)",5,0.9518,0.7653,0.1566,0.1522,0.1898
+nu8,50,GCaMP8s,team: GRU H16 (their recipe) (267 ms),38,0.6617,0.602,0.0645,0.0559,0.0778
+nu8,50,GCaMP8s,team: GRU H16 (their recipe) (100 ms),38,0.6617,0.5905,0.0859,0.0675,0.0978
+nu8,50,GCaMP8s,"ours: GCaMP8 bank, 50 ms target (267 ms)",39,0.6617,0.842,-0.1467,-0.1611,-0.1399
+nu8,50,XCaMP-Gf,team: GRU H16 (their recipe) (267 ms),7,0.702,0.6172,0.0674,0.0389,0.1622
+nu8,50,XCaMP-Gf,team: GRU H16 (their recipe) (100 ms),7,0.702,0.6582,0.0495,-0.0147,0.1278
+nu8,50,XCaMP-Gf,"ours: GCaMP8 bank, 50 ms target (267 ms)",7,0.702,0.8657,-0.1592,-0.1855,-0.0916
+nu8,200,GCaMP8s,team: GRU H16 (their recipe) (267 ms),38,0.8844,0.8085,0.0773,0.063,0.1029
+nu8,200,GCaMP8s,team: GRU H16 (their recipe) (100 ms),38,0.8844,0.7052,0.1831,0.1639,0.2014
+nu8,200,GCaMP8s,"ours: GCaMP8 bank, 50 ms target (267 ms)",39,0.8844,0.8032,0.0796,0.0715,0.0857
+nu8,200,XCaMP-Gf,team: GRU H16 (their recipe) (267 ms),7,0.8963,0.8208,0.0508,0.0131,0.1648
+nu8,200,XCaMP-Gf,team: GRU H16 (their recipe) (100 ms),7,0.8963,0.7292,0.1424,0.0977,0.23
+nu8,200,XCaMP-Gf,"ours: GCaMP8 bank, 50 ms target (267 ms)",7,0.8963,0.7395,0.1391,0.0983,0.1608

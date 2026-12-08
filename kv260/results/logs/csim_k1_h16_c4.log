@@ -1,0 +1,12 @@
+date 2026-11-25T15:08:17
+host KV260 (Linux 5.15.0-1062-xilinx-zynqmp aarch64; g++ (Ubuntu 11.4.0-1ubuntu1~22.04.2) 11.4.0)
+files copied 20
+$ cd ~/sagru/csim/k1_h16_c4 && g++ -std=c++14 -O2 -Wno-unknown-pragmas -DSG_C=4 -DSG_NMAX=64 -Iap_include -Isrc tb/tb_sagru.cpp src/sagru_top.cpp -o tb_sagru
+
+build rc 0
+$ ./tb_sagru golden h16d8relu_w12h12
+frames 900, neurons 24: output mismatches 0, state mismatches (first 32 frames) 0
+RESULT PASS
+wall 29.14 s, maxrss 4368 kB
+
+run rc 0

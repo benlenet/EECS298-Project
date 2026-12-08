@@ -1,0 +1,7 @@
+label,mode,slots,rois,frames,paced,buf,in,out,wait,dbuf,avg,in_p50,in_p99,start_p50,run_p50,run_p99,out_p50,out_p99,post_p50,post_p99,e2e_p50,e2e_p99,e2e_max,lat_p50,lat_p99,period_us,cpu_per_frame_us,polls_per_frame,checked,mismatches,avg_checked,avg_mismatches
+clkscale_test_25,single,57344,0,300,1,mixed,copy,copy,hybrid,0,,51.5,61.8,319.5,918.7,919.0,73.7,87.8,0.1,0.2,1363.9,1415.6,1520.8,1364.0,1415.8,33339.4,962.5,144,9318300,0,0,0
+clkscale_lead600_10,single,57344,0,900,1,mixed,copy,copy,hybrid,0,,50.9,64.0,0.5,918.8,919.1,73.7,81.5,0.1,0.4,1043.9,1064.2,1200.3,1044.0,1064.4,33335.0,977.1,143,27954900,0,0,0
+clkscale_lead450_10,single,57344,0,900,1,mixed,copy,copy,hybrid,0,,51.3,64.5,0.5,918.8,919.1,73.6,83.8,0.1,0.5,1044.1,1065.0,1206.0,1044.3,1065.1,33335.0,975.0,143,27954900,0,0,0
+clkscale_ens_lead600_10,ens,57342,19114,900,1,mixed,direct,copy,hybrid,0,scalar,36.2,39.1,0.5,918.8,919.1,73.6,83.3,106.2,166.7,1029.0,1041.7,1175.0,1135.4,1208.2,33335.2,1119.4,144,51607800,0,17126144,0
+clkscale_lead450_10: clock raises that finished after the frame was due: 0 of 900
+clkscale_ens_lead600_10: clock raises that finished after the frame was due: 0 of 900
