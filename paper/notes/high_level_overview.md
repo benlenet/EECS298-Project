@@ -4,7 +4,7 @@ Neuroscientists record brain activity by imaging fluorescent calcium indicators.
 
 The approach
 Model: A small causal GRU neural network takes one fluorescence sample per neuron per camera frame and outputs that neuron's current spike rate. Layout: input → GRU(H) → Linear → ReLU. At H = 32 that's 3,393 parameters.
-Hardware: The model is written as a fixed-point HLS kernel for the AMD Kria KR260. One kernel interleaves thousands of neurons. All neurons share the same weights, and each neuron's hidden state stays in on-chip memory between frames.
+Hardware: The model is written as a fixed-point HLS kernel for the AMD Kria KV260. One kernel interleaves thousands of neurons. All neurons share the same weights, and each neuron's hidden state stays in on-chip memory between frames.
 Research question: Can the board return every neuron's spike rate within [L] µs of each frame at 1,000 neurons, with [Y] correlation against ground truth, with lower per-frame latency than the same model on a desktop CPU and on the board's own Arm cores? (Changed Nov 23 from a neuron-count claim: OASIS and the desktop GRU already serve far more neurons per frame than the board can store.) X and Y get filled in at Step 8.
 The project has to back up three claims (ROADMAP.md):
 
@@ -43,7 +43,7 @@ MiRU: about H² MACs.
 RGRU: fixed random recurrent weights. It appears only as a training ablation, not in hardware.
 Hardware
 FPGA: a reconfigurable chip where you build a custom circuit instead of running instructions.
-AMD Kria KR260 / K26: the target board, built on the Zynq UltraScale+ MPSoC (part xck26-sfvc784-2LV-c). It combines FPGA fabric with Arm Cortex-A53 CPU cores.
+AMD Kria KV260 / K26: the target board, built on the Zynq UltraScale+ MPSoC (part xck26-sfvc784-2LV-c). It combines FPGA fabric with Arm Cortex-A53 CPU cores.
 HLS (high-level synthesis): writing hardware in C++ that the tool (Vitis HLS 2026.2) turns into a circuit.
 Fixed point / ap_fixed: integers with an implied binary point, used in place of floating point, which is expensive on an FPGA. Quantization is the conversion from float to fixed point. The hypothesis is that a 16-bit format loses less than 0.01 correlation.
 LUT activation / PWL: σ and tanh computed by table lookup or a piecewise-linear approximation, because computing them exactly is costly in hardware. "LUT" also names the FPGA's basic logic element.

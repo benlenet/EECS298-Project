@@ -1,6 +1,6 @@
 # Resource fit: GRU kernel vs. hidden size
 
-How much of the KR260's chip the GRU kernel uses at each hidden size H, and how long it takes per frame.
+How much of the KV260's chip the GRU kernel uses at each hidden size H, and how long it takes per frame.
 Feeds Step 2.5 / Step 6 in [ROADMAP.md](../../ROADMAP.md).
 
 ## Kernel versions (merge into `ben/training`, Nov 24)

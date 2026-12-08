@@ -1,6 +1,6 @@
 # FPGA inference constraints vs. CPU / GPU
 
-Feeds the paper's motivation and design sections. Device numbers are for the K26 SOM (`xck26-sfvc784-2LV-c`) on the KR260 and match the utilization percentages in [hls/README.md](../../hls/README.md).
+Feeds the paper's motivation and design sections. Device numbers are for the K26 SOM (`xck26-sfvc784-2LV-c`) on the KV260 and match the utilization percentages in [hls/README.md](../../hls/README.md).
 
 | Constraint | K26 FPGA | CPU / GPU | Consequence for the model | Cite |
 |---|---|---|---|---|

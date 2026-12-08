@@ -1,6 +1,6 @@
 """Software baseline: the same model streamed frame by frame on a CPU (research guide, Step 8).
 
-Runs on the desktop and on the KR260's Arm cores (wherever PyTorch is installed):
+Runs on the desktop and on the KV260's Arm cores (wherever PyTorch is installed):
 
     python -m bench.cpu_baseline --weights runs/H32_all_s0/weights.npz --neurons 100 1000 10000
     python -m bench.cpu_baseline --random-hidden 32 --threads 1

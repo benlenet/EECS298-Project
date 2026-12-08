@@ -6,7 +6,7 @@ HLS results are not comparable across Vitis releases, so everyone uses the versi
 |---|---|---|
 | AMD Vivado | 2026.2 | Block design and implementation ([hw/](hw/)); free Basic license, see below |
 | AMD Vitis (HLS) | 2026.2 | Unified flow: `vitis-run` / `v++ --mode hls` with [hls/hls_config.cfg](hls/hls_config.cfg) |
-| Target part | `xck26-sfvc784-2LV-c` | K26 SOM on the KR260 |
+| Target part | `xck26-sfvc784-2LV-c` | K26 SOM on the KV260 |
 | Board image | Kria Ubuntu | Chosen Nov 23; record the exact release when the board is flashed |
 | PYNQ | TBD (Kria-PYNQ on Kria Ubuntu) | Host path chosen Nov 23 ([host/run_pynq.py](host/run_pynq.py)); record the release when installed |
 | Python | ≥ 3.10 | Packages in [requirements.txt](requirements.txt) |
