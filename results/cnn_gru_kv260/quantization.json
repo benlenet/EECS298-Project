@@ -1,0 +1,43 @@
+{
+  "frames": 450,
+  "warmup": 16,
+  "dataset_sha256": "6c2fd4d74cb0dce6e8f69a88cf84e7862f75632ee39a258391ed66ccb0537d57",
+  "models": {
+    "cnn-gru": {
+      "output_words": 33750,
+      "bit_mismatches": 0,
+      "max_abs_rate_error": 0.03720712661743164,
+      "float_fixed_pearson": 0.9999159198286598,
+      "ground_truth": {
+        "high": {
+          "neurons": 25,
+          "scored": 14,
+          "float_pearson": 0.2486779611324572,
+          "fixed_pearson": 0.2489024959324601,
+          "fixed_minus_float": 0.00022453480000292347
+        },
+        "low": {
+          "neurons": 25,
+          "scored": 18,
+          "float_pearson": 0.2946071961893911,
+          "fixed_pearson": 0.29464985164390367,
+          "fixed_minus_float": 4.265545451259678e-05
+        },
+        "medium": {
+          "neurons": 25,
+          "scored": 23,
+          "float_pearson": 0.2774059013270006,
+          "fixed_pearson": 0.2773697876146306,
+          "fixed_minus_float": -3.6113712370000606e-05
+        },
+        "all": {
+          "neurons": 75,
+          "scored": 55,
+          "float_pearson": 0.27572284941426284,
+          "fixed_pearson": 0.27577886159602194,
+          "fixed_minus_float": 5.601218175910194e-05
+        }
+      }
+    }
+  }
+}

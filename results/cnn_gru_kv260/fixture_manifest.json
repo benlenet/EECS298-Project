@@ -1,0 +1,399 @@
+{
+  "dataset": "cascade_native_real_grouped.npz",
+  "dataset_sha256": "6c2fd4d74cb0dce6e8f69a88cf84e7862f75632ee39a258391ed66ccb0537d57",
+  "input_scale": 1.0,
+  "frames": 450,
+  "warmup": 16,
+  "records": [
+    {
+      "source_neuron": "DS01-OGB1-m-V1/CAttached_Theis16_set2_OGB_V1_cell_17_mini",
+      "recording_index": 7,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS01-OGB1-m-V1/CAttached_Theis16_set2_OGB_V1_cell_3_mini",
+      "recording_index": 14,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS02-OGB1-2-m-V1/CAttached_Kwan2012_OGB_L23_pyramidal_cell24_mini",
+      "recording_index": 41,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS02-OGB1-2-m-V1/CAttached_Kwan2012_OGB_L23_pyramidal_cell3_mini",
+      "recording_index": 45,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS02-OGB1-2-m-V1/CAttached_Kwan2012_OGB_L23_pyramidal_cell5_mini",
+      "recording_index": 51,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS02-OGB1-2-m-V1/CAttached_Kwan2012_OGB_L23_pyramidal_cell6_mini",
+      "recording_index": 54,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS04-OGB1-zf-pDp/CAttached_OGB_pDp_190115_Fish2_cell7_mini",
+      "recording_index": 237,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS04-OGB1-zf-pDp/CAttached_OGB_pDp_190301_Fish1_cellB_mini",
+      "recording_index": 271,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS05-Cal520-zf-pDp/CAttached_Cal520_pDp_190118_Fish1_cell6_mini",
+      "recording_index": 274,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS05-Cal520-zf-pDp/CAttached_Cal520_pDp_190118_Fish1_cellB_mini",
+      "recording_index": 283,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS06-GCaMP6f-zf-aDp/CAttached_GC_aDp_190517_Fish1_cell5_mini",
+      "recording_index": 306,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS08-GCaMP6f-zf-OB/CAttached_GC_OB_190508_Fish2_cell1_mini",
+      "recording_index": 347,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS14-GCaMP6s-m-V1/CAttached_Chen2013_GC6s_cell1B_full_mini",
+      "recording_index": 484,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS14-GCaMP6s-m-V1/CAttached_Chen2013_GC6s_cell3C_full_mini",
+      "recording_index": 492,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS15-GCaMP6s-m-V1/CAttached_Theis16_set3_GCaMP6s_V1_cell_8_corrected_mini",
+      "recording_index": 507,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS16-GCaMP6s-m-V1/CAttached_Theis16_set5_GCaMP6s_V1_6_mini",
+      "recording_index": 514,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS17-GCaMP5k-m-V1/CAttached_Akerboom_GC5k_cell2C_full_mini",
+      "recording_index": 524,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS17-GCaMP5k-m-V1/CAttached_Akerboom_GC5k_cell2_full_mini",
+      "recording_index": 522,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS17-GCaMP5k-m-V1/CAttached_Akerboom_GC5k_cell7_full_mini",
+      "recording_index": 526,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS18-R-CaMP-m-CA3/CAttached_CA3_cell1_160927_mini",
+      "recording_index": 527,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS18-R-CaMP-m-CA3/CAttached_CA3_cell1_170307_mini",
+      "recording_index": 558,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS18-R-CaMP-m-CA3/CAttached_CA3_cell5_mini",
+      "recording_index": 584,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS19-R-CaMP-m-S1/CAttached_S1_cell3_mini",
+      "recording_index": 599,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS19-R-CaMP-m-S1/CAttached_S1_cell4_mini",
+      "recording_index": 627,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS19-R-CaMP-m-S1/CAttached_S1_cell5_mini",
+      "recording_index": 652,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS21-jGECO1a-m-V1/CAttached_Mohar16_jRGECO1a_V1_9_mini",
+      "recording_index": 735,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS22-OGB1-m-SST-V1/CAttached_Kwan2012_OGB_L23_SST_GIN_cell33_mini",
+      "recording_index": 756,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS24-GCaMP6f-m-PV-V1/CAttachedPVVitro05_Cell01_PuffKCl02_mini",
+      "recording_index": 765,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS24-GCaMP6f-m-PV-V1/CAttachedPVVitro08_Cell05_PuffKCl01_mini",
+      "recording_index": 797,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS25-GCaMP6f-m-SST-V1/CAttachedSOMVitro02_Cell02_PuffKCl01_mini",
+      "recording_index": 817,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS25-GCaMP6f-m-SST-V1/CAttachedSOMVitro03_Cell02_PuffKCl01_mini",
+      "recording_index": 853,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS25-GCaMP6f-m-SST-V1/CAttachedSOMVitro03_Cell04_PuffKCl01_mini",
+      "recording_index": 860,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS25-GCaMP6f-m-SST-V1/CAttachedSomVitro01_Cell01_PuffKCl01_mini",
+      "recording_index": 798,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS26-GCaMP6f-m-VIP-V1/CAttachedVIPVitro01_Cell05_PuffKCl01_mini",
+      "recording_index": 886,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS29-GCaMP7f-m-V1/CAttached_jGCaMP7f_478347_2_mini",
+      "recording_index": 950,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS29-GCaMP7f-m-V1/CAttached_jGCaMP7f_478347_4_mini",
+      "recording_index": 951,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS29-GCaMP7f-m-V1/CAttached_jGCaMP7f_478404_1_mini",
+      "recording_index": 953,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS29-GCaMP7f-m-V1/CAttached_jGCaMP7f_478406_5_mini",
+      "recording_index": 978,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS29-GCaMP7f-m-V1/CAttached_jGCaMP7f_478406_7_mini",
+      "recording_index": 986,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS30-GCaMP8f-m-V1/CAttached_jGCaMP8f_471993_1_mini",
+      "recording_index": 991,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS30-GCaMP8f-m-V1/CAttached_jGCaMP8f_478407_5_mini",
+      "recording_index": 1089,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS30-GCaMP8f-m-V1/CAttached_jGCaMP8f_478410_6_mini",
+      "recording_index": 1103,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS30-GCaMP8f-m-V1/CAttached_jGCaMP8f_478411_4_mini",
+      "recording_index": 1123,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS30-GCaMP8f-m-V1/CAttached_jGCaMP8f_478411_5_mini",
+      "recording_index": 1127,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS31-GCaMP8m-m-V1/CAttached_jGCaMP8m_472179_3_mini",
+      "recording_index": 1135,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS31-GCaMP8m-m-V1/CAttached_jGCaMP8m_479115_7_mini",
+      "recording_index": 1194,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS31-GCaMP8m-m-V1/CAttached_jGCaMP8m_479118_1_mini",
+      "recording_index": 1242,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS31-GCaMP8m-m-V1/CAttached_jGCaMP8m_479569_3_mini",
+      "recording_index": 1270,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS31-GCaMP8m-m-V1/CAttached_jGCaMP8m_479569_6_mini",
+      "recording_index": 1285,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS31-GCaMP8m-m-V1/CAttached_jGCaMP8m_479570_4_mini",
+      "recording_index": 1311,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS32-GCaMP8s-m-V1/CAttached_jGCaMP8s_472181_5_mini",
+      "recording_index": 1350,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS32-GCaMP8s-m-V1/CAttached_jGCaMP8s_472182_2_mini",
+      "recording_index": 1368,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS32-GCaMP8s-m-V1/CAttached_jGCaMP8s_472182_6_mini",
+      "recording_index": 1372,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS32-GCaMP8s-m-V1/CAttached_jGCaMP8s_472182_9_mini",
+      "recording_index": 1380,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS32-GCaMP8s-m-V1/CAttached_jGCaMP8s_479116_3_mini",
+      "recording_index": 1390,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS32-GCaMP8s-m-V1/CAttached_jGCaMP8s_479571_5_mini",
+      "recording_index": 1458,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS32-GCaMP8s-m-V1/CAttached_jGCaMP8s_479572_3_mini",
+      "recording_index": 1483,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS33-Interneurons2023-m-V1/CAttached_jGCaMP8f_478342_4_mini",
+      "recording_index": 1508,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "DS33-Interneurons2023-m-V1/CAttached_jGCaMP8m_472180_1_mini",
+      "recording_index": 1517,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS33-Interneurons2023-m-V1/CAttached_jGCaMP8s_472182_5_mini",
+      "recording_index": 1524,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "DS40-GCaMP6s-spinal-cord-excitatory/CAttached_spinal_cord_excitatory_211012_cell1_mini",
+      "recording_index": 1587,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS40-GCaMP6s-spinal-cord-excitatory/CAttached_spinal_cord_excitatory_211105_cell2_mini",
+      "recording_index": 1616,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS41-GCaMP6s-spinal-cord-inhibitory/CAttached_spinal_cord_inhibitory_211206_cell1_mini",
+      "recording_index": 1674,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "DS41-GCaMP6s-spinal-cord-inhibitory/CAttached_spinal_cord_inhibitory_211207_cell1_mXini",
+      "recording_index": 1680,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "allen/cattached_allen_cux2f_102862_mini",
+      "recording_index": 470,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "allen/cattached_allen_cux2f_102875_mini",
+      "recording_index": 471,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "allen/cattached_allen_cux2f_103703_mini",
+      "recording_index": 425,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "allen/cattached_allen_cux2f_103732_mini",
+      "recording_index": 429,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "allen/cattached_allen_cux2f_103844_mini",
+      "recording_index": 479,
+      "noise_bin": "high"
+    },
+    {
+      "source_neuron": "allen/cattached_allen_cux2f_103920_mini",
+      "recording_index": 435,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "allen/cattached_allen_emx1_102978_mini",
+      "recording_index": 405,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "allen/cattached_allen_emx1_102985_mini",
+      "recording_index": 406,
+      "noise_bin": "medium"
+    },
+    {
+      "source_neuron": "allen/cattached_allen_emx1_103394_mini",
+      "recording_index": 410,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "allen/cattached_allen_emx1_103479_mini",
+      "recording_index": 422,
+      "noise_bin": "low"
+    },
+    {
+      "source_neuron": "allen/cattached_allen_emx1_103480_mini",
+      "recording_index": 423,
+      "noise_bin": "medium"
+    }
+  ],
+  "models": {
+    "cnn-gru": {
+      "hidden": 32,
+      "checkpoint": "cnn-gru-native-h32-s0/model.pt",
+      "checkpoint_sha256": "e26fb14b1ee8bf0f7c32400cd507deb81264ca7d45d315f3875445b1a8cfeee9"
+    }
+  },
+  "cosim": {
+    "frames": 32,
+    "neuron_indices": [
+      54,
+      9,
+      10
+    ]
+  }
+}
