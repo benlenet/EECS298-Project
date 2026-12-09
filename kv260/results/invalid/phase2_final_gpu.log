@@ -1,0 +1,3 @@
+1/18 {'family': 'gru', 'H': 8, 'delay': 4, 'kind': 'gauss', 'seed': 0, 'iters': 12000, 'eval_every': 400, 'patience': 8} val 0.5902 119s
+2/18 {'family': 'gru', 'H': 16, 'delay': 4, 'kind': 'gauss', 'seed': 0, 'iters': 12000, 'eval_every': 400, 'patience': 8} val 0.6009 117s
+3/18 {'family': 'gru', 'H': 32, 'delay': 4, 'kind': 'gauss', 'seed': 0, 'iters': 12000, 'eval_every': 400, 'patience': 8} val 0.6007 88s

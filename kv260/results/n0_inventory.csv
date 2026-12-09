@@ -1,0 +1,15 @@
+ds,dataset,indicator,cell_type,species,region,native_rate_hz,native_nu_median,native_nu_max,cell_groups,neurons,recordings,hours
+DS22,DS22-OGB1-m-SST-V1,OGB-1,SST interneurons,mouse,V1,15.6,0.58,0.65,5,5,20,0.82
+DS23,DS23-OGB1-m-PV-V1,OGB-1,PV interneurons,mouse,V1,15.6,0.58,0.72,7,7,7,0.29
+DS24,DS24-GCaMP6f-m-PV-V1,GCaMP6f,PV interneurons,mouse,V1,26.6,0.39,1.3,13,13,40,3.58
+DS25,DS25-GCaMP6f-m-SST-V1,GCaMP6f,SST interneurons,mouse,V1,26.6,0.6,2.97,17,17,79,6.23
+DS26,DS26-GCaMP6f-m-VIP-V1,GCaMP6f,VIP interneurons,mouse,V1,26.6,1.79,5.96,11,11,43,4.2
+DS27,DS27-GCaMP6f-m-PV-vivo-V1,GCaMP6f,PV interneurons (in vivo),mouse,V1,30.0,2.44,4.46,4,4,4,0.5
+DS28,DS28-XCaMPgf-m-V1,XCaMP-Gf,not stated in local docs,mouse,V1,122.0,3.0,11.06,8,8,18,0.8
+DS29,DS29-GCaMP7f-m-V1,GCaMP7f,not stated in local docs,mouse,V1,122.0,1.67,12.64,22,22,65,2.88
+DS30,DS30-GCaMP8f-m-V1,GCaMP8f,not stated in local docs,mouse,V1,122.0,1.26,6.87,36,36,140,6.23
+DS31,DS31-GCaMP8m-m-V1,GCaMP8m,not stated in local docs,mouse,V1,122.0,1.1,3.67,42,42,191,8.75
+DS32,DS32-GCaMP8s-m-V1,GCaMP8s,not stated in local docs,mouse,V1,122.0,1.07,123.23,39,39,184,8.33
+DS33,DS33-Interneurons2023-m-V1,mostly GCaMP8 variants,putative fast-spiking interneurons,mouse,V1,122.0,0.54,3.96,17,17,69,3.1
+DS40,DS40-GCaMP6s-spinal-cord-excitatory,GCaMP6s,excitatory,mouse,spinal cord,16.0,1.38,13.76,21,21,67,3.26
+DS41,DS41-GCaMP6s-spinal-cord-inhibitory,GCaMP6s,inhibitory,mouse,spinal cord,31.2,1.21,7.37,23,23,65,3.37

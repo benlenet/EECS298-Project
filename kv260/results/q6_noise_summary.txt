@@ -1,0 +1,15 @@
+d = 6, EXC validation, nu = 8, float [float-sim]: median over 28 cell groups of the seed-mean r, per block of five noise seeds
+noise seeds               sep6       g32d6  avg3_g32d6       h48d6  avg3_h48d6
+0-4 (registered)        0.5172      0.5168      0.5225      0.5299      0.5358
+5-9                     0.5144      0.5174      0.5236      0.5263      0.5324
+10-14                   0.5196      0.5243      0.5302      0.5391      0.5455
+15-19                   0.5179      0.5305      0.5361      0.5427      0.5486
+20-24                   0.5108      0.5101      0.5159      0.5205      0.5268
+all 25 pooled           0.5146      0.5192      0.5248      0.5317      0.5378
+  sep6        pooled 25 seeds: 0.5146 [0.4520, 0.6169], per seed 0.519 0.511 0.528, 86.8% of 0.593
+  g32d6       pooled 25 seeds: 0.5192 [0.4468, 0.6091], per seed 0.518 0.519 0.524, 87.6% of 0.593
+  avg3_g32d6  pooled 25 seeds: 0.5248 [0.4520, 0.6188], per seed 0.525, 88.5% of 0.593
+  h48d6       pooled 25 seeds: 0.5317 [0.4551, 0.6234], per seed 0.542 0.522 0.531, 89.7% of 0.593
+  avg3_h48d6  pooled 25 seeds: 0.5378 [0.4601, 0.6296], per seed 0.538, 90.7% of 0.593
+  h48d6 minus sep6, pooled 25 seeds: +0.0041 [+0.0006, +0.0132] (n = 28; seeds +0.0131, +0.0054, +0.0077; medians 0.5317 vs 0.5146)
+  avg3_h48d6 minus sep6, pooled 25 seeds: +0.0102 [+0.0053, +0.0251] (n = 28; seeds +0.0183, +0.0137, +0.0095; medians 0.5378 vs 0.5146)

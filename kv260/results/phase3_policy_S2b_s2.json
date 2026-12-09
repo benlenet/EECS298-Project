@@ -1,0 +1,124 @@
+{
+ "family": "S2b",
+ "seed": 2,
+ "results": {
+  "step": {
+   "result": {
+    "policy_carry": {
+     "median_r": 0.6650100946426392,
+     "n_groups": 21
+    },
+    "oracle": {
+     "median_r": 0.683594286441803,
+     "n_groups": 21
+    },
+    "S0": {
+     "median_r": 0.6762872338294983,
+     "n_groups": 21
+    },
+    "S3_nuhat": {
+     "median_r": 0.6458842158317566,
+     "n_groups": 21
+    }
+   },
+   "stats": {
+    "switches": 87,
+    "hits": 82,
+    "misses": 5,
+    "wasted": 46,
+    "minutes": 102.2533333333333,
+    "switches_per_min": 0.8508280088668668
+   }
+  },
+  "ramp": {
+   "result": {
+    "policy_carry": {
+     "median_r": 0.6705390214920044,
+     "n_groups": 21
+    },
+    "oracle": {
+     "median_r": 0.6709996461868286,
+     "n_groups": 21
+    },
+    "S0": {
+     "median_r": 0.6732726097106934,
+     "n_groups": 21
+    },
+    "S3_nuhat": {
+     "median_r": 0.6566516160964966,
+     "n_groups": 21
+    }
+   },
+   "stats": {
+    "switches": 91,
+    "hits": 69,
+    "misses": 22,
+    "wasted": 87,
+    "minutes": 102.2533333333333,
+    "switches_per_min": 0.8899465380101711
+   }
+  },
+  "bleach": {
+   "result": {
+    "policy_carry": {
+     "median_r": 0.6198760271072388,
+     "n_groups": 21
+    },
+    "oracle": {
+     "median_r": 0.6189719438552856,
+     "n_groups": 21
+    },
+    "S0": {
+     "median_r": 0.6117381453514099,
+     "n_groups": 21
+    },
+    "S3_nuhat": {
+     "median_r": 0.5952814817428589,
+     "n_groups": 21
+    }
+   },
+   "stats": {
+    "switches": 85,
+    "hits": 72,
+    "misses": 13,
+    "wasted": 105,
+    "minutes": 102.2533333333333,
+    "switches_per_min": 0.8312687442952148
+   }
+  },
+  "osc": {
+   "result": {
+    "policy_carry": {
+     "median_r": 0.7224133610725403,
+     "n_groups": 21
+    },
+    "oracle": {
+     "median_r": 0.7233225107192993,
+     "n_groups": 21
+    },
+    "S0": {
+     "median_r": 0.7234212756156921,
+     "n_groups": 21
+    },
+    "S3_nuhat": {
+     "median_r": 0.7065526247024536,
+     "n_groups": 21
+    }
+   },
+   "stats": {
+    "switches": 548,
+    "hits": 503,
+    "misses": 45,
+    "wasted": 31,
+    "minutes": 102.2533333333333,
+    "switches_per_min": 5.359238492632679
+   }
+  }
+ },
+ "settings": {
+  "HYST": 0.3,
+  "DWELL_S": 5.0,
+  "EPS": 0.7,
+  "EST_S": 10.0
+ }
+}

@@ -1,0 +1,5 @@
+probe,n_classes,accuracy,baseline,auc,note
+"dataset identity (30 s, all conditions, GroupKFold by cell group)",30,0.2753,0.1276,,
+celltype under GroupKFold by cell group (same datasets in train and test),2,,,0.7899,compare with the leave-one-dataset-out AUC
+family under GroupKFold by cell group (same datasets in train and test),2,,,0.8956,compare with the leave-one-dataset-out AUC
+region under GroupKFold by cell group (same datasets in train and test),2,,,0.8987,compare with the leave-one-dataset-out AUC

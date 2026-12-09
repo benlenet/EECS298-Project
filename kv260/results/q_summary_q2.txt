@@ -1,0 +1,36 @@
+== Q2, EXC validation (float): median r, % of 0.593 at nu = 8 ==
+        variant set  native    nu8  nu8_lo  nu8_hi    avg  pct_max_nu8         seeds_nu8  groups  pct_own16_nu8
+          g16d5 val  0.7814 0.4836  0.4224  0.5952 0.6459      81.5520 0.490 0.481 0.480      28        81.5793
+  g128d5_lr5e-3 val  0.7968 0.4983  0.3981  0.5990 0.6554      84.0304 0.503 0.493 0.499      28            NaN
+  g256d5_lr5e-3 val  0.8015 0.4981  0.3695  0.6076 0.6577      83.9930 0.495 0.511 0.488      28            NaN
+ gg128d5_lr2e-3 val  0.8182 0.5087  0.3982  0.6075 0.6617      85.7788 0.507 0.510 0.509      28        80.7910
+ tcn64d5_lr1e-3 val  0.8128 0.5033  0.4075  0.6022 0.6594      84.8673 0.501 0.499 0.510      28            NaN
+gg128d16_lr2e-3 val  0.8112 0.6296  0.5491  0.6617 0.7240     106.1737 0.629 0.619 0.641      28            NaN
+          sep16 val  0.7842 0.5928  0.5592  0.6388 0.7082      99.9666 0.593 0.596 0.593      28            NaN
+== Q2, held-out datasets (float): median r, % of 0.593 at nu = 8 ==
+        variant      set  native    nu8  nu8_lo  nu8_hi    avg  pct_max_nu8         seeds_nu8  groups  pct_own16_nu8
+          g16d5 external  0.7175 0.5960  0.5613  0.6279 0.6700     100.5031 0.605 0.588 0.613     263        97.7957
+  g128d5_lr5e-3 external  0.7592 0.6133  0.5823  0.6594 0.6973     103.4160 0.641 0.605 0.603     263            NaN
+  g256d5_lr5e-3 external  0.7582 0.5911  0.5495  0.6486 0.6897      99.6762 0.586 0.632 0.572     263            NaN
+ gg128d5_lr2e-3 external  0.7515 0.5964  0.5607  0.6502 0.7000     100.5728 0.589 0.602 0.604     263        95.0989
+ tcn64d5_lr1e-3 external  0.7580 0.6255  0.5957  0.6684 0.6926     105.4857 0.612 0.626 0.642     263            NaN
+gg128d16_lr2e-3 external  0.7525 0.6271  0.5821  0.6668 0.6951     105.7560 0.646 0.657 0.592     263            NaN
+          sep16 external  0.7074 0.6094  0.5773  0.6328 0.6604     102.7684 0.623 0.621 0.593     263            NaN
+== Q2 against the 16-unit d = 5 model, paired ==
+g128d5_lr5e-3 EXC validation     nu8 +0.0010 [-0.0039, +0.0101] (n = 28; seeds +0.0025, +0.0024, +0.0037; medians 0.4983 vs 0.4836)
+g128d5_lr5e-3 EXC validation     native +0.0111 [-0.0028, +0.0245] (n = 28; seeds +0.0043, +0.0083, +0.0267; medians 0.7968 vs 0.7814)
+g128d5_lr5e-3 held-out datasets  nu8 +0.0151 [+0.0106, +0.0233] (n = 263; seeds +0.0275, +0.0191, +0.0024; medians 0.6133 vs 0.5960)
+g128d5_lr5e-3 held-out datasets  native +0.0335 [+0.0224, +0.0441] (n = 264; seeds +0.0494, +0.0339, +0.0195; medians 0.7597 vs 0.7194)
+g256d5_lr5e-3 EXC validation     nu8 +0.0027 [-0.0066, +0.0108] (n = 28; seeds +0.0026, +0.0020, +0.0055; medians 0.4981 vs 0.4836)
+g256d5_lr5e-3 EXC validation     native +0.0159 [-0.0045, +0.0284] (n = 28; seeds +0.0016, +0.0000, +0.0322; medians 0.8015 vs 0.7814)
+g256d5_lr5e-3 held-out datasets  nu8 +0.0052 [+0.0011, +0.0122] (n = 263; seeds +0.0054, +0.0249, +0.0038; medians 0.5911 vs 0.5960)
+g256d5_lr5e-3 held-out datasets  native +0.0352 [+0.0234, +0.0457] (n = 265; seeds +0.0312, +0.0469, +0.0319; medians 0.7582 vs 0.7175)
+gg128d5_lr2e-3 EXC validation     nu8 +0.0095 [-0.0017, +0.0169] (n = 28; seeds +0.0060, -0.0003, +0.0136; medians 0.5087 vs 0.4836)
+gg128d5_lr2e-3 EXC validation     native +0.0271 [+0.0161, +0.0355] (n = 28; seeds +0.0197, +0.0179, +0.0397; medians 0.8182 vs 0.7814)
+gg128d5_lr2e-3 held-out datasets  nu8 +0.0102 [+0.0063, +0.0177] (n = 263; seeds +0.0047, +0.0145, +0.0115; medians 0.5964 vs 0.5960)
+gg128d5_lr2e-3 held-out datasets  native +0.0434 [+0.0353, +0.0565] (n = 265; seeds +0.0530, +0.0437, +0.0359; medians 0.7515 vs 0.7175)
+tcn64d5_lr1e-3 EXC validation     nu8 +0.0018 [-0.0038, +0.0087] (n = 28; seeds -0.0014, -0.0003, +0.0079; medians 0.5033 vs 0.4836)
+tcn64d5_lr1e-3 EXC validation     native +0.0158 [+0.0056, +0.0213] (n = 28; seeds +0.0007, +0.0074, +0.0395; medians 0.8128 vs 0.7814)
+tcn64d5_lr1e-3 held-out datasets  nu8 +0.0069 [+0.0053, +0.0104] (n = 263; seeds +0.0010, +0.0108, +0.0138; medians 0.6255 vs 0.5960)
+tcn64d5_lr1e-3 held-out datasets  native +0.0250 [+0.0187, +0.0294] (n = 265; seeds +0.0127, +0.0332, +0.0223; medians 0.7580 vs 0.7175)
+== HQ1: best Q2 model on EXC validation at nu = 8: gg128d5_lr2e-3, median r 0.5087 [0.3982, 0.6075], per seed 0.5071, 0.5102, 0.5086; target 0.534 -> FAIL

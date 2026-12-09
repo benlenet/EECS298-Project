@@ -1,0 +1,178 @@
+{
+ "delay_d2_vs_d8_native": {
+  "n": 117,
+  "median": -0.0143,
+  "ci": [
+   -0.0162,
+   -0.01
+  ],
+  "median_r_bank": 0.8955,
+  "median_r_d8": 0.9124
+ },
+ "delay_d2_vs_d8_nu8": {
+  "n": 117,
+  "median": -0.0913,
+  "ci": [
+   -0.103,
+   -0.0812
+  ],
+  "median_r_bank": 0.7247,
+  "median_r_d8": 0.8203
+ },
+ "delay_d2_vs_d8_avg": {
+  "n": 117,
+  "median": -0.0493,
+  "ci": [
+   -0.053,
+   -0.0445
+  ],
+  "median_r_bank": 0.8221,
+  "median_r_d8": 0.8801
+ },
+ "delay_d2_holds": false,
+ "delay_d4_vs_d8_native": {
+  "n": 117,
+  "median": 0.0044,
+  "ci": [
+   0.0033,
+   0.0053
+  ],
+  "median_r_bank": 0.9159,
+  "median_r_d8": 0.9124
+ },
+ "delay_d4_vs_d8_nu8": {
+  "n": 117,
+  "median": -0.0152,
+  "ci": [
+   -0.018,
+   -0.013
+  ],
+  "median_r_bank": 0.8047,
+  "median_r_d8": 0.8203
+ },
+ "delay_d4_vs_d8_avg": {
+  "n": 117,
+  "median": -0.0029,
+  "ci": [
+   -0.0041,
+   -0.001
+  ],
+  "median_r_bank": 0.8736,
+  "median_r_d8": 0.8801
+ },
+ "delay_d4_holds": true,
+ "bank_vs_cnn_finetuned_native": {
+  "n": 117,
+  "median": -0.0094,
+  "ci": [
+   -0.0128,
+   -0.0051
+  ]
+ },
+ "bank_vs_cnn_exc_native": {
+  "n": 117,
+  "median": 0.1251,
+  "ci": [
+   0.1119,
+   0.1392
+  ]
+ },
+ "bank_vs_oasis_native": {
+  "n": 117,
+  "median": 0.0365,
+  "ci": [
+   0.0242,
+   0.0407
+  ]
+ },
+ "bank_vs_cnn_finetuned_nu8": {
+  "n": 117,
+  "median": 0.0005,
+  "ci": [
+   -0.0013,
+   0.0038
+  ]
+ },
+ "bank_vs_cnn_exc_nu8": {
+  "n": 117,
+  "median": 0.1254,
+  "ci": [
+   0.1148,
+   0.1367
+  ]
+ },
+ "bank_vs_oasis_nu8": {
+  "n": 117,
+  "median": 0.0458,
+  "ci": [
+   0.0359,
+   0.056
+  ]
+ },
+ "bank_vs_cnn_finetuned_avg": {
+  "n": 117,
+  "median": -0.0017,
+  "ci": [
+   -0.0044,
+   -0.0007
+  ]
+ },
+ "bank_vs_cnn_exc_avg": {
+  "n": 117,
+  "median": 0.1299,
+  "ci": [
+   0.1248,
+   0.1428
+  ]
+ },
+ "bank_vs_oasis_avg": {
+  "n": 117,
+  "median": 0.0392,
+  "ci": [
+   0.0329,
+   0.0472
+  ]
+ },
+ "gcamp8_bank_vs_gcamp7f_bank_native": {
+  "n": 4,
+  "median": -0.0341,
+  "ci": [
+   -0.037,
+   -0.0144
+  ],
+  "values": [
+   -0.0364,
+   -0.037,
+   -0.0317,
+   -0.0144
+  ]
+ },
+ "gcamp8_bank_vs_gcamp7f_bank_nu8": {
+  "n": 4,
+  "median": -0.0209,
+  "ci": [
+   -0.0366,
+   0.0021
+  ],
+  "values": [
+   0.0021,
+   -0.0366,
+   -0.0283,
+   -0.0135
+  ]
+ },
+ "gcamp8_bank_vs_gcamp7f_bank_avg": {
+  "n": 4,
+  "median": -0.0253,
+  "ci": [
+   -0.0365,
+   -0.014
+  ],
+  "values": [
+   -0.0201,
+   -0.0365,
+   -0.0306,
+   -0.014
+  ]
+ }
+}

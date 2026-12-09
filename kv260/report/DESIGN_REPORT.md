@@ -1,6 +1,6 @@
-# Systolic Array GRU (SA-GRU) on the Kria KV260: design report
+# SA-GRU on the Kria KV260: design report
 
-Status: **final, 2026-11-30, with the follow-up (N0 to N5), the third round (C0 to C4, C6), the fourth round (E0 to E7; section 12) and the overnight optimization run (O0 to O6; section 13).** A later run compared the FPGA with the laptop's GPU (section 7, "Against the laptop"; `GPU_REPORT.md`). An offline run on 2026-12-01 tested parallel delays, physics-informed training and Bayesian baselines (section 14; `PHYSICS_REPORT.md`): no idea passed its gate, and the deployed model is unchanged. Every phase has run. The kernel runs bit-exact on the KV260 at 250 MHz, and both headline numbers are measured on the board. The follow-up added indicator and cell-type banks (kept, section 8) and tested multi-head look-ahead (not adopted, section 9). The third round (section 11) tested choosing banks and calibrating neurons automatically from the traces. No classifier, self-calibration or count-preserving fine-tune passed its gate, so banks stay metadata-driven, with a logged session-level indicator check as the recommended addition. The EXC test split has been used twice: once for the deployed model, once (labelled) for the follow-up's model families. The third round did not use it. The fourth round (section 12) found that the spike scale cannot be measured reliably from the traces, even at 120 Hz. Disagreement among diverse experts flags large-error frames slightly better than seed-only disagreement. Averaging the generalist at three output delays beats the single model at the same delay. It beats the deployed model on held-out datasets but not on EXC validation, and it costs two thirds of the ROI capacity. Every number carries its evidence label, and "not measured" means exactly that.
+Status: **final, 2026-11-30, with the follow-up (N0 to N5), the third round (C0 to C4, C6), the fourth round (E0 to E7; section 12) and the overnight optimization run (O0 to O6; section 13).** A later run compared the FPGA with the laptop's GPU (section 7, "Against the laptop"; `GPU_REPORT.md`). An offline run on 2026-12-01 tested parallel delays, physics-informed training and Bayesian baselines (section 14; `PHYSICS_REPORT.md`): no idea passed its gate, and the deployed model is unchanged. A further offline run tested whether a 5-frame (167 ms) delay can reach 90% of the maximum at the highest noise (note at the end of section 14; `D5_REPORT.md`): it cannot, with models of any size. Every phase has run. The kernel runs bit-exact on the KV260 at 250 MHz, and both headline numbers are measured on the board. The follow-up added indicator and cell-type banks (kept, section 8) and tested multi-head look-ahead (not adopted, section 9). The third round (section 11) tested choosing banks and calibrating neurons automatically from the traces. No classifier, self-calibration or count-preserving fine-tune passed its gate, so banks stay metadata-driven, with a logged session-level indicator check as the recommended addition. The EXC test split has been used twice: once for the deployed model, once (labelled) for the follow-up's model families. The third round did not use it. The fourth round (section 12) found that the spike scale cannot be measured reliably from the traces, even at 120 Hz. Disagreement among diverse experts flags large-error frames slightly better than seed-only disagreement. Averaging the generalist at three output delays beats the single model at the same delay. It beats the deployed model on held-out datasets but not on EXC validation, and it costs two thirds of the ROI capacity. Every number carries its evidence label, and "not measured" means exactly that.
 
 Evidence labels:
 
@@ -874,6 +874,15 @@ All numbers are [float-sim]: 3 seeds, EXC validation (28 cell groups) and the he
 - **The smoother is not plausible on this FPGA** [analytic]: 12,000 to 91,000 multiplies per neuron per frame against the GRU's 864, and 50 to 383 kbit of state against 192 bits, which is room for 30 to 240 neurons on the 42 URAM in use.
 - **F₀ predicts a cell's spike size within an indicator** (Spearman's ρ -0.5 to -0.9 in the four datasets with enough cells; log-log slope about -0.8) [descriptive]. As an extra input trained across indicator variants it did not help; its use as a per-cell calibration input inside an indicator-specific bank is untested.
 
+**Note: d = 5 (167 ms) at high noise** (a later offline run, 2026-12-01; `PROMPT_D5.md`, `D5_REPORT.md`). d = 5 (167 ms) does not reach 90% of the maximum at the highest noise; the limit is information. The target was median r >= 0.534 at nu = 8 on EXC validation (90% of the 16-unit d = 16 model's 0.593); the 16-unit d = 5 model has 0.484. All four pre-registered tests failed [float-sim unless stated]:
+
+- **No hardware limit (HQ1):** GRU 128, GRU 256, GRU 128 + 128 and a dilated causal CNN (58 to 229 times the multiplies) reach 0.498 to 0.509; the best is 85.8% of the maximum. The same two-layer model at d = 16 reaches 0.630, so capacity worth +0.04 with 16 frames of look-ahead is worth about +0.01 with 5.
+- **Sized for the FPGA (HQ2):** the best feasible model, GRU 48, reaches 0.509 at nu = 8 in 12-bit fixed point [fixed-sim]. It would cost 7,200 multiplies per neuron-frame, 69% of the DSPs and a kernel with its state in DDR [analytic]. It is not a bank on the existing kernel.
+- **High-noise training (HQ3)** gains +0.004 (weighted loss) and +0.002 (routed specialist). **Distillation from the d = 16 teacher (HQ4)** gains +0.003. Each gate needed +0.02.
+- **Context:** the smoother at lag 5 is below the GRU on EXC validation (-0.02 at nu = 8). The GCaMP8 bank at d = 5 is within 0.007 of the 267 ms bank at nu = 8 on held-out GCaMP8 cells (+0.005 native, -0.000 averaged), so for fast indicators 167 ms costs almost nothing.
+
+Nothing changes in the deployed model, banks or kernel.
+
 ## 15. Limitations and threats to validity
 
 - **Selection on validation.** Model and format choices used the same 28 validation groups, which favours the selected options by an unmeasured amount.
@@ -931,6 +940,7 @@ All numbers are [float-sim]: 3 seeds, EXC validation (28 cell groups) and the he
    - Per-cell spike size as a model input (estimated, not oracle), and a windowed model for cross-indicator generalization: both are hypotheses from the overnight algorithm track, not results.
    - Earlier items the run closed: the delay ensemble runs bit-exact on the board at 19,114 ROIs; the GCaMP8 delay ensemble was tested (+0.006 r, not worth three slots).
 5. **After the physics run (section 14):** F₀ as a per-cell calibration input inside an indicator-specific bank; a confirmation of the neuropil input's lower count error (one unregistered observation); the smoother's output as a training target for a bank on an indicator without ground truth; a coarser-grid smoother on the host. All are hypotheses, not results; the list is in `PLAN.md`.
+6. **After the d = 5 run (note at the end of section 14):** none of its models is proposed. A shorter delay is plausible only per indicator: the GCaMP8 bank at d = 5 is within 0.007 of the 267 ms bank. A d = 5 GCaMP8 bank in the library, like the d = 4 one, is a user decision.
 6. **After the GPU run (`GPU_REPORT.md`):** three designs are built, meet timing at 250 MHz [post-impl], and are unverified on the board (the two-lane kernel, timing met at 250 MHz with +0.002 ns; the doorbell kernel with clock gate and fused readout, +0.108 ns; the DDR state cache without the clock gate, +0.124 ns). The list of what is left is in `PLAN.md`.
 
 ## 17. Reproduction
@@ -948,6 +958,13 @@ vivado -mode batch -source hw/vivado/create_bd.tcl -tclargs <ip_repo> <out_dir> 
 dtc -@ -O dtb -o sagru.dtbo hw/overlay/sagru.dtso   # app folder /lib/firmware/xilinx/sagru: sagru.bit.bin, sagru.dtbo, shell.json
 python sw/board/deploy.py --bit <sagru.bit.bin>        # u-dma-buf for the running kernel, bitstream, host build, verify
 python sw/board/run_board_bench.py --label <label> --rt; python sw/board/measure_power.py
+# the two measured bitstreams (sections 7 and 13): exact sources, md5 and commands in hw/builds/README.md; full reproduction path in REPRODUCE.md
+python hls/scripts/synth_kernel.py --name ip_k1_c4_n57344_wide --defines SG_C=4 SG_NMAX=57344 --steps csim synth package --extra package.output.format=ip_catalog   # burst build, from hw/builds/k1_c4_burst_250mhz
+vivado -mode batch -source hw/vivado/create_bd.tcl -tclargs <ip>/comp/hls/impl/ip <out_dir> 250 xilinx.com:kv260_som:part0:1.4 8 Performance_ExplorePostRoutePhysOpt   # -> md5 d789a468 (2.32 ms; r 0.827 on the board)
+python hls/scripts/synth_kernel.py --name ip_v3a_c8_n57344_300 --tag h16d8relu_w12h12_v3 --defines SG_C=8 SG_NMAX=57344 SG_V3_OFFSET SG_V3_WIDEMAP --clock-ns 3.333 --steps csim synth package --extra package.output.format=ip_catalog   # v3 C = 8, from hw/builds/v3a_c8_250mhz
+vivado -mode batch -source hw/vivado/create_bd.tcl -tclargs <ip>/comp/hls/impl/ip <out_dir> 250 xilinx.com:kv260_som:part0:1.4 6 Performance_ExplorePostRoutePhysOpt 1   # -> md5 40be675e (0.61 ms)
+python sw/board/deploy_v3.py --bit <sagru.bit.bin> --mhz 250   # overlay hw/overlay/sagru_v3.dtso compiled on the board, earlier golden tags re-verified
+sudo taskset -c 3 chrt -f 50 ./sagru_host2 prof 0xA0000000 golden h16d8relu_w12h12 57344 900 1 c8_single_paced_hybrid hdr=1,cfg=o1,v3=1,cyc=2   # on the board: the 0.61 ms row
 python sw/board/measure_l3.py --app sagru --bit /lib/firmware/xilinx/sagru/sagru.bit.bin --label sagru; python sw/board/measure_dfx.py
 python ref/final_test.py; python ref/board_test.py export|run-board|score      # test split, once
 python hls/scripts/reconfig_model.py; python hls/scripts/plot_phase6.py; python hls/scripts/plot_phase5.py; python sw/board/plot_phase7.py
@@ -986,6 +1003,15 @@ python ml/r4_bayes_input.py eval --sets val --out results/r_eval_r4_val.csv.gz; 
 python ml/r_eval.py names --names prep4:4 prep8:8 --out results/r_eval_r4prep.csv.gz; python ml/r_eval.py post
 python ml/r5_extras.py train; python ml/r5_extras.py eval; python ml/r5_posthoc.py                           # R5
 python ml/r_summary.py all; python ml/r_plot.py; python report/figures/render_png.py phys_delay_curve
+# d = 5 run (PROMPT_D5.md); the EXC test split is not used
+python ml/q_cost.py; python ml/q_run.py g16; python ml/q_eval.py g16d5:5 sep16:16 --out results/q_eval_q0.csv.gz            # Q0
+python ml/q_run.py --stage A <model>:lr=<lr> ... --seeds 0; python ml/q_eval.py <model>d5_lr<lr>:5 ... --stage A --seeds 0 --levels native 8 --out results/q_eval_stagea.csv.gz
+python ml/q_run.py g256:lr=5e-3 gg128:lr=2e-3 g128:lr=5e-3 tcn64:lr=1e-3 gg128:lr=2e-3:d=16; python ml/q_eval.py <variants> --batch 16 --out results/q_eval_q2*.csv.gz   # Q2
+python ml/q_run.py g32 g48 g64 gg32; python ml/q_eval.py g32d5:5 g48d5:5 g64d5:5 gg32d5:5 avg3:g32d5:5 avg3:g48d5:5 --out results/q_eval_q3.csv.gz
+python ml/q_fixed.py ranges g16d5 g32d5 g48d5; python ml/q_fixed.py eval sep5 g32d5 g48d5 --avg3 g32d5 g48d5 --procs 3          # Q3
+python ml/q_router.py; python ml/q_run.py g48:hi=1 g48:spec=1 g48:teach=gg128d16_lr2e-3                                         # Q4, Q5
+python ml/q_eval.py g48d5_hi:5 route:g48d5_spec:g48d5:5 g48d5_spec:5 --theta 5.0698 --out results/q_eval_q4.csv.gz; python ml/q_eval.py g48d5_tgg128d16_lr2e-3:5 --out results/q_eval_q5.csv.gz
+python ml/n1_banks.py --group gcamp8 --variants a --delay 5; python ml/q_summary.py all
 ```
 
-Lab notebook with every command, result file and decision: `EXPERIMENTS.md`. Plan and status: `PLAN.md`. Toolchain: `env/TOOLCHAIN_REPORT.md`.
+Lab notebook with every command, result file and decision: `EXPERIMENTS.md`. Plan and status: `PLAN.md`. Toolchain: `env/TOOLCHAIN_REPORT.md`; board set-up: `env/BOARD_SETUP.md`. Test split: `data/splits.json` (the 28 test cell groups also in `data/test_cell_groups.txt`).
