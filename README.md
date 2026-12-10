@@ -1,7 +1,7 @@
 # EECS298-Project
 Hardware Accelerator Project for UCI's EECS298 Class. 
 
-**GRU-Based FPGA Acceleration for Calcium-Imaging Spike Inference**: Aidan Fernandez, Areeb Sheik, Ben Le, Yue Yu.
+**GRU-Based FPGA Acceleration for Calcium-Imaging Spike Inference**: Aidan Fernandez, Areeb Sheikh, Ben Le, Yue Yu.
 
 A compact causal GRU reads one ΔF/F sample per neuron per imaging frame and outputs that neuron's spike rate. The presented design is the **Systolic Array GRU (SA-GRU)** in [kv260/](kv260/): a fixed-point HLS kernel on the AMD Kria KV260 that streams every neuron through one pipeline, keeping each neuron's hidden state and all weights on chip. The model has 16 hidden units, a ReLU readout and a 267 ms output delay.
 
