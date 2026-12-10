@@ -3,7 +3,7 @@ Hardware Accelerator Project for UCI's EECS298 Class.
 
 **GRU-Based FPGA Acceleration for Calcium-Imaging Spike Inference**: Aidan Fernandez, Areeb Sheikh, Ben Le, Yue Yu.
 
-A compact causal GRU reads one ΔF/F sample per neuron per imaging frame and outputs that neuron's spike rate. The presented design is the **Systolic Array GRU (SA-GRU)** in [kv260/](kv260/): a fixed-point HLS kernel on the AMD Kria KV260 that streams every neuron through one pipeline, keeping each neuron's hidden state and all weights on chip. The model has 16 hidden units, a ReLU readout and a 267 ms output delay.
+A compact causal GRU reads one ΔF/F sample per neuron per imaging frame and outputs that neuron's spike rate. The presented design is **SA-GRU** in [kv260/](kv260/): a fixed-point HLS kernel on the AMD Kria KV260 that streams every neuron through one pipeline, keeping each neuron's hidden state and all weights on chip. The model has 16 hidden units, a ReLU readout and a 267 ms output delay.
 
 Headline results, all measured on the board ([kv260/README.md](kv260/README.md), [design report](kv260/report/DESIGN_REPORT.md)):
 
@@ -12,7 +12,7 @@ Headline results, all measured on the board ([kv260/README.md](kv260/README.md),
 | Neurons in real time at 30 Hz | **57,344**, at **0.61 ms** p99 per frame end to end (kernel alone 0.46 ms), under 2% of the 33.3 ms frame |
 | Accuracy | Median r **0.827** against ground truth on the test split at native noise; every board output equals the fixed-point model's (22.4 million outputs) |
 | Power | 3.29 W for the whole SOM, with the PL clock at 250 MHz only while a frame runs |
-| Against the board's Arm cores | 54× faster than all four A53 cores at 10,000 neurons (first board version) |
+| Against the board's Arm cores | 54× faster than all four A53 cores at 10,000 neurons (kernel v2, C = 4) |
 
 The step-by-step plan, exit checks and owners are in [ROADMAP.md](ROADMAP.md). Tool versions are pinned in [VERSIONS.md](VERSIONS.md). The other folders hold the team's earlier GRU kernel and the model-selection studies; their models and protocols differ from SA-GRU's, so their numbers are not comparable with the table above.
 

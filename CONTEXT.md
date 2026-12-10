@@ -2,7 +2,7 @@
 
 A compact causal recurrent model turns each neuron's ΔF/F samples into a spike rate, trained in floating point and run as a fixed-point kernel on the KV260 that serves many neurons per imaging frame.
 
-The presented design is the **SA-GRU** (Systolic Array GRU) in `kv260/`, which keeps its own terms in its README and design report. The terms below are those of the model-selection code in `train/`, `quant/` and `hls/`.
+The presented design is **SA-GRU** in `kv260/`, which keeps its own terms in its README and design report. The terms below are those of the model-selection code in `train/`, `quant/` and `hls/`.
 
 ## Language
 
