@@ -1,0 +1,10 @@
+{
+ "mean_over_levels": 0.0061,
+ "ci": [
+  0.0054,
+  0.0067
+ ],
+ "worst_level": 0.0032,
+ "groups": 117,
+ "gate_pass": false
+}

@@ -1,0 +1,81 @@
+decay,check,grid,states,sigma,delay,r,bias,note
+tau 0.6 s,true parameters,default,139,0.03,0,0.8278,0.006,
+tau 0.6 s,true parameters,default,139,0.03,2,0.9959,0.001,
+tau 0.6 s,true parameters,default,139,0.03,4,0.9998,0.0001,
+tau 0.6 s,true parameters,default,139,0.03,8,0.9999,0.0,
+tau 0.6 s,"calibration: sum of E[n], full smoothing / true (all frames); lag 14 / true (frames 64 to T - 64)",default,139,0.03,,,,11332 / 11333; 11114 / 11114
+tau 0.6 s,true parameters,double,276,0.03,0,0.8279,0.0058,
+tau 0.6 s,true parameters,double,276,0.03,2,0.996,0.0008,
+tau 0.6 s,true parameters,double,276,0.03,4,0.9999,0.0001,
+tau 0.6 s,true parameters,double,276,0.03,8,0.9999,0.0,
+tau 0.6 s,grid convergence: largest and mean |default - double| of the estimate (spikes per frame),,,0.03,,,,"0.0990, 0.00002"
+tau 0.6 s,true parameters,default,139,0.1,0,0.5431,0.0079,
+tau 0.6 s,true parameters,default,139,0.1,2,0.8091,0.0032,
+tau 0.6 s,true parameters,default,139,0.1,4,0.8732,0.0017,
+tau 0.6 s,true parameters,default,139,0.1,8,0.8952,0.0007,
+tau 0.6 s,"calibration: sum of E[n], full smoothing / true (all frames); lag 14 / true (frames 64 to T - 64)",default,139,0.1,,,,11335 / 11333; 11106 / 11114
+tau 0.6 s,true parameters,double,276,0.1,0,0.5431,0.0083,
+tau 0.6 s,true parameters,double,276,0.1,2,0.8092,0.0037,
+tau 0.6 s,true parameters,double,276,0.1,4,0.873,0.002,
+tau 0.6 s,true parameters,double,276,0.1,8,0.8953,0.0005,
+tau 0.6 s,grid convergence: largest and mean |default - double| of the estimate (spikes per frame),,,0.1,,,,"0.0179, 0.00017"
+tau 0.6 s,true parameters,default,139,0.3,0,0.2144,0.0124,
+tau 0.6 s,true parameters,default,139,0.3,2,0.3779,0.0094,
+tau 0.6 s,true parameters,default,139,0.3,4,0.4697,0.0075,
+tau 0.6 s,true parameters,default,139,0.3,8,0.5352,0.0054,
+tau 0.6 s,"calibration: sum of E[n], full smoothing / true (all frames); lag 14 / true (frames 64 to T - 64)",default,139,0.3,,,,11344 / 11333; 11144 / 11114
+tau 0.6 s,true parameters,double,276,0.3,0,0.2144,0.0124,
+tau 0.6 s,true parameters,double,276,0.3,2,0.3779,0.0095,
+tau 0.6 s,true parameters,double,276,0.3,4,0.4697,0.0075,
+tau 0.6 s,true parameters,double,276,0.3,8,0.5352,0.0055,
+tau 0.6 s,grid convergence: largest and mean |default - double| of the estimate (spikes per frame),,,0.3,,,,"0.0019, 0.00001"
+tau 0.6 s,"self-calibration, poisson firing, start A = 0.08: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0400)",,,0.1,,,,0.118 / -0.009 / 0.113 / 0.1106; A 10th-90th percentile 0.115-0.121; log-likelihood per frame 1.5355
+tau 0.6 s,"self-calibration, poisson firing, start A = 0.16: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0400)",,,0.1,,,,0.178 / 0.054 / 0.112 / 0.0540; A 10th-90th percentile 0.171-0.185; log-likelihood per frame 1.5553
+tau 0.6 s,"self-calibration, poisson firing, start A = 0.32: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0400)",,,0.1,,,,0.249 / 0.051 / 0.109 / 0.0400; A 10th-90th percentile 0.245-0.253; log-likelihood per frame 1.5806
+tau 0.6 s,"self-calibration, poisson firing, start A = 0.64: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0400)",,,0.1,,,,0.288 / 0.078 / 0.120 / 0.0296; A 10th-90th percentile 0.270-0.303; log-likelihood per frame 1.5179
+tau 0.6 s,"self-calibration, poisson firing, start chosen per neuron by likelihood: median A (true 0.25)",,,0.1,,,,"0.249; 10th-90th percentile 0.245-0.253; with these parameters r / bias at d = 4: 0.9286 / -0.020, at d = 8: 0.9411 / -0.004"
+tau 0.6 s,"self-calibration, bursty firing, start A = 0.08: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0393)",,,0.1,,,,0.112 / -0.059 / 0.113 / 0.1378; A 10th-90th percentile 0.109-0.114; log-likelihood per frame 1.5118
+tau 0.6 s,"self-calibration, bursty firing, start A = 0.16: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0393)",,,0.1,,,,0.173 / 0.028 / 0.111 / 0.0627; A 10th-90th percentile 0.168-0.176; log-likelihood per frame 1.5481
+tau 0.6 s,"self-calibration, bursty firing, start A = 0.32: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0393)",,,0.1,,,,0.294 / 0.043 / 0.110 / 0.0345; A 10th-90th percentile 0.281-0.307; log-likelihood per frame 1.5861
+tau 0.6 s,"self-calibration, bursty firing, start A = 0.64: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0393)",,,0.1,,,,0.423 / 0.058 / 0.123 / 0.0216; A 10th-90th percentile 0.374-0.488; log-likelihood per frame 1.5210
+tau 0.6 s,"self-calibration, bursty firing, start chosen per neuron by likelihood: median A (true 0.25)",,,0.1,,,,"0.294; 10th-90th percentile 0.281-0.307; with these parameters r / bias at d = 4: 0.9603 / -0.157, at d = 8: 0.9655 / -0.134"
+tau 1.6 s,true parameters,default,367,0.03,0,0.8249,0.0058,
+tau 1.6 s,true parameters,default,367,0.03,2,0.9953,0.0008,
+tau 1.6 s,true parameters,default,367,0.03,4,0.9996,0.0001,
+tau 1.6 s,true parameters,default,367,0.03,8,0.9995,0.0,
+tau 1.6 s,"calibration: sum of E[n], full smoothing / true (all frames); lag 14 / true (frames 64 to T - 64)",default,367,0.03,,,,11332 / 11333; 11113 / 11114
+tau 1.6 s,true parameters,double,732,0.03,0,0.8251,0.0058,
+tau 1.6 s,true parameters,double,732,0.03,2,0.9953,0.0008,
+tau 1.6 s,true parameters,double,732,0.03,4,0.9996,0.0,
+tau 1.6 s,true parameters,double,732,0.03,8,0.9996,0.0,
+tau 1.6 s,grid convergence: largest and mean |default - double| of the estimate (spikes per frame),,,0.03,,,,"0.0967, 0.00003"
+tau 1.6 s,true parameters,default,367,0.1,0,0.5113,0.0087,
+tau 1.6 s,true parameters,default,367,0.1,2,0.7837,0.0039,
+tau 1.6 s,true parameters,default,367,0.1,4,0.8575,0.002,
+tau 1.6 s,true parameters,default,367,0.1,8,0.8841,0.0005,
+tau 1.6 s,"calibration: sum of E[n], full smoothing / true (all frames); lag 14 / true (frames 64 to T - 64)",default,367,0.1,,,,11325 / 11333; 11102 / 11114
+tau 1.6 s,true parameters,double,732,0.1,0,0.5114,0.0089,
+tau 1.6 s,true parameters,double,732,0.1,2,0.7835,0.0044,
+tau 1.6 s,true parameters,double,732,0.1,4,0.8576,0.0025,
+tau 1.6 s,true parameters,double,732,0.1,8,0.8839,0.0006,
+tau 1.6 s,grid convergence: largest and mean |default - double| of the estimate (spikes per frame),,,0.1,,,,"0.0213, 0.00021"
+tau 1.6 s,true parameters,default,367,0.3,0,0.1945,0.0125,
+tau 1.6 s,true parameters,default,367,0.3,2,0.3493,0.0096,
+tau 1.6 s,true parameters,default,367,0.3,4,0.4427,0.0076,
+tau 1.6 s,true parameters,default,367,0.3,8,0.5143,0.0054,
+tau 1.6 s,"calibration: sum of E[n], full smoothing / true (all frames); lag 14 / true (frames 64 to T - 64)",default,367,0.3,,,,11328 / 11333; 11142 / 11114
+tau 1.6 s,true parameters,double,732,0.3,0,0.1945,0.0125,
+tau 1.6 s,true parameters,double,732,0.3,2,0.3494,0.0096,
+tau 1.6 s,true parameters,double,732,0.3,4,0.4428,0.0076,
+tau 1.6 s,true parameters,double,732,0.3,8,0.5143,0.0054,
+tau 1.6 s,grid convergence: largest and mean |default - double| of the estimate (spikes per frame),,,0.3,,,,"0.0006, 0.00001"
+tau 1.6 s,"self-calibration, poisson firing, start A = 0.08: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0400)",,,0.1,,,,0.134 / 0.042 / 0.129 / 0.0754; A 10th-90th percentile 0.126-0.140; log-likelihood per frame 1.4101
+tau 1.6 s,"self-calibration, poisson firing, start A = 0.16: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0400)",,,0.1,,,,0.248 / 0.053 / 0.123 / 0.0399; A 10th-90th percentile 0.244-0.251; log-likelihood per frame 1.4505
+tau 1.6 s,"self-calibration, poisson firing, start A = 0.32: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0400)",,,0.1,,,,0.313 / 0.191 / 0.144 / 0.0218; A 10th-90th percentile 0.301-0.332; log-likelihood per frame 1.3495
+tau 1.6 s,"self-calibration, poisson firing, start A = 0.64: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0400)",,,0.1,,,,0.376 / 0.251 / 0.153 / 0.0152; A 10th-90th percentile 0.360-0.401; log-likelihood per frame 1.2948
+tau 1.6 s,"self-calibration, poisson firing, start chosen per neuron by likelihood: median A (true 0.25)",,,0.1,,,,"0.248; 10th-90th percentile 0.244-0.251; with these parameters r / bias at d = 4: 0.9059 / -0.054, at d = 8: 0.9258 / -0.009"
+tau 1.6 s,"self-calibration, bursty firing, start A = 0.08: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0393)",,,0.1,,,,0.106 / -0.022 / 0.130 / 0.1045; A 10th-90th percentile 0.102-0.110; log-likelihood per frame 1.3708
+tau 1.6 s,"self-calibration, bursty firing, start A = 0.16: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0393)",,,0.1,,,,0.181 / 0.059 / 0.127 / 0.0526; A 10th-90th percentile 0.177-0.185; log-likelihood per frame 1.4322
+tau 1.6 s,"self-calibration, bursty firing, start A = 0.32: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0393)",,,0.1,,,,0.333 / 0.026 / 0.130 / 0.0306; A 10th-90th percentile 0.319-0.344; log-likelihood per frame 1.4301
+tau 1.6 s,"self-calibration, bursty firing, start A = 0.64: median A / b / sigma / rate (true 0.25 / 0.05 / 0.1 / 0.0393)",,,0.1,,,,0.558 / 0.129 / 0.155 / 0.0142; A 10th-90th percentile 0.508-0.603; log-likelihood per frame 1.3004
+tau 1.6 s,"self-calibration, bursty firing, start chosen per neuron by likelihood: median A (true 0.25)",,,0.1,,,,"0.313; 10th-90th percentile 0.179-0.337; with these parameters r / bias at d = 4: 0.9420 / +0.034, at d = 8: 0.9495 / +0.067"

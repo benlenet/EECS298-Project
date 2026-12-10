@@ -1,0 +1,8 @@
+deployed model: H 16, relu, delay 8, target gauss; payload check passed
+deployed float  score 0.6969  native 0.8254
+deployed fixed  score 0.6954  native 0.8267
+finalist 331d76a5307b seed 0 score 0.6953
+finalist a525885bfa96 seed 1 score 0.6993
+finalist 86d3ff807f1f seed 3 score 0.6918
+cnn 903f0f0b8a35.pt score 0.7138
+wrote results/final_test.json in 86 s

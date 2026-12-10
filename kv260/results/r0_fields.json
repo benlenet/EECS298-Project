@@ -1,0 +1,5101 @@
+{
+ "DS01-OGB1-m-V1": {
+  "files": 21,
+  "trials": 21,
+  "top_level": {
+   "CAttached": 21
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 21,
+    "trials": 21,
+    "files_with_data": 21,
+    "trials_with_data": 21,
+    "example": {
+     "shape": [
+      526,
+      1
+     ],
+     "dtype": "int32",
+     "min": 100.0,
+     "max": 4733500.0,
+     "median": 2784200.0
+    }
+   },
+   "fluo_mean": {
+    "files": 21,
+    "trials": 21,
+    "files_with_data": 21,
+    "trials_with_data": 21,
+    "example": {
+     "shape": [
+      5576,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.12767,
+     "max": 0.6062,
+     "median": 0.06013
+    }
+   },
+   "fluo_time": {
+    "files": 21,
+    "trials": 21,
+    "files_with_data": 21,
+    "trials_with_data": 21,
+    "example": {
+     "shape": [
+      1,
+      5576
+     ],
+     "dtype": "float64",
+     "min": 0.08615490652192642,
+     "max": 480.39975876626175,
+     "median": 240.24295683639184
+    }
+   }
+  },
+  "rate_hz": [
+   9.743000000000013,
+   11.606999999999992,
+   12.174999999999885
+  ],
+  "first_sample_frames": [
+   0.9999999999999623,
+   0.9999999999999921,
+   0.9999999999999982,
+   0.9999999999999993,
+   1.0000000000000357
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS02-OGB1-2-m-V1": {
+  "files": 16,
+  "trials": 47,
+  "top_level": {
+   "CAttached": 16
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 16,
+    "trials": 47,
+    "files_with_data": 16,
+    "trials_with_data": 47,
+    "example": {
+     "shape": [
+      69,
+      1
+     ],
+     "dtype": "int32",
+     "min": 53040.0,
+     "max": 1483009.0,
+     "median": 787729.0
+    }
+   },
+   "fluo_mean": {
+    "files": 16,
+    "trials": 47,
+    "files_with_data": 16,
+    "trials_with_data": 47,
+    "example": {
+     "shape": [
+      2318,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.07043357982876697,
+     "max": 0.380874739789572,
+     "median": 0.02822462035399517
+    }
+   },
+   "fluo_time": {
+    "files": 16,
+    "trials": 47,
+    "files_with_data": 16,
+    "trials_with_data": 47,
+    "example": {
+     "shape": [
+      2318,
+      1
+     ],
+     "dtype": "float64",
+     "min": 0.14329999999999998,
+     "max": 148.4333,
+     "median": 74.2883
+    }
+   }
+  },
+  "rate_hz": [
+   7.812499999999993,
+   15.624999999999986,
+   15.624999999999986
+  ],
+  "first_sample_frames": [
+   1.5398437499999984,
+   2.239062499999998,
+   2.239062499999998,
+   2.239062499999998,
+   2.239062499999998
+  ],
+  "first_sample_distinct": 2,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS03-Cal520-m-S1": {
+  "files": 8,
+  "trials": 164,
+  "top_level": {
+   "CAttached": 8
+  },
+  "other_files": [],
+  "fields": {
+   "ephys_filtered": {
+    "files": 8,
+    "trials": 164,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 8,
+    "trials": 164,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_time": {
+    "files": 8,
+    "trials": 164,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 8,
+    "trials": 161,
+    "files_with_data": 8,
+    "trials_with_data": 137,
+    "example": {
+     "shape": [
+      1,
+      19
+     ],
+     "dtype": "float64",
+     "min": 206.9999999999772,
+     "max": 35913.49999999604,
+     "median": 12719.9999999986
+    }
+   },
+   "fluo_mean": {
+    "files": 8,
+    "trials": 161,
+    "files_with_data": 8,
+    "trials_with_data": 161,
+    "example": {
+     "shape": [
+      2047,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.003025477707006333,
+     "max": 0.660031847133758,
+     "median": 0.3261146496815286
+    }
+   },
+   "fluo_time": {
+    "files": 8,
+    "trials": 161,
+    "files_with_data": 8,
+    "trials_with_data": 161,
+    "example": {
+     "shape": [
+      1,
+      2047
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 4.0920000000000005,
+     "median": 2.0460000000000003
+    }
+   },
+   "pixel_nb": {
+    "files": 8,
+    "trials": 161,
+    "files_with_data": 8,
+    "trials_with_data": 161,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "uint8",
+     "min": 80.0,
+     "max": 80.0,
+     "median": 80.0
+    }
+   }
+  },
+  "rate_hz": [
+   499.99999999999955,
+   499.99999999999955,
+   500.0000000000551
+  ],
+  "first_sample_frames": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS04-OGB1-zf-pDp": {
+  "files": 15,
+  "trials": 45,
+  "top_level": {
+   "CAttached": 15
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 15,
+    "trials": 45,
+    "files_with_data": 15,
+    "trials_with_data": 45,
+    "example": {
+     "shape": [
+      256,
+      256
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1004.4177777777778,
+     "median": 492.12166666666667
+    }
+   },
+   "F0": {
+    "files": 15,
+    "trials": 45,
+    "files_with_data": 15,
+    "trials_with_data": 45,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 734.5645308718362,
+     "max": 734.5645308718362,
+     "median": 734.5645308718362
+    }
+   },
+   "ROI_map_input": {
+    "files": 15,
+    "trials": 45,
+    "files_with_data": 15,
+    "trials_with_data": 45,
+    "example": {
+     "shape": [
+      256,
+      256
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "median": 0.0
+    }
+   },
+   "R_attached": {
+    "files": 14,
+    "trials": 44,
+    "files_with_data": 14,
+    "trials_with_data": 44,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 0.021890016571705813,
+     "max": 0.021890016571705813,
+     "median": 0.021890016571705813
+    }
+   },
+   "ephys_filtered": {
+    "files": 15,
+    "trials": 45,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 15,
+    "trials": 45,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 15,
+    "trials": 45,
+    "files_with_data": 15,
+    "trials_with_data": 42,
+    "example": {
+     "shape": [
+      40,
+      1
+     ],
+     "dtype": "int32",
+     "min": 75997.0,
+     "max": 1078259.0,
+     "median": 563948.0
+    }
+   },
+   "fluo_mean": {
+    "files": 15,
+    "trials": 45,
+    "files_with_data": 15,
+    "trials_with_data": 45,
+    "example": {
+     "shape": [
+      1,
+      900
+     ],
+     "dtype": "float64",
+     "min": -0.9830854935895575,
+     "max": 1.0940578802341077,
+     "median": 0.1174746651971364
+    }
+   },
+   "fluo_raw": {
+    "files": 15,
+    "trials": 45,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "fluo_time": {
+    "files": 15,
+    "trials": 45,
+    "files_with_data": 15,
+    "trials_with_data": 45,
+    "example": {
+     "shape": [
+      1,
+      900
+     ],
+     "dtype": "float64",
+     "min": 0.047228458049886624,
+     "max": 115.11922845804989,
+     "median": 57.58322845804989
+    }
+   },
+   "pixeltraces": {
+    "files": 15,
+    "trials": 45,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 15,
+    "trials": 45,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 15,
+    "trials": 45,
+    "files_with_data": 15,
+    "trials_with_data": 45,
+    "example": {
+     "shape": [
+      1,
+      100
+     ],
+     "dtype": "float64",
+     "min": -73.32225119547421,
+     "max": 0.0,
+     "median": -3.1921296256226483
+    }
+   },
+   "template_all": {
+    "files": 15,
+    "trials": 45,
+    "files_with_data": 15,
+    "trials_with_data": 45,
+    "example": {
+     "shape": [
+      100,
+      76
+     ],
+     "dtype": "float64",
+     "min": -230.73617708649485,
+     "max": 11.220819271662572,
+     "median": -2.7084736201082578
+    }
+   }
+  },
+  "rate_hz": [
+   7.512019230769236,
+   7.812499999999993,
+   7.812499999999993
+  ],
+  "first_sample_frames": [
+   0.3563368055555553,
+   0.41265725374732365,
+   0.45251420454545416,
+   0.5109967870257034,
+   0.5780239762931029
+  ],
+  "first_sample_distinct": 41,
+  "F0": [
+   321.1087443868372,
+   604.0726503124861,
+   955.4625170740742,
+   45
+  ],
+  "cell_types": {}
+ },
+ "DS05-Cal520-zf-pDp": {
+  "files": 5,
+  "trials": 16,
+  "top_level": {
+   "CAttached": 5
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 5,
+    "trials_with_data": 16,
+    "example": {
+     "shape": [
+      256,
+      256
+     ],
+     "dtype": "float64",
+     "min": 19.962222222222223,
+     "max": 381.6988888888889,
+     "median": 76.30055555555555
+    }
+   },
+   "F0": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 5,
+    "trials_with_data": 16,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 105.51565943106083,
+     "max": 105.51565943106083,
+     "median": 105.51565943106083
+    }
+   },
+   "ROI_map_input": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 5,
+    "trials_with_data": 16,
+    "example": {
+     "shape": [
+      256,
+      256
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "median": 0.0
+    }
+   },
+   "R_attached": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 5,
+    "trials_with_data": 16,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 0.042955370235729956,
+     "max": 0.042955370235729956,
+     "median": 0.042955370235729956
+    }
+   },
+   "ephys_filtered": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 5,
+    "trials_with_data": 16,
+    "example": {
+     "shape": [
+      219,
+      1
+     ],
+     "dtype": "int32",
+     "min": 42435.0,
+     "max": 1146597.0,
+     "median": 724132.0
+    }
+   },
+   "fluo_mean": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 5,
+    "trials_with_data": 16,
+    "example": {
+     "shape": [
+      1,
+      900
+     ],
+     "dtype": "float64",
+     "min": -0.8398480433620007,
+     "max": 6.624251705455326,
+     "median": 2.17282467539143
+    }
+   },
+   "fluo_raw": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "fluo_time": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 5,
+    "trials_with_data": 16,
+    "example": {
+     "shape": [
+      1,
+      340
+     ],
+     "dtype": "float64",
+     "min": 0.034055661274976216,
+     "max": 43.42605566127498,
+     "median": 21.730055661274978
+    }
+   },
+   "pixeltraces": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 5,
+    "trials_with_data": 16,
+    "example": {
+     "shape": [
+      1,
+      100
+     ],
+     "dtype": "float64",
+     "min": -45.270202332533394,
+     "max": 0.0,
+     "median": -1.0317994750381918
+    }
+   },
+   "template_all": {
+    "files": 5,
+    "trials": 16,
+    "files_with_data": 5,
+    "trials_with_data": 16,
+    "example": {
+     "shape": [
+      100,
+      209
+     ],
+     "dtype": "float64",
+     "min": -103.56687480850906,
+     "max": 11.607744088351584,
+     "median": -2.0635989500434397
+    }
+   }
+  },
+  "rate_hz": [
+   7.812499999999993,
+   7.812499999999993,
+   7.812499999999993
+  ],
+  "first_sample_frames": [
+   0.26605985371075147,
+   0.3395653197634507,
+   0.3759419212558741,
+   0.48399657211232694,
+   0.5733801376695924
+  ],
+  "first_sample_distinct": 16,
+  "F0": [
+   66.9178989730652,
+   147.41627831397153,
+   178.92257503485433,
+   16
+  ],
+  "cell_types": {}
+ },
+ "DS06-GCaMP6f-zf-aDp": {
+  "files": 8,
+  "trials": 23,
+  "top_level": {
+   "CAttached": 8
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 8,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      64,
+      256
+     ],
+     "dtype": "float64",
+     "min": 1.7947222222222223,
+     "max": 404.34305555555557,
+     "median": 99.63777777777779
+    }
+   },
+   "F0": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 8,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 76.15602149711104,
+     "max": 76.15602149711104,
+     "median": 76.15602149711104
+    }
+   },
+   "ROI_map_input": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 8,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      64,
+      256
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "median": 0.0
+    }
+   },
+   "R_attached": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 8,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 0.015544163039019135,
+     "max": 0.015544163039019135,
+     "median": 0.015544163039019135
+    }
+   },
+   "ephys_filtered": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 8,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      291,
+      1
+     ],
+     "dtype": "int32",
+     "min": 32340.0,
+     "max": 1166836.0,
+     "median": 564732.0
+    }
+   },
+   "fluo_mean": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 8,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      1,
+      3600
+     ],
+     "dtype": "float64",
+     "min": -0.7469732798684863,
+     "max": 6.728256962183814,
+     "median": 1.484852300081764
+    }
+   },
+   "fluo_raw": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "fluo_time": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 8,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      1,
+      3600
+     ],
+     "dtype": "float64",
+     "min": 0.06913543634907932,
+     "max": 119.84385543634917,
+     "median": 59.95649543634912
+    }
+   },
+   "pixeltraces": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 8,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      1,
+      100
+     ],
+     "dtype": "float64",
+     "min": -41.33649614747003,
+     "max": 4.127199785016273,
+     "median": -0.06448750100591383
+    }
+   },
+   "template_all": {
+    "files": 8,
+    "trials": 23,
+    "files_with_data": 8,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      100,
+      85
+     ],
+     "dtype": "float64",
+     "min": -322.11556630919677,
+     "max": 17.6050872849398,
+     "median": -0.25794995447031965
+    }
+   }
+  },
+  "rate_hz": [
+   30.048076923076543,
+   30.048076923076543,
+   30.048076923076543
+  ],
+  "first_sample_frames": [
+   1.6062361298726169,
+   1.786607292719525,
+   2.062806372548995,
+   2.144352727177929,
+   2.2665751689188918
+  ],
+  "first_sample_distinct": 23,
+  "F0": [
+   46.15925925925926,
+   69.78904720887851,
+   94.24420827094968,
+   23
+  ],
+  "cell_types": {}
+ },
+ "DS07-GCaMP6f-zf-dD": {
+  "files": 10,
+  "trials": 35,
+  "top_level": {
+   "CAttached": 10
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 10,
+    "trials_with_data": 35,
+    "example": {
+     "shape": [
+      64,
+      256
+     ],
+     "dtype": "float64",
+     "min": 10.820555555555556,
+     "max": 108.315,
+     "median": 47.40875
+    }
+   },
+   "F0": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 10,
+    "trials_with_data": 35,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 48.8614655864171,
+     "max": 48.8614655864171,
+     "median": 48.8614655864171
+    }
+   },
+   "ROI_map_input": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 10,
+    "trials_with_data": 35,
+    "example": {
+     "shape": [
+      64,
+      256
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "median": 0.0
+    }
+   },
+   "R_attached": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 10,
+    "trials_with_data": 35,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 0.06466592423762643,
+     "max": 0.06466592423762643,
+     "median": 0.06466592423762643
+    }
+   },
+   "ephys_filtered": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 10,
+    "trials_with_data": 35,
+    "example": {
+     "shape": [
+      110,
+      1
+     ],
+     "dtype": "int32",
+     "min": 1486.0,
+     "max": 1197881.0,
+     "median": 699793.5
+    }
+   },
+   "fluo_mean": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 10,
+    "trials_with_data": 35,
+    "example": {
+     "shape": [
+      1,
+      3600
+     ],
+     "dtype": "float64",
+     "min": -0.03161552435722637,
+     "max": 2.6798772851394506,
+     "median": 0.11486209176251787
+    }
+   },
+   "fluo_raw": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "fluo_time": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 10,
+    "trials_with_data": 35,
+    "example": {
+     "shape": [
+      1,
+      3600
+     ],
+     "dtype": "float64",
+     "min": 40.02705100974317,
+     "max": 119.83249100974322,
+     "median": 79.92977100974319
+    }
+   },
+   "pixeltraces": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 10,
+    "trials_with_data": 35,
+    "example": {
+     "shape": [
+      1,
+      100
+     ],
+     "dtype": "float64",
+     "min": -17.7824195949569,
+     "max": 3.1276422719177948,
+     "median": 0.0
+    }
+   },
+   "template_all": {
+    "files": 10,
+    "trials": 35,
+    "files_with_data": 10,
+    "trials_with_data": 35,
+    "example": {
+     "shape": [
+      100,
+      8
+     ],
+     "dtype": "float64",
+     "min": -21.99022656652413,
+     "max": 8.83478326790976,
+     "median": 0.0
+    }
+   }
+  },
+  "rate_hz": [
+   30.048076923072532,
+   30.048076923076543,
+   30.048076923076945
+  ],
+  "first_sample_frames": [
+   0.8563610722843348,
+   0.9114649598243758,
+   1.0079805461830331,
+   1.4374160192763188,
+   1202.7359077445108
+  ],
+  "first_sample_distinct": 34,
+  "F0": [
+   45.229821197988,
+   87.46076190850775,
+   167.2602731668884,
+   35
+  ],
+  "cell_types": {}
+ },
+ "DS08-GCaMP6f-zf-OB": {
+  "files": 9,
+  "trials": 23,
+  "top_level": {
+   "CAttached": 9
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 9,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      64,
+      256
+     ],
+     "dtype": "float64",
+     "min": 2.428611111111111,
+     "max": 299.41833333333335,
+     "median": 23.4075
+    }
+   },
+   "F0": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 9,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 70.65395651307742,
+     "max": 70.65395651307742,
+     "median": 70.65395651307742
+    }
+   },
+   "ROI_map_input": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 9,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      64,
+      256
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "median": 0.0
+    }
+   },
+   "R_attached": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 9,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": -25.844815115576782,
+     "max": -25.844815115576782,
+     "median": -25.844815115576782
+    }
+   },
+   "ephys_filtered": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 9,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      1366,
+      1
+     ],
+     "dtype": "int32",
+     "min": 4804.0,
+     "max": 1147850.0,
+     "median": 725405.0
+    }
+   },
+   "fluo_mean": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 9,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      1,
+      3600
+     ],
+     "dtype": "float64",
+     "min": -0.6556819578862138,
+     "max": 3.3970925246602763,
+     "median": 0.7097230880695863
+    }
+   },
+   "fluo_raw": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "fluo_time": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 9,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      1,
+      3600
+     ],
+     "dtype": "float64",
+     "min": 0.06338059987236763,
+     "max": 119.83810059987246,
+     "median": 59.95074059987241
+    }
+   },
+   "pixeltraces": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 9,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      1,
+      100
+     ],
+     "dtype": "float64",
+     "min": -9.28619528900261,
+     "max": 4.385147767225481,
+     "median": 0.0
+    }
+   },
+   "template_all": {
+    "files": 9,
+    "trials": 23,
+    "files_with_data": 9,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      100,
+      722
+     ],
+     "dtype": "float64",
+     "min": -13.413393196960172,
+     "max": 14.961092367401857,
+     "median": 0.0
+    }
+   }
+  },
+  "rate_hz": [
+   30.048076923076543,
+   30.048076923076543,
+   30.048076923077346
+  ],
+  "first_sample_frames": [
+   0.4755677753934135,
+   1.7453531096856278,
+   1.8314620758482816,
+   1.9828523218407639,
+   2.181006968845137
+  ],
+  "first_sample_distinct": 23,
+  "F0": [
+   38.06069075522493,
+   56.14105763430185,
+   152.87694287010316,
+   23
+  ],
+  "cell_types": {}
+ },
+ "DS09-GCaMP6f-m-V1": {
+  "files": 11,
+  "trials": 33,
+  "top_level": {
+   "CAttached": 11
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 11,
+    "trials_with_data": 33,
+    "example": {
+     "shape": [
+      256,
+      256
+     ],
+     "dtype": "float64",
+     "min": 119.39569444444444,
+     "max": 678.3036111111111,
+     "median": 263.1722222222222
+    }
+   },
+   "F0": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 11,
+    "trials_with_data": 33,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 169.55732018947515,
+     "max": 169.55732018947515,
+     "median": 169.55732018947515
+    }
+   },
+   "ROI_map_input": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 11,
+    "trials_with_data": 33,
+    "example": {
+     "shape": [
+      256,
+      256
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "median": 0.0
+    }
+   },
+   "R_attached": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_filtered": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 11,
+    "trials_with_data": 33,
+    "example": {
+     "shape": [
+      196,
+      1
+     ],
+     "dtype": "float64",
+     "min": 23467.000000779022,
+     "max": 2382724.000079098,
+     "median": 1275778.5000423514
+    }
+   },
+   "fluo_mean": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 11,
+    "trials_with_data": 33,
+    "example": {
+     "shape": [
+      1,
+      14400
+     ],
+     "dtype": "float64",
+     "min": -0.0928040740650358,
+     "max": 2.518516431612765,
+     "median": 0.1231763325798464
+    }
+   },
+   "fluo_raw": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "fluo_time": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 11,
+    "trials_with_data": 33,
+    "example": {
+     "shape": [
+      1,
+      14400
+     ],
+     "dtype": "float64",
+     "min": 0.008586328020479515,
+     "max": 239.75193632799886,
+     "median": 119.88026132800968
+    }
+   },
+   "pixeltraces": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 11,
+    "trials_with_data": 33,
+    "example": {
+     "shape": [
+      2001,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.0669585975539865,
+     "max": 0.23686885408338165,
+     "median": -0.00022029265976562193
+    }
+   },
+   "template_all": {
+    "files": 11,
+    "trials": 33,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   }
+  },
+  "rate_hz": [
+   60.060060060065474,
+   60.060060060065474,
+   60.060060060065474
+  ],
+  "first_sample_frames": [
+   0.4244405291790307,
+   0.4514855684867878,
+   0.46620956603676167,
+   0.48765456216243247,
+   0.539527031940889
+  ],
+  "first_sample_distinct": 28,
+  "F0": [
+   109.85539144014555,
+   190.7026019508013,
+   449.7426063178038,
+   33
+  ],
+  "cell_types": {}
+ },
+ "DS10-GCaMP6f-m-V1-neuropil-corrected": {
+  "files": 23,
+  "trials": 23,
+  "top_level": {
+   "CAttached": 23
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 23,
+    "trials": 23,
+    "files_with_data": 23,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      231,
+      1
+     ],
+     "dtype": "float64",
+     "min": 21100.262059428198,
+     "max": 1258061.6551928553,
+     "median": 936719.7421342948
+    }
+   },
+   "fluo_mean": {
+    "files": 23,
+    "trials": 23,
+    "files_with_data": 23,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      20000,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.4651931790688308,
+     "max": 10.013883775539966,
+     "median": 0.2916718244391967
+    }
+   },
+   "fluo_time": {
+    "files": 23,
+    "trials": 23,
+    "files_with_data": 23,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      1,
+      20000
+     ],
+     "dtype": "float64",
+     "min": 0.0063179,
+     "max": 126.358,
+     "median": 63.18215895
+    }
+   }
+  },
+  "rate_hz": [
+   158.28044128589286,
+   158.28044128589286,
+   179.86413782485528
+  ],
+  "first_sample_frames": [
+   0.9999999999999083,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS11-GCaMP6f-m-V1-neuropil-corrected": {
+  "files": 25,
+  "trials": 25,
+  "top_level": {
+   "CAttached": 25
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 25,
+    "trials": 25,
+    "files_with_data": 25,
+    "trials_with_data": 25,
+    "example": {
+     "shape": [
+      230,
+      1
+     ],
+     "dtype": "float64",
+     "min": 6797.113738664482,
+     "max": 1871828.6345658363,
+     "median": 847654.9610424351
+    }
+   },
+   "fluo_mean": {
+    "files": 25,
+    "trials": 25,
+    "files_with_data": 25,
+    "trials_with_data": 25,
+    "example": {
+     "shape": [
+      30000,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.44867344310499985,
+     "max": 3.005870783264313,
+     "median": 0.2455158350838274
+    }
+   },
+   "fluo_time": {
+    "files": 25,
+    "trials": 25,
+    "files_with_data": 25,
+    "trials_with_data": 25,
+    "example": {
+     "shape": [
+      1,
+      30000
+     ],
+     "dtype": "float64",
+     "min": 0.0063179,
+     "max": 189.537,
+     "median": 94.77165895
+    }
+   }
+  },
+  "rate_hz": [
+   158.28044128589286,
+   158.28044128589286,
+   158.28044128589286
+  ],
+  "first_sample_frames": [
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS12-GCaMP6s-m-V1-neuropil-corrected": {
+  "files": 6,
+  "trials": 6,
+  "top_level": {
+   "CAttached": 6
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 6,
+    "trials": 6,
+    "files_with_data": 6,
+    "trials_with_data": 6,
+    "example": {
+     "shape": [
+      266,
+      1
+     ],
+     "dtype": "float64",
+     "min": 133.8596213839338,
+     "max": 1689547.0153012187,
+     "median": 838941.7423724075
+    }
+   },
+   "fluo_mean": {
+    "files": 6,
+    "trials": 6,
+    "files_with_data": 6,
+    "trials_with_data": 6,
+    "example": {
+     "shape": [
+      20000,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.2820991947151321,
+     "max": 1.7874203191665619,
+     "median": 0.15288350615470153
+    }
+   },
+   "fluo_time": {
+    "files": 6,
+    "trials": 6,
+    "files_with_data": 6,
+    "trials_with_data": 6,
+    "example": {
+     "shape": [
+      1,
+      20000
+     ],
+     "dtype": "float64",
+     "min": 0.008465986,
+     "max": 169.31972,
+     "median": 84.664092993
+    }
+   }
+  },
+  "rate_hz": [
+   118.11973230282582,
+   158.28044128589286,
+   158.28044128589286
+  ],
+  "first_sample_frames": [
+   0.9999999999994711,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS13-GCaMP6s-m-V1-neuropil-corrected": {
+  "files": 26,
+  "trials": 26,
+  "top_level": {
+   "CAttached": 26
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 26,
+    "trials": 26,
+    "files_with_data": 26,
+    "trials_with_data": 26,
+    "example": {
+     "shape": [
+      228,
+      1
+     ],
+     "dtype": "float64",
+     "min": 4212.43713686767,
+     "max": 1262739.3032748667,
+     "median": 539449.6647851559
+    }
+   },
+   "fluo_mean": {
+    "files": 26,
+    "trials": 26,
+    "files_with_data": 26,
+    "trials_with_data": 26,
+    "example": {
+     "shape": [
+      20000,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.3819671819875326,
+     "max": 6.02227273246042,
+     "median": 0.4375357220753797
+    }
+   },
+   "fluo_time": {
+    "files": 26,
+    "trials": 26,
+    "files_with_data": 26,
+    "trials_with_data": 26,
+    "example": {
+     "shape": [
+      1,
+      20000
+     ],
+     "dtype": "float64",
+     "min": 0.0063179,
+     "max": 126.358,
+     "median": 63.18215895
+    }
+   }
+  },
+  "rate_hz": [
+   141.3218225766333,
+   158.28044128589286,
+   158.28044128589286
+  ],
+  "first_sample_frames": [
+   0.9999999999997015,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS14-GCaMP6s-m-V1": {
+  "files": 7,
+  "trials": 18,
+  "top_level": {
+   "CAttached": 7
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 7,
+    "trials_with_data": 18,
+    "example": {
+     "shape": [
+      256,
+      256
+     ],
+     "dtype": "float64",
+     "min": 93.60243055555556,
+     "max": 1620.4135416666666,
+     "median": 228.00361111111113
+    }
+   },
+   "F0": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 7,
+    "trials_with_data": 18,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 289.92318887812036,
+     "max": 289.92318887812036,
+     "median": 289.92318887812036
+    }
+   },
+   "ROI_map_input": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 7,
+    "trials_with_data": 18,
+    "example": {
+     "shape": [
+      256,
+      256
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "median": 0.0
+    }
+   },
+   "R_attached": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_filtered": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 7,
+    "trials_with_data": 18,
+    "example": {
+     "shape": [
+      39,
+      1
+     ],
+     "dtype": "float64",
+     "min": 143045.0000047486,
+     "max": 2068178.0000686564,
+     "median": 965417.0000320486
+    }
+   },
+   "fluo_mean": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 7,
+    "trials_with_data": 18,
+    "example": {
+     "shape": [
+      1,
+      14400
+     ],
+     "dtype": "float64",
+     "min": -0.33540561088177256,
+     "max": 3.4965312046471757,
+     "median": 0.15606797379378706
+    }
+   },
+   "fluo_raw": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "fluo_time": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 7,
+    "trials_with_data": 18,
+    "example": {
+     "shape": [
+      1,
+      14400
+     ],
+     "dtype": "float64",
+     "min": 0.008229288903060482,
+     "max": 239.75157928888146,
+     "median": 119.87990428889226
+    }
+   },
+   "pixeltraces": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 7,
+    "trials_with_data": 18,
+    "example": {
+     "shape": [
+      2001,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.02525096148087754,
+     "max": 0.1318048233226364,
+     "median": -0.00016453568798270165
+    }
+   },
+   "template_all": {
+    "files": 7,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   }
+  },
+  "rate_hz": [
+   60.060060060065474,
+   60.060060060065474,
+   60.060060060065474
+  ],
+  "first_sample_frames": [
+   0.42002423570672315,
+   0.4398182401335002,
+   0.4529415832477073,
+   0.47200421278303756,
+   0.5214990201090661
+  ],
+  "first_sample_distinct": 16,
+  "F0": [
+   105.74487417115019,
+   206.46868046646412,
+   435.94811410827333,
+   18
+  ],
+  "cell_types": {}
+ },
+ "DS15-GCaMP6s-m-V1": {
+  "files": 9,
+  "trials": 9,
+  "top_level": {
+   "CAttached": 9
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 9,
+    "trials_with_data": 9,
+    "example": {
+     "shape": [
+      2687,
+      1
+     ],
+     "dtype": "float64",
+     "min": 7133.400000000001,
+     "max": 6095600.0,
+     "median": 3069300.0
+    }
+   },
+   "fluo_mean": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 9,
+    "trials_with_data": 9,
+    "example": {
+     "shape": [
+      36000,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.3256856437881899,
+     "max": 4.478949476159103,
+     "median": 0.7708535183247427
+    }
+   },
+   "fluo_time": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 9,
+    "trials_with_data": 9,
+    "example": {
+     "shape": [
+      1,
+      36000
+     ],
+     "dtype": "float64",
+     "min": 0.016932507026990416,
+     "max": 609.570252971655,
+     "median": 304.79359273934097
+    }
+   }
+  },
+  "rate_hz": [
+   59.057999999995616,
+   59.06180544983303,
+   59.10500000000838
+  ],
+  "first_sample_frames": [
+   0.9999999999997361,
+   0.9999999999999913,
+   1.0000000000001419,
+   1.0000000000001419,
+   1.0000000000006601
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS16-GCaMP6s-m-V1": {
+  "files": 9,
+  "trials": 9,
+  "top_level": {
+   "CAttached": 9
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 9,
+    "trials_with_data": 9,
+    "example": {
+     "shape": [
+      2099,
+      1
+     ],
+     "dtype": "float64",
+     "min": 641.15,
+     "max": 1691200.0,
+     "median": 658045.0
+    }
+   },
+   "fluo_mean": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 9,
+    "trials_with_data": 9,
+    "example": {
+     "shape": [
+      10000,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.13372661663114763,
+     "max": 2.5790839175958244,
+     "median": 0.6978925368831785
+    }
+   },
+   "fluo_time": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 9,
+    "trials_with_data": 9,
+    "example": {
+     "shape": [
+      1,
+      10000
+     ],
+     "dtype": "float64",
+     "min": 0.01691904238220117,
+     "max": 169.1904238220117,
+     "median": 84.60367143219695
+    }
+   }
+  },
+  "rate_hz": [
+   59.10500000000838,
+   59.10500000000838,
+   59.10500000000838
+  ],
+  "first_sample_frames": [
+   1.0000000000001419,
+   1.0000000000001419,
+   1.0000000000001419,
+   1.0000000000001419,
+   1.0000000000001419
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS17-GCaMP5k-m-V1": {
+  "files": 9,
+  "trials": 9,
+  "top_level": {
+   "CAttached": 9
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 9,
+    "trials_with_data": 9,
+    "example": {
+     "shape": [
+      20,
+      32
+     ],
+     "dtype": "float64",
+     "min": 0.4,
+     "max": 1023.1635833333333,
+     "median": 702.9867916666667
+    }
+   },
+   "F0": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 9,
+    "trials_with_data": 9,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 396.33575444582976,
+     "max": 396.33575444582976,
+     "median": 396.33575444582976
+    }
+   },
+   "ROI_map_input": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 9,
+    "trials_with_data": 9,
+    "example": {
+     "shape": [
+      20,
+      32
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "median": 0.0
+    }
+   },
+   "R_attached": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_filtered": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 9,
+    "trials_with_data": 9,
+    "example": {
+     "shape": [
+      165,
+      1
+     ],
+     "dtype": "float64",
+     "min": 22515.00000074742,
+     "max": 2371388.000078722,
+     "median": 1230741.0000408564
+    }
+   },
+   "fluo_mean": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 9,
+    "trials_with_data": 9,
+    "example": {
+     "shape": [
+      1,
+      12000
+     ],
+     "dtype": "float64",
+     "min": -0.16224136994073654,
+     "max": 2.8422714466298533,
+     "median": 0.14652528294452322
+    }
+   },
+   "fluo_raw": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "fluo_time": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 9,
+    "trials_with_data": 9,
+    "example": {
+     "shape": [
+      1,
+      12000
+     ],
+     "dtype": "float64",
+     "min": 0.015396946564885168,
+     "max": 239.99539694655977,
+     "median": 120.00539694656233
+    }
+   },
+   "pixeltraces": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 9,
+    "trials_with_data": 9,
+    "example": {
+     "shape": [
+      2001,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.1547563057221224,
+     "max": 0.3571010069710897,
+     "median": -0.00021971560656658086
+    }
+   },
+   "template_all": {
+    "files": 9,
+    "trials": 9,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   }
+  },
+  "rate_hz": [
+   50.000000000001066,
+   50.000000000001066,
+   50.000000000001066
+  ],
+  "first_sample_frames": [
+   0.6804635761589404,
+   0.7076923076923076,
+   0.728421052631579,
+   0.764179104477612,
+   0.7698473282442748
+  ],
+  "first_sample_distinct": 9,
+  "F0": [
+   253.33029646452246,
+   494.240284482116,
+   635.4272373680415,
+   9
+  ],
+  "cell_types": {}
+ },
+ "DS18-R-CaMP-m-CA3": {
+  "files": 4,
+  "trials": 67,
+  "top_level": {
+   "CAttached": 4
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 4,
+    "trials": 67,
+    "files_with_data": 4,
+    "trials_with_data": 67,
+    "example": {
+     "shape": [
+      50,
+      50
+     ],
+     "dtype": "float64",
+     "min": 10034.168333333333,
+     "max": 13161.736666666666,
+     "median": 10212.691666666666
+    }
+   },
+   "F0": {
+    "files": 4,
+    "trials": 67,
+    "files_with_data": 4,
+    "trials_with_data": 67,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 10229.719246031747,
+     "max": 10229.719246031747,
+     "median": 10229.719246031747
+    }
+   },
+   "ROI_map_input": {
+    "files": 4,
+    "trials": 67,
+    "files_with_data": 4,
+    "trials_with_data": 67,
+    "example": {
+     "shape": [
+      50,
+      50
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "median": 0.0
+    }
+   },
+   "ephys_filtered": {
+    "files": 4,
+    "trials": 67,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 4,
+    "trials": 67,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 4,
+    "trials": 67,
+    "files_with_data": 4,
+    "trials_with_data": 67,
+    "example": {
+     "shape": [
+      58,
+      1
+     ],
+     "dtype": "float64",
+     "min": 32656.0,
+     "max": 219658.0,
+     "median": 129456.0
+    }
+   },
+   "fluo_mean": {
+    "files": 4,
+    "trials": 67,
+    "files_with_data": 4,
+    "trials_with_data": 67,
+    "example": {
+     "shape": [
+      1,
+      600
+     ],
+     "dtype": "float64",
+     "min": -0.13597219732384447,
+     "max": 1.4731165850970847,
+     "median": 0.09435043232449172
+    }
+   },
+   "fluo_raw": {
+    "files": 4,
+    "trials": 67,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "fluo_time": {
+    "files": 4,
+    "trials": 67,
+    "files_with_data": 4,
+    "trials_with_data": 67,
+    "example": {
+     "shape": [
+      1,
+      600
+     ],
+     "dtype": "float64",
+     "min": 0.02327536231884058,
+     "max": 29.973275362318844,
+     "median": 14.998275362318841
+    }
+   },
+   "pixeltraces": {
+    "files": 4,
+    "trials": 67,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 4,
+    "trials": 67,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   }
+  },
+  "rate_hz": [
+   19.999999999999716,
+   19.999999999999716,
+   19.999999999999982
+  ],
+  "first_sample_frames": [
+   0.4017241379310288,
+   0.4602522746071068,
+   0.508163265306122,
+   0.5811464646464564,
+   0.8045161290322468
+  ],
+  "first_sample_distinct": 61,
+  "F0": [
+   10003.656639810804,
+   10246.038782785841,
+   10591.121913580248,
+   67
+  ],
+  "cell_types": {}
+ },
+ "DS19-R-CaMP-m-S1": {
+  "files": 9,
+  "trials": 100,
+  "top_level": {
+   "CAttached": 9
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 9,
+    "trials": 100,
+    "files_with_data": 9,
+    "trials_with_data": 100,
+    "example": {
+     "shape": [
+      100,
+      100
+     ],
+     "dtype": "float64",
+     "min": 1536.27,
+     "max": 19683.64,
+     "median": 5423.881666666666
+    }
+   },
+   "F0": {
+    "files": 9,
+    "trials": 100,
+    "files_with_data": 9,
+    "trials_with_data": 100,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 9771.275071615524,
+     "max": 9771.275071615524,
+     "median": 9771.275071615524
+    }
+   },
+   "ROI_map_input": {
+    "files": 9,
+    "trials": 100,
+    "files_with_data": 9,
+    "trials_with_data": 100,
+    "example": {
+     "shape": [
+      100,
+      100
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "median": 0.0
+    }
+   },
+   "ephys_filtered": {
+    "files": 9,
+    "trials": 100,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 9,
+    "trials": 100,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 9,
+    "trials": 100,
+    "files_with_data": 9,
+    "trials_with_data": 96,
+    "example": {
+     "shape": [
+      82,
+      1
+     ],
+     "dtype": "int32",
+     "min": 1608.0,
+     "max": 298968.0,
+     "median": 128149.0
+    }
+   },
+   "fluo_mean": {
+    "files": 9,
+    "trials": 100,
+    "files_with_data": 9,
+    "trials_with_data": 100,
+    "example": {
+     "shape": [
+      1,
+      300
+     ],
+     "dtype": "float64",
+     "min": -0.012669961293328055,
+     "max": 0.6294374681001678,
+     "median": 0.16439555440184375
+    }
+   },
+   "fluo_raw": {
+    "files": 9,
+    "trials": 100,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "fluo_time": {
+    "files": 9,
+    "trials": 100,
+    "files_with_data": 9,
+    "trials_with_data": 100,
+    "example": {
+     "shape": [
+      1,
+      300
+     ],
+     "dtype": "float64",
+     "min": 0.0492927864214993,
+     "max": 29.949292786421502,
+     "median": 14.9992927864215
+    }
+   },
+   "pixeltraces": {
+    "files": 9,
+    "trials": 100,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 9,
+    "trials": 100,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   }
+  },
+  "rate_hz": [
+   10.000000000000007,
+   15.000000000000053,
+   15.000000000000053
+  ],
+  "first_sample_frames": [
+   0.3375494071146258,
+   0.38887018443352694,
+   0.43247937145111914,
+   0.477931628612353,
+   0.5401418439716331
+  ],
+  "first_sample_distinct": 71,
+  "F0": [
+   3650.2622675255025,
+   9237.320741980424,
+   21685.8511129197,
+   100
+  ],
+  "cell_types": {}
+ },
+ "DS20-jRCaMP1a-m-V1": {
+  "files": 9,
+  "trials": 17,
+  "top_level": {
+   "CAttached": 9
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 9,
+    "trials": 17,
+    "files_with_data": 9,
+    "trials_with_data": 17,
+    "example": {
+     "shape": [
+      457,
+      1
+     ],
+     "dtype": "int32",
+     "min": 56273.0,
+     "max": 3122828.0,
+     "median": 1281393.0
+    }
+   },
+   "fluo_mean": {
+    "files": 9,
+    "trials": 17,
+    "files_with_data": 9,
+    "trials_with_data": 17,
+    "example": {
+     "shape": [
+      1,
+      4751
+     ],
+     "dtype": "float64",
+     "min": -0.1199231461814185,
+     "max": 0.9053372554825216,
+     "median": 0.17912297649603617
+    }
+   },
+   "fluo_time": {
+    "files": 9,
+    "trials": 17,
+    "files_with_data": 9,
+    "trials_with_data": 17,
+    "example": {
+     "shape": [
+      1,
+      4751
+     ],
+     "dtype": "float64",
+     "min": 0.033025,
+     "max": 319.951725,
+     "median": 159.991625
+    }
+   },
+   "original_set": {
+    "files": 9,
+    "trials": 17,
+    "files_with_data": 9,
+    "trials_with_data": 17,
+    "example": {
+     "shape": [
+      1
+     ],
+     "dtype": "<U19",
+     "text": "data_20150707_cell8"
+    }
+   }
+  },
+  "rate_hz": [
+   14.847809948031633,
+   15.015015015016369,
+   15.015015015016369
+  ],
+  "first_sample_frames": [
+   0.4899777282850439,
+   0.4910581222056897,
+   0.4928678678679123,
+   0.4928678678679123,
+   0.4932432432432483
+  ],
+  "first_sample_distinct": 3,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS21-jGECO1a-m-V1": {
+  "files": 11,
+  "trials": 27,
+  "top_level": {
+   "CAttached": 11
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 11,
+    "trials": 27,
+    "files_with_data": 11,
+    "trials_with_data": 27,
+    "example": {
+     "shape": [
+      78,
+      1
+     ],
+     "dtype": "int32",
+     "min": 350417.0,
+     "max": 3165813.0,
+     "median": 2479903.5
+    }
+   },
+   "fluo_mean": {
+    "files": 11,
+    "trials": 27,
+    "files_with_data": 11,
+    "trials_with_data": 27,
+    "example": {
+     "shape": [
+      9600,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.13960064333641575,
+     "max": 1.5310372788722169,
+     "median": 0.10492084609507597
+    }
+   },
+   "fluo_time": {
+    "files": 11,
+    "trials": 27,
+    "files_with_data": 11,
+    "trials_with_data": 27,
+    "example": {
+     "shape": [
+      9600,
+      1
+     ],
+     "dtype": "float64",
+     "min": 0.0162,
+     "max": 324.49285,
+     "median": 162.25525
+    }
+   },
+   "original_set": {
+    "files": 11,
+    "trials": 27,
+    "files_with_data": 11,
+    "trials_with_data": 27,
+    "example": {
+     "shape": [
+      1
+     ],
+     "dtype": "<U19",
+     "text": "data_20150804_cell3"
+    }
+   }
+  },
+  "rate_hz": [
+   29.585798816568584,
+   29.717682020782217,
+   30.032712472679542
+  ],
+  "first_sample_frames": [
+   0.473372781065034,
+   0.47928994082841103,
+   0.4804804804805242,
+   0.4864864864865303,
+   8.46745562130193
+  ],
+  "first_sample_distinct": 8,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS22-OGB1-m-SST-V1": {
+  "files": 5,
+  "trials": 20,
+  "top_level": {
+   "CAttached": 5
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 5,
+    "trials": 20,
+    "files_with_data": 5,
+    "trials_with_data": 20,
+    "example": {
+     "shape": [
+      266,
+      1
+     ],
+     "dtype": "int32",
+     "min": 453908.0,
+     "max": 1454034.0,
+     "median": 1063091.5
+    }
+   },
+   "fluo_mean": {
+    "files": 5,
+    "trials": 20,
+    "files_with_data": 5,
+    "trials_with_data": 20,
+    "example": {
+     "shape": [
+      2318,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.07674564075118054,
+     "max": 0.15721061635236117,
+     "median": 0.036268107060062955
+    }
+   },
+   "fluo_time": {
+    "files": 5,
+    "trials": 20,
+    "files_with_data": 5,
+    "trials_with_data": 20,
+    "example": {
+     "shape": [
+      2318,
+      1
+     ],
+     "dtype": "float64",
+     "min": 0.14329999999999998,
+     "max": 148.4333,
+     "median": 74.2883
+    }
+   }
+  },
+  "rate_hz": [
+   15.624999999999986,
+   15.624999999999986,
+   15.624999999999986
+  ],
+  "first_sample_frames": [
+   2.239062499999998,
+   2.239062499999998,
+   2.239062499999998,
+   2.239062499999998,
+   2.239062499999998
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS23-OGB1-m-PV-V1": {
+  "files": 7,
+  "trials": 7,
+  "top_level": {
+   "CAttached": 7
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 7,
+    "trials": 7,
+    "files_with_data": 7,
+    "trials_with_data": 7,
+    "example": {
+     "shape": [
+      599,
+      1
+     ],
+     "dtype": "int32",
+     "min": 6847.0,
+     "max": 1484272.0,
+     "median": 693672.0
+    }
+   },
+   "fluo_mean": {
+    "files": 7,
+    "trials": 7,
+    "files_with_data": 7,
+    "trials_with_data": 7,
+    "example": {
+     "shape": [
+      2318,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.037562815379871044,
+     "max": 0.2358568141916057,
+     "median": 0.06539448265716928
+    }
+   },
+   "fluo_time": {
+    "files": 7,
+    "trials": 7,
+    "files_with_data": 7,
+    "trials_with_data": 7,
+    "example": {
+     "shape": [
+      2318,
+      1
+     ],
+     "dtype": "float64",
+     "min": 0.14329999999999998,
+     "max": 148.4333,
+     "median": 74.2883
+    }
+   }
+  },
+  "rate_hz": [
+   15.624999999999986,
+   15.624999999999986,
+   15.624999999999986
+  ],
+  "first_sample_frames": [
+   2.239062499999998,
+   2.239062499999998,
+   2.239062499999998,
+   2.239062499999998,
+   2.239062499999998
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS24-GCaMP6f-m-PV-V1": {
+  "files": 13,
+  "trials": 42,
+  "top_level": {
+   "CAttached": 13
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 13,
+    "trials": 42,
+    "files_with_data": 13,
+    "trials_with_data": 37,
+    "example": {
+     "shape": [
+      2323,
+      1
+     ],
+     "dtype": "float64",
+     "min": 205570.9594111727,
+     "max": 3721512.3124111723,
+     "median": 2686091.4324111724
+    }
+   },
+   "fluo_mean": {
+    "files": 13,
+    "trials": 42,
+    "files_with_data": 13,
+    "trials_with_data": 42,
+    "example": {
+     "shape": [
+      1033,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.20982431907454654,
+     "max": 0.3396498455200919,
+     "median": 0.053567574567271216
+    }
+   },
+   "fluo_time": {
+    "files": 13,
+    "trials": 42,
+    "files_with_data": 13,
+    "trials_with_data": 42,
+    "example": {
+     "shape": [
+      1033,
+      1
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 38.813027895357024,
+     "median": 19.406513947678516
+    }
+   }
+  },
+  "rate_hz": [
+   26.58903239744158,
+   26.58903777111864,
+   26.589080899645683
+  ],
+  "first_sample_frames": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS25-GCaMP6f-m-SST-V1": {
+  "files": 17,
+  "trials": 85,
+  "top_level": {
+   "CAttached": 17
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 17,
+    "trials": 85,
+    "files_with_data": 17,
+    "trials_with_data": 81,
+    "example": {
+     "shape": [
+      978,
+      1
+     ],
+     "dtype": "float64",
+     "min": 34872.31669077844,
+     "max": 7514060.655690777,
+     "median": 4365795.483690778
+    }
+   },
+   "fluo_mean": {
+    "files": 17,
+    "trials": 85,
+    "files_with_data": 17,
+    "trials_with_data": 85,
+    "example": {
+     "shape": [
+      19990,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.1857476173527899,
+     "max": 2.6603886910635377,
+     "median": 0.0912815664027104
+    }
+   },
+   "fluo_time": {
+    "files": 17,
+    "trials": 85,
+    "files_with_data": 17,
+    "trials_with_data": 85,
+    "example": {
+     "shape": [
+      19990,
+      1
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 751.7780776138796,
+     "median": 375.8890388069399
+    }
+   }
+  },
+  "rate_hz": [
+   26.58902710658698,
+   26.589034361780794,
+   26.589038521147216
+  ],
+  "first_sample_frames": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS26-GCaMP6f-m-VIP-V1": {
+  "files": 11,
+  "trials": 49,
+  "top_level": {
+   "CAttached": 11
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 11,
+    "trials": 49,
+    "files_with_data": 11,
+    "trials_with_data": 37,
+    "example": {
+     "shape": [
+      6754,
+      1
+     ],
+     "dtype": "float64",
+     "min": 188744.29817910667,
+     "max": 12618079.129179105,
+     "median": 3344188.6936791064
+    }
+   },
+   "fluo_mean": {
+    "files": 11,
+    "trials": 49,
+    "files_with_data": 11,
+    "trials_with_data": 49,
+    "example": {
+     "shape": [
+      33601,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.37132156233279834,
+     "max": 12.418546365917626,
+     "median": 0.34897360703918495
+    }
+   },
+   "fluo_time": {
+    "files": 11,
+    "trials": 49,
+    "files_with_data": 11,
+    "trials_with_data": 49,
+    "example": {
+     "shape": [
+      33601,
+      1
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1263.6422990072629,
+     "median": 631.8399544641804
+    }
+   }
+  },
+  "rate_hz": [
+   26.589072679092315,
+   26.589074672914716,
+   26.589087395231502
+  ],
+  "first_sample_frames": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS27-GCaMP6f-m-PV-vivo-V1": {
+  "files": 4,
+  "trials": 4,
+  "top_level": {
+   "CAttached": 4
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 4,
+    "trials": 4,
+    "files_with_data": 4,
+    "trials_with_data": 4,
+    "example": {
+     "shape": [
+      2222,
+      1
+     ],
+     "dtype": "float64",
+     "min": 25046.871979402993,
+     "max": 4971125.671979404,
+     "median": 2721450.671979403
+    }
+   },
+   "fluo_mean": {
+    "files": 4,
+    "trials": 4,
+    "files_with_data": 4,
+    "trials_with_data": 4,
+    "example": {
+     "shape": [
+      14958,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.5384721563612502,
+     "max": 1.614806471920521,
+     "median": 0.14129776207336237
+    }
+   },
+   "fluo_time": {
+    "files": 4,
+    "trials": 4,
+    "files_with_data": 4,
+    "trials_with_data": 4,
+    "example": {
+     "shape": [
+      14958,
+      1
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 498.38389398000504,
+     "median": 249.2069669664299
+    }
+   }
+  },
+  "rate_hz": [
+   30.00888158370991,
+   30.011769687625495,
+   30.01480888080838
+  ],
+  "first_sample_frames": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS28-XCaMPgf-m-V1": {
+  "files": 8,
+  "trials": 18,
+  "top_level": {
+   "CAttached": 8
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "F0": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ROI_map_input": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "R_attached": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "cell_type": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 8,
+    "trials_with_data": 18,
+    "example": {
+     "shape": [
+      1
+     ],
+     "dtype": "<U14",
+     "text": "pyramidal cell"
+    }
+   },
+   "ephys_filtered": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 8,
+    "trials_with_data": 18,
+    "example": {
+     "shape": [
+      355,
+      1
+     ],
+     "dtype": "float64",
+     "min": 135996.5999999963,
+     "max": 1728878.599999996,
+     "median": 928213.5999999968
+    }
+   },
+   "fluo_mean": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 8,
+    "trials_with_data": 18,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": -2.436800718307495,
+     "max": 11.447259902954102,
+     "median": 0.9498431384563446
+    }
+   },
+   "fluo_raw": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 8,
+    "trials_with_data": 18,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": 27.843515396118164,
+     "max": 162.19862365722656,
+     "median": 59.536752700805664
+    }
+   },
+   "fluo_time": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 8,
+    "trials_with_data": 18,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float64",
+     "min": 0.00819999999657739,
+     "max": 160.05741999999736,
+     "median": 80.03177999999753
+    }
+   },
+   "neuropil": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 8,
+    "trials_with_data": 18,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": 30.883075714111328,
+     "max": 76.72949981689453,
+     "median": 50.95026397705078
+    }
+   },
+   "pixeltraces": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template_all": {
+    "files": 8,
+    "trials": 18,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   }
+  },
+  "rate_hz": [
+   121.95121956309653,
+   121.95121956309653,
+   121.95121956309653
+  ],
+  "first_sample_frames": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {
+   "pyramidal cell": 18
+  }
+ },
+ "DS29-GCaMP7f-m-V1": {
+  "files": 22,
+  "trials": 65,
+  "top_level": {
+   "CAttached": 22
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "F0": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ROI_map_input": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "R_attached": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "cell_type": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 22,
+    "trials_with_data": 65,
+    "example": {
+     "shape": [
+      1
+     ],
+     "dtype": "<U14",
+     "text": "pyramidal cell"
+    }
+   },
+   "ephys_filtered": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 22,
+    "trials_with_data": 65,
+    "example": {
+     "shape": [
+      48,
+      1
+     ],
+     "dtype": "float64",
+     "min": 60887.59999997587,
+     "max": 1617397.5999999756,
+     "median": 829333.5999999759
+    }
+   },
+   "fluo_mean": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 22,
+    "trials_with_data": 65,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": -0.2807437777519226,
+     "max": 1.9797484874725342,
+     "median": 0.07583077251911163
+    }
+   },
+   "fluo_raw": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 22,
+    "trials_with_data": 65,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": 180.7409210205078,
+     "max": 490.62554931640625,
+     "median": 229.60801696777344
+    }
+   },
+   "fluo_time": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 22,
+    "trials_with_data": 65,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float64",
+     "min": 0.00819999999657739,
+     "max": 160.02304000000004,
+     "median": 80.01461999999447
+    }
+   },
+   "neuropil": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 22,
+    "trials_with_data": 65,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": 77.0641098022461,
+     "max": 145.29197692871094,
+     "median": 106.95291519165039
+    }
+   },
+   "pixeltraces": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template_all": {
+    "files": 22,
+    "trials": 65,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   }
+  },
+  "rate_hz": [
+   121.95121956309653,
+   121.95121956309653,
+   127.87723786963325
+  ],
+  "first_sample_frames": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {
+   "pyramidal cell": 65
+  }
+ },
+ "DS30-GCaMP8f-m-V1": {
+  "files": 36,
+  "trials": 140,
+  "top_level": {
+   "CAttached": 36
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "F0": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ROI_map_input": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "R_attached": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "cell_type": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 36,
+    "trials_with_data": 140,
+    "example": {
+     "shape": [
+      1
+     ],
+     "dtype": "<U14",
+     "text": "pyramidal cell"
+    }
+   },
+   "ephys_filtered": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 36,
+    "trials_with_data": 140,
+    "example": {
+     "shape": [
+      73,
+      1
+     ],
+     "dtype": "float64",
+     "min": 244047.5999998941,
+     "max": 1490907.5999998942,
+     "median": 1172735.599999894
+    }
+   },
+   "fluo_mean": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 36,
+    "trials_with_data": 140,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": -0.372811496257782,
+     "max": 2.383998394012451,
+     "median": 0.09954816848039627
+    }
+   },
+   "fluo_raw": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 36,
+    "trials_with_data": 140,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": 200.29615783691406,
+     "max": 541.3006591796875,
+     "median": 252.34888458251953
+    }
+   },
+   "fluo_time": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 36,
+    "trials_with_data": 140,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float64",
+     "min": 0.00819999999657739,
+     "max": 160.02659999998286,
+     "median": 80.01695999998628
+    }
+   },
+   "neuropil": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 36,
+    "trials_with_data": 140,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": 106.52301788330078,
+     "max": 193.28814697265625,
+     "median": 145.72034454345703
+    }
+   },
+   "pixeltraces": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template_all": {
+    "files": 36,
+    "trials": 140,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   }
+  },
+  "rate_hz": [
+   110.13215854845633,
+   121.95121956309653,
+   121.95121956309653
+  ],
+  "first_sample_frames": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {
+   "pyramidal cell": 140
+  }
+ },
+ "DS31-GCaMP8m-m-V1": {
+  "files": 42,
+  "trials": 191,
+  "top_level": {
+   "CAttached": 42
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "F0": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ROI_map_input": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "R_attached": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "cell_type": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 42,
+    "trials_with_data": 191,
+    "example": {
+     "shape": [
+      1
+     ],
+     "dtype": "<U14",
+     "text": "pyramidal cell"
+    }
+   },
+   "ephys_filtered": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 42,
+    "trials_with_data": 191,
+    "example": {
+     "shape": [
+      192,
+      1
+     ],
+     "dtype": "float64",
+     "min": 9208.19999999992,
+     "max": 1531372.1999999995,
+     "median": 749388.2000000002
+    }
+   },
+   "fluo_mean": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 42,
+    "trials_with_data": 191,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": -0.3623882830142975,
+     "max": 3.83210825920105,
+     "median": 0.12141172960400581
+    }
+   },
+   "fluo_raw": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 42,
+    "trials_with_data": 191,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": 299.0247802734375,
+     "max": 957.6135864257812,
+     "median": 402.20855712890625
+    }
+   },
+   "fluo_time": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 42,
+    "trials_with_data": 191,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float64",
+     "min": 0.008320000000821892,
+     "max": 162.49687999999878,
+     "median": 81.25216
+    }
+   },
+   "neuropil": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 42,
+    "trials_with_data": 191,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": 219.69361877441406,
+     "max": 407.4101867675781,
+     "median": 305.67079162597656
+    }
+   },
+   "pixeltraces": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template_all": {
+    "files": 42,
+    "trials": 191,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   }
+  },
+  "rate_hz": [
+   120.19230768043448,
+   121.95121950899214,
+   121.95121956309653
+  ],
+  "first_sample_frames": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {
+   "pyramidal cell": 191
+  }
+ },
+ "DS32-GCaMP8s-m-V1": {
+  "files": 39,
+  "trials": 184,
+  "top_level": {
+   "CAttached": 39
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "F0": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ROI_map_input": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "R_attached": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "cell_type": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 39,
+    "trials_with_data": 184,
+    "example": {
+     "shape": [
+      1
+     ],
+     "dtype": "<U14",
+     "text": "pyramidal cell"
+    }
+   },
+   "ephys_filtered": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 39,
+    "trials_with_data": 184,
+    "example": {
+     "shape": [
+      244,
+      1
+     ],
+     "dtype": "float64",
+     "min": 14416.800000018324,
+     "max": 1658275.8000000182,
+     "median": 1072998.3000000184
+    }
+   },
+   "fluo_mean": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 39,
+    "trials_with_data": 184,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": -0.36839112639427185,
+     "max": 5.539224147796631,
+     "median": 0.29272446036338806
+    }
+   },
+   "fluo_raw": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 39,
+    "trials_with_data": 184,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": 471.9034729003906,
+     "max": 2479.777587890625,
+     "median": 771.9959106445312
+    }
+   },
+   "fluo_time": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 39,
+    "trials_with_data": 184,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float64",
+     "min": 0.008320000000821892,
+     "max": 162.4927800000005,
+     "median": 81.24975000000268
+    }
+   },
+   "neuropil": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 39,
+    "trials_with_data": 184,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": 297.9898681640625,
+     "max": 682.2258911132812,
+     "median": 431.02691650390625
+    }
+   },
+   "pixeltraces": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template_all": {
+    "files": 39,
+    "trials": 184,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   }
+  },
+  "rate_hz": [
+   120.19230768043448,
+   121.95121950899214,
+   121.95121956309653
+  ],
+  "first_sample_frames": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {
+   "pyramidal cell": 184
+  }
+ },
+ "DS33-Interneurons2023-m-V1": {
+  "files": 17,
+  "trials": 69,
+  "top_level": {
+   "CAttached": 17
+  },
+  "other_files": [],
+  "fields": {
+   "AVG_movie": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "F0": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ROI_map_input": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "R_attached": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "cell_type": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 17,
+    "trials_with_data": 69,
+    "example": {
+     "shape": [
+      1
+     ],
+     "dtype": "<U11",
+     "text": "interneuron"
+    }
+   },
+   "ephys_filtered": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 17,
+    "trials_with_data": 69,
+    "example": {
+     "shape": [
+      1810,
+      1
+     ],
+     "dtype": "float64",
+     "min": 16048.000000013271,
+     "max": 1687390.0000000135,
+     "median": 1072057.5000000133
+    }
+   },
+   "fluo_mean": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 17,
+    "trials_with_data": 69,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": -0.6498447060585022,
+     "max": 7.62100076675415,
+     "median": 0.29253140091896057
+    }
+   },
+   "fluo_raw": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 17,
+    "trials_with_data": 69,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": 47.67515563964844,
+     "max": 551.7326049804688,
+     "median": 109.73308563232422
+    }
+   },
+   "fluo_time": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 17,
+    "trials_with_data": 69,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float64",
+     "min": 0.008320000000821892,
+     "max": 162.5089799999987,
+     "median": 81.25666000000274
+    }
+   },
+   "neuropil": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 17,
+    "trials_with_data": 69,
+    "example": {
+     "shape": [
+      1,
+      19520
+     ],
+     "dtype": "float32",
+     "min": 22.54370880126953,
+     "max": 79.97441101074219,
+     "median": 44.39445686340332
+    }
+   },
+   "pixeltraces": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "pixeltraces_dF": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "template_all": {
+    "files": 17,
+    "trials": 69,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   }
+  },
+  "rate_hz": [
+   120.19230768043448,
+   121.95121950899214,
+   121.95121956309653
+  ],
+  "first_sample_frames": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {
+   "interneuron": 69
+  }
+ },
+ "DS40-GCaMP6s-spinal-cord-excitatory": {
+  "files": 21,
+  "trials": 67,
+  "top_level": {
+   "CAttached": 21
+  },
+  "other_files": [],
+  "fields": {
+   "ephys_raw": {
+    "files": 21,
+    "trials": 67,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 21,
+    "trials": 67,
+    "files_with_data": 21,
+    "trials_with_data": 67,
+    "example": {
+     "shape": [
+      18,
+      1
+     ],
+     "dtype": "float64",
+     "min": 247241.0,
+     "max": 956713.0,
+     "median": 461065.0
+    }
+   },
+   "fluo_mean": {
+    "files": 21,
+    "trials": 67,
+    "files_with_data": 21,
+    "trials_with_data": 67,
+    "example": {
+     "shape": [
+      258,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.03795472673249804,
+     "max": 1.0696217587820152,
+     "median": 0.11104567907568993
+    }
+   },
+   "fluo_time": {
+    "files": 21,
+    "trials": 67,
+    "files_with_data": 21,
+    "trials_with_data": 67,
+    "example": {
+     "shape": [
+      1,
+      258
+     ],
+     "dtype": "float64",
+     "min": -2.7475637196,
+     "max": 98.1272757,
+     "median": 47.6898559902
+    }
+   },
+   "stim": {
+    "files": 21,
+    "trials": 67,
+    "files_with_data": 11,
+    "trials_with_data": 26,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 95.6698362804,
+     "max": 95.6698362804,
+     "median": 95.6698362804
+    }
+   }
+  },
+  "rate_hz": [
+   2.547711614498603,
+   15.969802738331557,
+   46.76870853687985
+  ],
+  "first_sample_frames": [
+   -420.9999999999681,
+   -93.99999999999987,
+   -46.99999999999241,
+   -10.499999999999906,
+   -4.999999999999932
+  ],
+  "first_sample_distinct": 45,
+  "F0": null,
+  "cell_types": {}
+ },
+ "DS41-GCaMP6s-spinal-cord-inhibitory": {
+  "files": 23,
+  "trials": 65,
+  "top_level": {
+   "CAttached": 23
+  },
+  "other_files": [],
+  "fields": {
+   "ephys_raw": {
+    "files": 23,
+    "trials": 65,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 23,
+    "trials": 65,
+    "files_with_data": 23,
+    "trials_with_data": 65,
+    "example": {
+     "shape": [
+      238,
+      1
+     ],
+     "dtype": "float64",
+     "min": -27277.0,
+     "max": 2079805.9999999998,
+     "median": 1041702.0
+    }
+   },
+   "fluo_mean": {
+    "files": 23,
+    "trials": 65,
+    "files_with_data": 23,
+    "trials_with_data": 65,
+    "example": {
+     "shape": [
+      6941,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.27346782478039655,
+     "max": 1.0318579261213316,
+     "median": 0.23886454709833535
+    }
+   },
+   "fluo_time": {
+    "files": 23,
+    "trials": 65,
+    "files_with_data": 23,
+    "trials_with_data": 65,
+    "example": {
+     "shape": [
+      1,
+      6941
+     ],
+     "dtype": "float64",
+     "min": -3.1156363488,
+     "max": 208.8698171872,
+     "median": 102.8770904192
+    }
+   },
+   "stim": {
+    "files": 23,
+    "trials": 65,
+    "files_with_data": 21,
+    "trials_with_data": 59,
+    "example": {
+     "shape": [
+      2,
+      1
+     ],
+     "dtype": "float64",
+     "min": 0.000418227899999124,
+     "max": 197.89311822789998,
+     "median": 98.94676822789998
+    }
+   }
+  },
+  "rate_hz": [
+   2.547711614498603,
+   31.179138975973583,
+   54.563490060663696
+  ],
+  "first_sample_frames": [
+   -304.00000000000796,
+   -102.0000000000048,
+   -63.00000000000165,
+   -8.999999999999998,
+   -1.9999999999999725
+  ],
+  "first_sample_distinct": 52,
+  "F0": null,
+  "cell_types": {}
+ },
+ "X-DS00-OGB1-m-S1": {
+  "files": 4,
+  "trials": 80,
+  "top_level": {
+   "CAttached": 4
+  },
+  "other_files": [],
+  "fields": {
+   "ephys_filtered": {
+    "files": 4,
+    "trials": 80,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_raw": {
+    "files": 4,
+    "trials": 80,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "ephys_time": {
+    "files": 4,
+    "trials": 80,
+    "files_with_data": 0,
+    "trials_with_data": 0,
+    "example": null
+   },
+   "events_AP": {
+    "files": 4,
+    "trials": 80,
+    "files_with_data": 4,
+    "trials_with_data": 55,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "float64",
+     "min": 57619.99999999365,
+     "max": 57619.99999999365,
+     "median": 57619.99999999365
+    }
+   },
+   "fluo_mean": {
+    "files": 4,
+    "trials": 80,
+    "files_with_data": 4,
+    "trials_with_data": 80,
+    "example": {
+     "shape": [
+      4095,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.24633501562124488,
+     "max": 0.41408315308820004,
+     "median": 0.054313866858928125
+    }
+   },
+   "fluo_time": {
+    "files": 4,
+    "trials": 80,
+    "files_with_data": 4,
+    "trials_with_data": 80,
+    "example": {
+     "shape": [
+      1,
+      4095
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 8.188,
+     "median": 4.094
+    }
+   },
+   "pixel_nb": {
+    "files": 4,
+    "trials": 80,
+    "files_with_data": 4,
+    "trials_with_data": 80,
+    "example": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "uint8",
+     "min": 57.0,
+     "max": 57.0,
+     "median": 57.0
+    }
+   }
+  },
+  "rate_hz": [
+   499.99999999999955,
+   499.99999999999955,
+   499.99999999999955
+  ],
+  "first_sample_frames": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "X-DS09-GCaMP6f-m-V1": {
+  "files": 23,
+  "trials": 23,
+  "top_level": {
+   "CAttached": 23
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 23,
+    "trials": 23,
+    "files_with_data": 23,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      231,
+      1
+     ],
+     "dtype": "float64",
+     "min": 21100.262059428198,
+     "max": 1258061.6551928553,
+     "median": 936719.7421342948
+    }
+   },
+   "fluo_mean": {
+    "files": 23,
+    "trials": 23,
+    "files_with_data": 23,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      20000,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.1691308481796175,
+     "max": 2.410275052488104,
+     "median": 0.07205537913245587
+    }
+   },
+   "fluo_time": {
+    "files": 23,
+    "trials": 23,
+    "files_with_data": 23,
+    "trials_with_data": 23,
+    "example": {
+     "shape": [
+      1,
+      20000
+     ],
+     "dtype": "float64",
+     "min": 0.0063179,
+     "max": 126.358,
+     "median": 63.18215895
+    }
+   }
+  },
+  "rate_hz": [
+   158.28044128589286,
+   158.28044128589286,
+   179.86413782485528
+  ],
+  "first_sample_frames": [
+   0.9999999999999083,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "X-DS10-GCaMP6f-m-V1": {
+  "files": 26,
+  "trials": 26,
+  "top_level": {
+   "CAttached": 26
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 26,
+    "trials": 26,
+    "files_with_data": 26,
+    "trials_with_data": 26,
+    "example": {
+     "shape": [
+      230,
+      1
+     ],
+     "dtype": "float64",
+     "min": 6797.113738664482,
+     "max": 1871828.6345658363,
+     "median": 847654.9610424351
+    }
+   },
+   "fluo_mean": {
+    "files": 26,
+    "trials": 26,
+    "files_with_data": 26,
+    "trials_with_data": 26,
+    "example": {
+     "shape": [
+      30000,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.20048699501936917,
+     "max": 1.2170909638683853,
+     "median": 0.09596499530899402
+    }
+   },
+   "fluo_time": {
+    "files": 26,
+    "trials": 26,
+    "files_with_data": 26,
+    "trials_with_data": 26,
+    "example": {
+     "shape": [
+      1,
+      30000
+     ],
+     "dtype": "float64",
+     "min": 0.0063179,
+     "max": 189.537,
+     "median": 94.77165895
+    }
+   }
+  },
+  "rate_hz": [
+   158.28044128589286,
+   158.28044128589286,
+   158.28044128589286
+  ],
+  "first_sample_frames": [
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "X-DS11-GCaMP6s-m-V1": {
+  "files": 6,
+  "trials": 6,
+  "top_level": {
+   "CAttached": 6
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 6,
+    "trials": 6,
+    "files_with_data": 6,
+    "trials_with_data": 6,
+    "example": {
+     "shape": [
+      266,
+      1
+     ],
+     "dtype": "float64",
+     "min": 133.8596213839338,
+     "max": 1689547.0153012187,
+     "median": 838941.7423724075
+    }
+   },
+   "fluo_mean": {
+    "files": 6,
+    "trials": 6,
+    "files_with_data": 6,
+    "trials_with_data": 6,
+    "example": {
+     "shape": [
+      20000,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.17535183145868108,
+     "max": 1.0696949669678333,
+     "median": 0.12814766815193024
+    }
+   },
+   "fluo_time": {
+    "files": 6,
+    "trials": 6,
+    "files_with_data": 6,
+    "trials_with_data": 6,
+    "example": {
+     "shape": [
+      1,
+      20000
+     ],
+     "dtype": "float64",
+     "min": 0.008465986,
+     "max": 169.31972,
+     "median": 84.664092993
+    }
+   }
+  },
+  "rate_hz": [
+   118.11973230282582,
+   158.28044128589286,
+   158.28044128589286
+  ],
+  "first_sample_frames": [
+   0.9999999999994711,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "X-DS12-GCaMP6s-m-V1": {
+  "files": 26,
+  "trials": 26,
+  "top_level": {
+   "CAttached": 26
+  },
+  "other_files": [],
+  "fields": {
+   "events_AP": {
+    "files": 26,
+    "trials": 26,
+    "files_with_data": 26,
+    "trials_with_data": 26,
+    "example": {
+     "shape": [
+      228,
+      1
+     ],
+     "dtype": "float64",
+     "min": 4212.43713686767,
+     "max": 1262739.3032748667,
+     "median": 539449.6647851559
+    }
+   },
+   "fluo_mean": {
+    "files": 26,
+    "trials": 26,
+    "files_with_data": 26,
+    "trials_with_data": 26,
+    "example": {
+     "shape": [
+      20000,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.11298557857748559,
+     "max": 1.6054101943457177,
+     "median": 0.17503524301894896
+    }
+   },
+   "fluo_time": {
+    "files": 26,
+    "trials": 26,
+    "files_with_data": 26,
+    "trials_with_data": 26,
+    "example": {
+     "shape": [
+      1,
+      20000
+     ],
+     "dtype": "float64",
+     "min": 0.0063179,
+     "max": 126.358,
+     "median": 63.18215895
+    }
+   }
+  },
+  "rate_hz": [
+   141.3218225766333,
+   158.28044128589286,
+   158.28044128589286
+  ],
+  "first_sample_frames": [
+   0.9999999999997015,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426,
+   1.0000000000001426
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ },
+ "X-NAOMi-GCaMP6f-simulated": {
+  "files": 50,
+  "trials": 50,
+  "top_level": {
+   "CAttached": 50
+  },
+  "other_files": [],
+  "fields": {
+   "ROI": {
+    "files": 50,
+    "trials": 50,
+    "files_with_data": 50,
+    "trials_with_data": 50,
+    "example": {
+     "shape": [
+      240,
+      240
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 0.07142857142857142,
+     "median": 0.0
+    }
+   },
+   "anatomy": {
+    "files": 50,
+    "trials": 50,
+    "files_with_data": 50,
+    "trials_with_data": 50,
+    "example": {
+     "shape": [
+      240,
+      240
+     ],
+     "dtype": "float32",
+     "min": 35.59377670288086,
+     "max": 20256.287109375,
+     "median": 2169.49169921875
+    }
+   },
+   "events_AP": {
+    "files": 50,
+    "trials": 50,
+    "files_with_data": 50,
+    "trials_with_data": 50,
+    "example": {
+     "shape": [
+      1,
+      398
+     ],
+     "dtype": "int32",
+     "min": 44300.0,
+     "max": 1648000.0,
+     "median": 843050.0
+    }
+   },
+   "fluo_ideal": {
+    "files": 50,
+    "trials": 50,
+    "files_with_data": 50,
+    "trials_with_data": 50,
+    "example": {
+     "shape": [
+      5000,
+      1
+     ],
+     "dtype": "float64",
+     "min": -1.0670196388673503e-05,
+     "max": 19.33987045288086,
+     "median": 0.027359046041965485
+    }
+   },
+   "fluo_mean": {
+    "files": 50,
+    "trials": 50,
+    "files_with_data": 50,
+    "trials_with_data": 50,
+    "example": {
+     "shape": [
+      5000,
+      1
+     ],
+     "dtype": "float64",
+     "min": -0.4663980454617252,
+     "max": 7.1980921649391885,
+     "median": 0.2672588554263363
+    }
+   },
+   "fluo_time": {
+    "files": 50,
+    "trials": 50,
+    "files_with_data": 50,
+    "trials_with_data": 50,
+    "example": {
+     "shape": [
+      1,
+      5000
+     ],
+     "dtype": "float64",
+     "min": 0.03333333333333333,
+     "max": 166.66666666666666,
+     "median": 83.35
+    }
+   }
+  },
+  "rate_hz": [
+   30.000000000001705,
+   30.000000000001705,
+   30.000000000001705
+  ],
+  "first_sample_frames": [
+   1.0000000000000568,
+   1.0000000000000568,
+   1.0000000000000568,
+   1.0000000000000568,
+   1.0000000000000568
+  ],
+  "first_sample_distinct": 1,
+  "F0": null,
+  "cell_types": {}
+ }
+}

@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Architecture of the two-lane kernel on a dark background, with the top of the frame left empty for the slide&#x27;s text: a reader and a splitter feed two identical lanes through FIFOs, a merger and a writer collect the outputs; below, one of a lane&#x27;s 48 chains of 8 multiply-add blocks."><style>
+.fg text{font-family:"Space Grotesk", "Segoe UI", system-ui, sans-serif;font-size:11.5px;fill:#f5f4f0}
+.fg .t2{fill:#b9bbc1}
+.fg .tm{fill:#8d9097;font-size:10.6px}
+.fg .tb{font-weight:600}
+.fg .tn{font-variant-numeric:tabular-nums}
+.fg .mono{font-family:"Space Mono", Consolas, monospace;font-size:10.6px;fill:#b9bbc1}
+.fg .tw{fill:#ffffff;font-weight:600;font-size:11.0px}
+.fg .lbl{paint-order:stroke;stroke:#161920;stroke-width:5px;stroke-linejoin:round}
+.fg .box{fill:#20242d;stroke:#4d5260;stroke-width:1}
+.fg .boxhl{fill:#323754;stroke:#7f89f0;stroke-width:1.25}
+.fg .boxo{fill:#3b2318;stroke:#d95926;stroke-width:1.25}
+.fg .boxa{fill:#12302a;stroke:#199e70;stroke-width:1.25}
+.fg .lane{fill:#1b1e26;stroke:#2c2f38;stroke-width:1}
+.fg .cell{fill:#7f89f0}
+.fg .cell0{fill:none;stroke:#4d5260;stroke-width:1}
+.fg .cellb{fill:#6c7783}
+.fg .ln{fill:none;stroke:#b9bbc1;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.fg .lnthin{fill:none;stroke:#8d9097;stroke-width:1}
+.fg .ah{fill:#b9bbc1}
+.fg .grid{stroke:#2c2f38;stroke-width:1;fill:none}
+.fg .axis{stroke:#474a4e;stroke-width:1;fill:none}
+.fg .in{fill:none;stroke:#b9bbc1;stroke-width:1.5;stroke-linejoin:round}
+.fg .gt{fill:none;stroke:#6c7783;stroke-width:1.5;stroke-linejoin:round}
+.fg .gtw{fill:#6c7783;opacity:.22;stroke:none}
+.fg .spk{stroke:#f5f4f0;stroke-width:1.5}
+.fg .l1{fill:none;stroke:#7f89f0;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2{fill:none;stroke:#d95926;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .w1{fill:#7f89f0;opacity:.12;stroke:none}
+.fg .f1{fill:#7f89f0}
+.fg .f2{fill:#d95926}
+.fg .f3{fill:#199e70}
+.fg .fn{fill:#6c7783}
+.fg .ring{stroke:#161920;stroke-width:2}
+.fg .bud{stroke:#f5f4f0;stroke-width:1.25;fill:none}
+.fg .dim{stroke:#f5f4f0;stroke-width:1;fill:none}
+.fg .idle{fill:none;stroke:#474a4e;stroke-width:1}
+.fg .fab{fill:#1b1e26;stroke:#4d5260;stroke-width:1}
+.fg .s1t{fill:#7f89f0;opacity:.34}
+.fg .s2t{fill:#d95926;opacity:.36}
+.fg .site0{fill:none;stroke:#474a4e;stroke-width:.6}
+.fg .chain{fill:none;stroke:#f5f4f0;stroke-width:1}
+.fg .dash{fill:none;stroke:#b9bbc1;stroke-width:1;stroke-dasharray:4 3}
+.fg .zoom{fill:none;stroke:#f5f4f0;stroke-width:1.25}
+.fg .zl{fill:none;stroke:#8d9097;stroke-width:.8}
+.fg .l1t{fill:none;stroke:#7f89f0;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2t{fill:none;stroke:#d95926;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .ah1{fill:#7f89f0}
+.fg .ah2{fill:#d95926}
+.fg .big{font-size:19.3px;font-weight:600;font-variant-numeric:tabular-nums}
+.fg .hd{font-size:12.9px;font-weight:600}
+.fg .fifo{fill:#161920;stroke:#199e70;stroke-width:1.25}
+</style><rect width="100%" height="100%" fill="#161920"/><defs><marker id="hw_lanes_kernel_dark-ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto"><path d="M0,0.5 L9,4 L0,7.5 Z" class="ah"/></marker></defs><g transform="translate(21.05,123.58) scale(0.9561)"><rect x="24.0" y="102.0" width="92.0" height="68.0" rx="6" class="boxa"/>
+<text x="70.0" y="123.5" class="tb" text-anchor="middle">reader</text>
+<text x="70.0" y="139.5" class="t2" text-anchor="middle">8 samples per</text>
+<text x="70.0" y="155.5" class="t2" text-anchor="middle">bus word</text>
+<rect x="152.0" y="102.0" width="84.0" height="68.0" rx="6" class="boxa"/>
+<text x="194.0" y="131.5" class="tb" text-anchor="middle">splitter</text>
+<text x="194.0" y="147.5" class="t2" text-anchor="middle">even | odd</text>
+<rect x="742.0" y="102.0" width="84.0" height="68.0" rx="6" class="boxa"/>
+<text x="784.0" y="123.5" class="tb" text-anchor="middle">merger</text>
+<text x="784.0" y="139.5" class="t2" text-anchor="middle">back in</text>
+<text x="784.0" y="155.5" class="t2" text-anchor="middle">order</text>
+<rect x="862.0" y="102.0" width="74.0" height="68.0" rx="6" class="boxa"/>
+<text x="899.0" y="123.5" class="tb" text-anchor="middle">writer</text>
+<text x="899.0" y="139.5" class="t2" text-anchor="middle">8 per</text>
+<text x="899.0" y="155.5" class="t2" text-anchor="middle">bus word</text>
+<path d="M116.0,136.0 L152.0,136.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<path d="M826.0,136.0 L862.0,136.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<rect x="290.0" y="36.0" width="398.0" height="96.0" rx="8" class="boxhl"/>
+<text x="304.0" y="55.0" class="hd">Lane 0</text>
+<text x="361.0" y="55.0" class="t2">even neuron addresses</text>
+<rect x="304.0" y="72.0" width="98.0" height="36.0" rx="6" class="box"/>
+<text x="353.0" y="86.1" class="tb" text-anchor="middle">state memory</text>
+<text x="353.0" y="100.1" class="t2" text-anchor="middle">21 URAM</text>
+<rect x="424.0" y="72.0" width="132.0" height="36.0" rx="6" class="box"/>
+<text x="490.0" y="86.1" class="tb" text-anchor="middle">48 chains × 8</text>
+<text x="490.0" y="100.1" class="t2" text-anchor="middle">multiply-add blocks</text>
+<rect x="578.0" y="72.0" width="96.0" height="36.0" rx="6" class="box"/>
+<text x="626.0" y="86.1" class="tb" text-anchor="middle">gate update</text>
+<text x="626.0" y="100.1" class="t2" text-anchor="middle">σ, tanh, readout</text>
+<path d="M402.0,90.0 L424.0,90.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<path d="M556.0,90.0 L578.0,90.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<path d="M626.0,72.0 L626.0,64.0 L353.0,64.0 L353.0,72.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<text x="618.0" y="59.0" class="tm" text-anchor="end">new state</text>
+<path d="M236.0,118.0 L252.0,118.0 L252.0,123.0 L626.0,123.0 L626.0,108.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<rect x="258.0" y="116.0" width="8.0" height="14.0" rx="0" class="fifo"/>
+<rect x="266.0" y="116.0" width="8.0" height="14.0" rx="0" class="fifo"/>
+<rect x="274.0" y="116.0" width="8.0" height="14.0" rx="0" class="fifo"/>
+<text x="304.0" y="118.0" class="tm">the neuron&#x27;s new sample</text>
+<path d="M674.0,90.0 L726.0,90.0 L726.0,118.0 L742.0,118.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<rect x="696.0" y="83.0" width="8.0" height="14.0" rx="0" class="fifo"/>
+<rect x="704.0" y="83.0" width="8.0" height="14.0" rx="0" class="fifo"/>
+<rect x="712.0" y="83.0" width="8.0" height="14.0" rx="0" class="fifo"/>
+<rect x="290.0" y="140.0" width="398.0" height="96.0" rx="8" class="boxo"/>
+<text x="304.0" y="159.0" class="hd">Lane 1</text>
+<text x="361.0" y="159.0" class="t2">odd neuron addresses</text>
+<rect x="304.0" y="176.0" width="98.0" height="36.0" rx="6" class="box"/>
+<text x="353.0" y="190.1" class="tb" text-anchor="middle">state memory</text>
+<text x="353.0" y="204.1" class="t2" text-anchor="middle">21 URAM</text>
+<rect x="424.0" y="176.0" width="132.0" height="36.0" rx="6" class="box"/>
+<text x="490.0" y="190.1" class="tb" text-anchor="middle">48 chains × 8</text>
+<text x="490.0" y="204.1" class="t2" text-anchor="middle">multiply-add blocks</text>
+<rect x="578.0" y="176.0" width="96.0" height="36.0" rx="6" class="box"/>
+<text x="626.0" y="190.1" class="tb" text-anchor="middle">gate update</text>
+<text x="626.0" y="204.1" class="t2" text-anchor="middle">σ, tanh, readout</text>
+<path d="M402.0,194.0 L424.0,194.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<path d="M556.0,194.0 L578.0,194.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<path d="M626.0,176.0 L626.0,168.0 L353.0,168.0 L353.0,176.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<text x="618.0" y="163.0" class="tm" text-anchor="end">new state</text>
+<path d="M236.0,154.0 L252.0,154.0 L252.0,227.0 L626.0,227.0 L626.0,212.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<rect x="258.0" y="220.0" width="8.0" height="14.0" rx="0" class="fifo"/>
+<rect x="266.0" y="220.0" width="8.0" height="14.0" rx="0" class="fifo"/>
+<rect x="274.0" y="220.0" width="8.0" height="14.0" rx="0" class="fifo"/>
+<text x="304.0" y="222.0" class="tm">the neuron&#x27;s new sample</text>
+<path d="M674.0,194.0 L726.0,194.0 L726.0,154.0 L742.0,154.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<rect x="696.0" y="187.0" width="8.0" height="14.0" rx="0" class="fifo"/>
+<rect x="704.0" y="187.0" width="8.0" height="14.0" rx="0" class="fifo"/>
+<rect x="712.0" y="187.0" width="8.0" height="14.0" rx="0" class="fifo"/>
+<text x="270.0" y="110.0" class="tm" text-anchor="middle">FIFO</text>
+<text x="708.0" y="77.0" class="tm" text-anchor="middle">FIFO</text>
+<line x1="24.0" y1="246.0" x2="936.0" y2="246.0" class="grid"/>
+<text x="24.0" y="266.0" class="hd">Inside a lane: one of its 48 systolic chains</text>
+<text x="936.0" y="266.0" class="t2" text-anchor="end">The sum goes to the next block only, with one register per block.</text>
+<text x="24.0" y="294.0" class="tb">state values</text>
+<text x="24.0" y="310.0" class="tm">8 of the 16 per cycle</text>
+<text x="24.0" y="335.0" class="tb">running sum</text>
+<text x="24.0" y="351.0" class="tm">on the cascade wire</text>
+<text x="24.0" y="380.0" class="tb">weights</text>
+<text x="24.0" y="396.0" class="tm">for 8 banks, kept</text>
+<text x="24.0" y="412.0" class="tm">beside each block</text>
+<rect x="142.0" y="310.0" width="68.0" height="40.0" rx="6" class="boxhl"/>
+<text x="176.0" y="327.0" class="tb" text-anchor="middle">h[0] × w[0]</text>
+<text x="176.0" y="344.0" class="t2" text-anchor="middle">+ sum</text>
+<path d="M176.0,289.0 L176.0,310.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<text x="176.0" y="283.0" class="mono" text-anchor="middle">h[0]</text>
+<rect x="151.0" y="366.0" width="50.0" height="22.0" rx="4" class="box"/>
+<text x="176.0" y="381.0" class="mono" text-anchor="middle">w[0]</text>
+<path d="M176.0,366.0 L176.0,350.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<rect x="227.0" y="310.0" width="68.0" height="40.0" rx="6" class="boxhl"/>
+<text x="261.0" y="327.0" class="tb" text-anchor="middle">h[1] × w[1]</text>
+<text x="261.0" y="344.0" class="t2" text-anchor="middle">+ sum</text>
+<path d="M261.0,289.0 L261.0,310.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<text x="261.0" y="283.0" class="mono" text-anchor="middle">h[1]</text>
+<rect x="236.0" y="366.0" width="50.0" height="22.0" rx="4" class="box"/>
+<text x="261.0" y="381.0" class="mono" text-anchor="middle">w[1]</text>
+<path d="M261.0,366.0 L261.0,350.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<path d="M210.0,330.0 L220.0,330.0" class="l1t"/>
+<path d="M219.0,326.5 L227.0,330.0 L219.0,333.5 Z" class="ah1"/>
+<rect x="312.0" y="310.0" width="68.0" height="40.0" rx="6" class="boxhl"/>
+<text x="346.0" y="327.0" class="tb" text-anchor="middle">h[2] × w[2]</text>
+<text x="346.0" y="344.0" class="t2" text-anchor="middle">+ sum</text>
+<path d="M346.0,289.0 L346.0,310.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<text x="346.0" y="283.0" class="mono" text-anchor="middle">h[2]</text>
+<rect x="321.0" y="366.0" width="50.0" height="22.0" rx="4" class="box"/>
+<text x="346.0" y="381.0" class="mono" text-anchor="middle">w[2]</text>
+<path d="M346.0,366.0 L346.0,350.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<path d="M295.0,330.0 L305.0,330.0" class="l1t"/>
+<path d="M304.0,326.5 L312.0,330.0 L304.0,333.5 Z" class="ah1"/>
+<rect x="397.0" y="310.0" width="68.0" height="40.0" rx="6" class="boxhl"/>
+<text x="431.0" y="327.0" class="tb" text-anchor="middle">h[3] × w[3]</text>
+<text x="431.0" y="344.0" class="t2" text-anchor="middle">+ sum</text>
+<path d="M431.0,289.0 L431.0,310.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<text x="431.0" y="283.0" class="mono" text-anchor="middle">h[3]</text>
+<rect x="406.0" y="366.0" width="50.0" height="22.0" rx="4" class="box"/>
+<text x="431.0" y="381.0" class="mono" text-anchor="middle">w[3]</text>
+<path d="M431.0,366.0 L431.0,350.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<path d="M380.0,330.0 L390.0,330.0" class="l1t"/>
+<path d="M389.0,326.5 L397.0,330.0 L389.0,333.5 Z" class="ah1"/>
+<rect x="482.0" y="310.0" width="68.0" height="40.0" rx="6" class="boxhl"/>
+<text x="516.0" y="327.0" class="tb" text-anchor="middle">h[4] × w[4]</text>
+<text x="516.0" y="344.0" class="t2" text-anchor="middle">+ sum</text>
+<path d="M516.0,289.0 L516.0,310.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<text x="516.0" y="283.0" class="mono" text-anchor="middle">h[4]</text>
+<rect x="491.0" y="366.0" width="50.0" height="22.0" rx="4" class="box"/>
+<text x="516.0" y="381.0" class="mono" text-anchor="middle">w[4]</text>
+<path d="M516.0,366.0 L516.0,350.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<path d="M465.0,330.0 L475.0,330.0" class="l1t"/>
+<path d="M474.0,326.5 L482.0,330.0 L474.0,333.5 Z" class="ah1"/>
+<rect x="567.0" y="310.0" width="68.0" height="40.0" rx="6" class="boxhl"/>
+<text x="601.0" y="327.0" class="tb" text-anchor="middle">h[5] × w[5]</text>
+<text x="601.0" y="344.0" class="t2" text-anchor="middle">+ sum</text>
+<path d="M601.0,289.0 L601.0,310.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<text x="601.0" y="283.0" class="mono" text-anchor="middle">h[5]</text>
+<rect x="576.0" y="366.0" width="50.0" height="22.0" rx="4" class="box"/>
+<text x="601.0" y="381.0" class="mono" text-anchor="middle">w[5]</text>
+<path d="M601.0,366.0 L601.0,350.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<path d="M550.0,330.0 L560.0,330.0" class="l1t"/>
+<path d="M559.0,326.5 L567.0,330.0 L559.0,333.5 Z" class="ah1"/>
+<rect x="652.0" y="310.0" width="68.0" height="40.0" rx="6" class="boxhl"/>
+<text x="686.0" y="327.0" class="tb" text-anchor="middle">h[6] × w[6]</text>
+<text x="686.0" y="344.0" class="t2" text-anchor="middle">+ sum</text>
+<path d="M686.0,289.0 L686.0,310.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<text x="686.0" y="283.0" class="mono" text-anchor="middle">h[6]</text>
+<rect x="661.0" y="366.0" width="50.0" height="22.0" rx="4" class="box"/>
+<text x="686.0" y="381.0" class="mono" text-anchor="middle">w[6]</text>
+<path d="M686.0,366.0 L686.0,350.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<path d="M635.0,330.0 L645.0,330.0" class="l1t"/>
+<path d="M644.0,326.5 L652.0,330.0 L644.0,333.5 Z" class="ah1"/>
+<rect x="737.0" y="310.0" width="68.0" height="40.0" rx="6" class="boxhl"/>
+<text x="771.0" y="327.0" class="tb" text-anchor="middle">h[7] × w[7]</text>
+<text x="771.0" y="344.0" class="t2" text-anchor="middle">+ sum</text>
+<path d="M771.0,289.0 L771.0,310.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<text x="771.0" y="283.0" class="mono" text-anchor="middle">h[7]</text>
+<rect x="746.0" y="366.0" width="50.0" height="22.0" rx="4" class="box"/>
+<text x="771.0" y="381.0" class="mono" text-anchor="middle">w[7]</text>
+<path d="M771.0,366.0 L771.0,350.0" class="ln" marker-end="url(#hw_lanes_kernel_dark-ah)"/>
+<path d="M720.0,330.0 L730.0,330.0" class="l1t"/>
+<path d="M729.0,326.5 L737.0,330.0 L729.0,333.5 Z" class="ah1"/>
+<path d="M120.0,330.0 L135.0,330.0" class="l1t"/>
+<path d="M134.0,326.5 L142.0,330.0 L134.0,333.5 Z" class="ah1"/>
+<path d="M805.0,330.0 L824.0,330.0" class="l1t"/>
+<path d="M823.0,326.5 L831.0,330.0 L823.0,333.5 Z" class="ah1"/>
+<rect x="831.0" y="302.0" width="105.0" height="56.0" rx="6" class="box"/>
+<text x="883.5" y="318.3" class="tb" text-anchor="middle">add the sums</text>
+<text x="883.5" y="333.3" class="t2" text-anchor="middle">of the 2 cycles,</text>
+<text x="883.5" y="348.3" class="t2" text-anchor="middle">then the gates</text></g></svg>

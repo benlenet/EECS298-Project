@@ -1,4 +1,4 @@
-"""KR260 host: load weights, replay test traces frame by frame, verify and time (research guide, Step 7).
+"""KV260 host: load weights, replay test traces frame by frame, verify and time (research guide, Step 7).
 
 Runs on the board's Arm cores under PYNQ, next to gru.bit + gru.hwh from hw/:
 

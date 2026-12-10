@@ -1,0 +1,3 @@
+verify: frames 900, neurons 24, outputs checked 21600, mismatches 0, status register 900
+BOARD RESULT PASS
+exit=0

@@ -1,0 +1,110 @@
+== R2: delay curve, single models (median over cell groups of the mean over 3 seeds) ==
+    variant set  native    nu2    nu4    nu6    nu8    avg  groups
+       sep2 val  0.7363 0.5913 0.4595 0.4118 0.3663 0.4878      28
+       sep3 val  0.7759 0.6587 0.5197 0.4457 0.4227 0.5545      28
+       sep4 val  0.7817 0.7249 0.5938 0.5116 0.4582 0.6212      28
+       sep5 val  0.7814 0.7470 0.6277 0.5496 0.4836 0.6459      28
+       sep6 val  0.7817 0.7535 0.6640 0.5782 0.5172 0.6682      28
+       sep7 val  0.7969 0.7667 0.6769 0.6145 0.5606 0.6805      28
+       sep8 val  0.7825 0.7621 0.6847 0.6247 0.5759 0.6905      28
+      sep16 val  0.7842 0.7571 0.7123 0.6435 0.5928 0.7082      28
+     avg246 val  0.8089 0.7421 0.6231 0.5436 0.4955 0.6438      28
+     avg666 val  0.7990 0.7690 0.6689 0.5909 0.5244 0.6746      28
+avg23456_eq val  0.8080 0.7406 0.6188 0.5407 0.4922 0.6423      28
+ avg23456_w val  0.7976 0.7558 0.6373 0.5581 0.5004 0.6545      28
+      h28d6 val  0.8038 0.7664 0.6720 0.5919 0.5212 0.6777      28
+      h48d6 val  0.8094 0.7678 0.6630 0.5900 0.5299 0.6789      28
+      base8 val  0.7885 0.7680 0.6821 0.6207 0.5702 0.6866      28
+      base4 val  0.7817 0.7249 0.5938 0.5116 0.4582 0.6212      28
+    variant      set  native    nu2    nu4    nu6    nu8    avg  groups
+       sep2 external  0.7252 0.7181 0.6639 0.6123 0.5442 0.6549     265
+       sep3 external  0.7367 0.7292 0.6906 0.6461 0.5961 0.6816     265
+       sep4 external  0.7317 0.7225 0.6838 0.6442 0.6064 0.6770     265
+       sep5 external  0.7175 0.7202 0.6790 0.6340 0.5960 0.6700     265
+       sep6 external  0.7055 0.7082 0.6532 0.6114 0.5869 0.6491     265
+       sep7 external  0.7297 0.7310 0.6809 0.6463 0.6056 0.6720     265
+       sep8 external  0.7303 0.7305 0.6739 0.6519 0.6221 0.6737     265
+      sep16 external  0.7074 0.7174 0.6722 0.6413 0.6094 0.6604     265
+     avg246 external  0.7649 0.7578 0.7229 0.6798 0.6436 0.7094     265
+     avg666 external  0.7291 0.7269 0.6755 0.6392 0.6100 0.6708     265
+avg23456_eq external  0.7669 0.7562 0.7249 0.6833 0.6486 0.7107     265
+ avg23456_w external  0.7517 0.7533 0.7115 0.6734 0.6437 0.7062     265
+      h28d6 external  0.7514 0.7472 0.6914 0.6539 0.6116 0.6882     265
+      h48d6 external  0.7344 0.7345 0.6909 0.6485 0.6199 0.6871     265
+      base8 external  0.7379 0.7389 0.6823 0.6570 0.6179 0.6776     265
+      base4 external  0.7317 0.7225 0.6838 0.6442 0.6064 0.6770     265
+== harness check: base8 (this run's training script) against sep8 = S0 (the deployed model class), averaged over noise ==
+EXC validation     -0.0023 [-0.0039, +0.0011] (n = 28; seeds +0.0011, -0.0055, -0.0030; medians 0.6866 vs 0.6905)
+held-out datasets  +0.0024 [+0.0013, +0.0037] (n = 265; seeds -0.0017, +0.0045, +0.0040; medians 0.6776 vs 0.6737)
+== HR1: avg246 against avg666 ==
+EXC validation     -0.0160 [-0.0333, +0.0000] (n = 28; seeds -0.0248, -0.0139, -0.0082; medians 0.6438 vs 0.6746)
+held-out datasets  +0.0288 [+0.0222, +0.0328] (n = 265; seeds +0.0321, +0.0273, +0.0245; medians 0.7094 vs 0.6708)
+HR1 (>= +0.01 on both) -> FAIL
+   for reference, avg246 against the single d = 6 model: EXC validation -0.0003 [-0.0192, +0.0105] (n = 28; seeds -0.0047, -0.0022, -0.0054; medians 0.6438 vs 0.6682); held-out datasets +0.0481 [+0.0400, +0.0526] (n = 265; seeds +0.0438, +0.0504, +0.0429; medians 0.7094 vs 0.6491)
+   and avg666 against the single d = 6 model: EXC validation +0.0095 [+0.0072, +0.0147] (n = 28; seeds +0.0137, +0.0121, +0.0075; medians 0.6746 vs 0.6682); held-out datasets +0.0175 [+0.0153, +0.0184] (n = 265; seeds +0.0116, +0.0224, +0.0150; medians 0.6708 vs 0.6491)
+== HR1b: five delays against avg246 ==
+avg23456_eq  EXC validation     avg +0.0007 [-0.0006, +0.0030] (n = 28; seeds +0.0018, +0.0008, -0.0009; medians 0.6423 vs 0.6438) | nu8 +0.0014 [-0.0010, +0.0031] (n = 28; seeds +0.0008, +0.0001, +0.0014; medians 0.4922 vs 0.4955)
+avg23456_eq  held-out datasets  avg +0.0013 [+0.0007, +0.0018] (n = 265; seeds -0.0001, +0.0042, +0.0006; medians 0.7107 vs 0.7094) | nu8 +0.0035 [+0.0025, +0.0042] (n = 263; seeds +0.0005, +0.0061, +0.0040; medians 0.6486 vs 0.6436)
+  avg23456_eq (>= +0.005 on both, nu8 not below -0.01) -> FAIL
+avg23456_w   EXC validation     avg +0.0094 [+0.0060, +0.0136] (n = 28; seeds +0.0111, +0.0088, +0.0073; medians 0.6545 vs 0.6438) | nu8 +0.0123 [+0.0077, +0.0159] (n = 28; seeds +0.0120, +0.0124, +0.0108; medians 0.5004 vs 0.4955)
+avg23456_w   held-out datasets  avg -0.0038 [-0.0061, -0.0017] (n = 265; seeds -0.0051, -0.0036, -0.0028; medians 0.7062 vs 0.7094) | nu8 +0.0005 [-0.0009, +0.0022] (n = 263; seeds +0.0001, +0.0014, +0.0007; medians 0.6437 vs 0.6436)
+  avg23456_w (>= +0.005 on both, nu8 not below -0.01) -> FAIL
+HR1b (either weighting) -> FAIL
+== HR2: one d = 6 model with 28 hidden units against avg246 ==
+EXC validation     +0.0086 [-0.0011, +0.0280] (n = 28; seeds +0.0242, +0.0195, -0.0103; medians 0.6777 vs 0.6438)
+held-out datasets  -0.0139 [-0.0186, -0.0100] (n = 265; seeds -0.0147, +0.0037, -0.0346; medians 0.6882 vs 0.7094)
+HR2 (>= -0.005 on both) -> FAIL
+   h28d6 against the single 16-unit d = 6 model: EXC validation +0.0060 [+0.0015, +0.0113] (n = 28; seeds +0.0169, +0.0116, -0.0043; medians 0.6777 vs 0.6682); held-out datasets +0.0259 [+0.0220, +0.0310] (n = 265; seeds +0.0185, +0.0530, +0.0092; medians 0.6882 vs 0.6491)
+   h48d6 against the single 16-unit d = 6 model: EXC validation +0.0078 [+0.0006, +0.0174] (n = 28; seeds +0.0054, +0.0097, +0.0047; medians 0.6789 vs 0.6682); held-out datasets +0.0233 [+0.0157, +0.0265] (n = 265; seeds -0.0010, +0.0426, +0.0283; medians 0.6871 vs 0.6491)
+== counts at native noise (float): isolated-spike count, burst count bias ==
+sep2         EXC validation: isolated 0.71, bursts -0.25 | held-out datasets: isolated 1.27, bursts -0.17
+sep3         EXC validation: isolated 0.96, bursts -0.16 | held-out datasets: isolated 1.27, bursts -0.07
+sep4         EXC validation: isolated 0.86, bursts -0.08 | held-out datasets: isolated 1.33, bursts +0.05
+sep5         EXC validation: isolated 0.77, bursts -0.07 | held-out datasets: isolated 1.28, bursts +0.06
+sep6         EXC validation: isolated 0.88, bursts -0.05 | held-out datasets: isolated 1.35, bursts +0.09
+sep7         EXC validation: isolated 0.61, bursts -0.11 | held-out datasets: isolated 1.21, bursts +0.07
+sep8         EXC validation: isolated 0.79, bursts -0.08 | held-out datasets: isolated 1.50, bursts +0.14
+sep16        EXC validation: isolated 0.70, bursts -0.11 | held-out datasets: isolated 1.42, bursts +0.08
+avg246       EXC validation: isolated 0.85, bursts -0.12 | held-out datasets: isolated 1.27, bursts -0.01
+avg666       EXC validation: isolated 0.83, bursts -0.08 | held-out datasets: isolated 1.45, bursts +0.12
+avg23456_eq  EXC validation: isolated 0.93, bursts -0.12 | held-out datasets: isolated 1.28, bursts +0.00
+avg23456_w   EXC validation: isolated 0.91, bursts -0.09 | held-out datasets: isolated 1.29, bursts +0.04
+h28d6        EXC validation: isolated 0.67, bursts -0.07 | held-out datasets: isolated 1.31, bursts +0.11
+h48d6        EXC validation: isolated 0.79, bursts -0.08 | held-out datasets: isolated 1.49, bursts +0.16
+base8        EXC validation: isolated 0.58, bursts -0.11 | held-out datasets: isolated 1.28, bursts +0.07
+base4        EXC validation: isolated 0.86, bursts -0.08 | held-out datasets: isolated 1.33, bursts +0.05
+== median |bias| ==
+    variant set  native    nu8    avg
+       sep2 val  0.4308 0.4615 0.4491
+       sep3 val  0.4649 0.4514 0.4518
+       sep4 val  0.4516 0.4693 0.4291
+       sep5 val  0.4213 0.4097 0.4156
+       sep6 val  0.4277 0.4116 0.3993
+       sep7 val  0.4205 0.4325 0.4352
+       sep8 val  0.4087 0.4042 0.4181
+      sep16 val  0.4226 0.4530 0.4403
+     avg246 val  0.4383 0.4463 0.4338
+     avg666 val  0.3869 0.4004 0.3820
+avg23456_eq val  0.4194 0.4383 0.4479
+ avg23456_w val  0.4388 0.4245 0.4514
+      h28d6 val  0.4269 0.4867 0.4119
+      h48d6 val  0.3951 0.4294 0.3737
+      base8 val  0.4599 0.4733 0.4448
+      base4 val  0.4516 0.4693 0.4291
+    variant      set  native    nu8    avg
+       sep2 external  0.8596 0.8330 0.8441
+       sep3 external  0.8573 0.8555 0.8579
+       sep4 external  0.8724 0.8618 0.8603
+       sep5 external  0.8803 0.8605 0.8722
+       sep6 external  0.8837 0.8577 0.8640
+       sep7 external  0.8685 0.8504 0.8538
+       sep8 external  0.8993 0.8760 0.8757
+      sep16 external  0.8674 0.8672 0.8673
+     avg246 external  0.8696 0.8501 0.8610
+     avg666 external  0.8730 0.8594 0.8778
+avg23456_eq external  0.8724 0.8538 0.8560
+ avg23456_w external  0.8742 0.8554 0.8656
+      h28d6 external  0.8733 0.8637 0.8704
+      h48d6 external  0.8967 0.8570 0.8770
+      base8 external  0.8806 0.8589 0.8681
+      base4 external  0.8724 0.8618 0.8603

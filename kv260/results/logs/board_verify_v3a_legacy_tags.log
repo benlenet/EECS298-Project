@@ -1,0 +1,8 @@
+verify: frames 900, neurons 24, outputs checked 21600, mismatches 0, status register 1800
+BOARD RESULT PASS
+verify: frames 900, neurons 24, outputs checked 21600, mismatches 0, status register 2700
+BOARD RESULT PASS
+verify: frames 900, neurons 24, outputs checked 21600, mismatches 0, status register 3600
+BOARD RESULT PASS
+verify: frames 900, neurons 24, outputs checked 21600, mismatches 0, status register 4500
+BOARD RESULT PASS

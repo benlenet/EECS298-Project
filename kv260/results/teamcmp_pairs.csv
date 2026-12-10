@@ -1,0 +1,31 @@
+a,b,level,sigma_ms,n,median_diff,lo,hi
+ours: recipe at 100 ms (100 ms),team: GRU H16 (their recipe) (100 ms),native,50,164,0.0362,0.0269,0.049
+ours: recipe at 100 ms (100 ms),team: GRU H16 (their recipe) (100 ms),native,200,164,-0.0719,-0.0983,-0.0322
+ours: recipe at 100 ms (100 ms),team: GRU H16 (their recipe) (100 ms),nu4,50,152,0.0781,0.0735,0.098
+ours: recipe at 100 ms (100 ms),team: GRU H16 (their recipe) (100 ms),nu4,200,152,0.0114,-0.0151,0.0606
+ours: recipe at 100 ms (100 ms),team: GRU H16 (their recipe) (100 ms),nu8,50,162,0.0946,0.0752,0.1125
+ours: recipe at 100 ms (100 ms),team: GRU H16 (their recipe) (100 ms),nu8,200,162,0.0559,0.0284,0.0782
+ours: deployed generalist (267 ms),team: GRU H16 (their recipe) (267 ms),native,50,164,0.0483,0.0339,0.066
+ours: deployed generalist (267 ms),team: GRU H16 (their recipe) (267 ms),native,200,164,-0.0537,-0.0795,-0.0348
+ours: deployed generalist (267 ms),team: GRU H16 (their recipe) (267 ms),nu4,50,152,0.1389,0.1144,0.1553
+ours: deployed generalist (267 ms),team: GRU H16 (their recipe) (267 ms),nu4,200,152,0.0794,0.0277,0.1304
+ours: deployed generalist (267 ms),team: GRU H16 (their recipe) (267 ms),nu8,50,162,0.1225,0.099,0.1537
+ours: deployed generalist (267 ms),team: GRU H16 (their recipe) (267 ms),nu8,200,162,0.1087,0.0703,0.139
+ours: deployed generalist (267 ms),team: GRU H16 (their recipe) (100 ms),native,50,164,0.0657,0.0446,0.0857
+ours: deployed generalist (267 ms),team: GRU H16 (their recipe) (100 ms),native,200,164,0.0085,-0.0284,0.0308
+ours: deployed generalist (267 ms),team: GRU H16 (their recipe) (100 ms),nu4,50,152,0.151,0.1144,0.1629
+ours: deployed generalist (267 ms),team: GRU H16 (their recipe) (100 ms),nu4,200,152,0.0977,0.0359,0.161
+ours: deployed generalist (267 ms),team: GRU H16 (their recipe) (100 ms),nu8,50,162,0.1406,0.1223,0.169
+ours: deployed generalist (267 ms),team: GRU H16 (their recipe) (100 ms),nu8,200,162,0.1481,0.1134,0.1669
+ours: metadata banks (267 ms),team: GRU H16 (their recipe) (100 ms),native,50,164,0.1379,0.1124,0.1514
+ours: metadata banks (267 ms),team: GRU H16 (their recipe) (100 ms),native,200,164,0.0613,0.0475,0.09
+ours: metadata banks (267 ms),team: GRU H16 (their recipe) (100 ms),nu4,50,152,0.1979,0.1885,0.2091
+ours: metadata banks (267 ms),team: GRU H16 (their recipe) (100 ms),nu4,200,152,0.1552,0.1135,0.1956
+ours: metadata banks (267 ms),team: GRU H16 (their recipe) (100 ms),nu8,50,162,0.208,0.1921,0.2256
+ours: metadata banks (267 ms),team: GRU H16 (their recipe) (100 ms),nu8,200,162,0.174,0.1503,0.2027
+ours: metadata banks (267 ms),team: GRU H16 (their recipe) (267 ms),native,50,164,0.1182,0.0985,0.1419
+ours: metadata banks (267 ms),team: GRU H16 (their recipe) (267 ms),native,200,164,0.0112,-0.0013,0.0232
+ours: metadata banks (267 ms),team: GRU H16 (their recipe) (267 ms),nu4,50,152,0.1988,0.1875,0.2188
+ours: metadata banks (267 ms),team: GRU H16 (their recipe) (267 ms),nu4,200,152,0.1363,0.0756,0.1681
+ours: metadata banks (267 ms),team: GRU H16 (their recipe) (267 ms),nu8,50,162,0.1851,0.162,0.2045
+ours: metadata banks (267 ms),team: GRU H16 (their recipe) (267 ms),nu8,200,162,0.1299,0.0987,0.1582

@@ -1,0 +1,14 @@
+kind,level,policy,r_P1,r_policy,dr,absbias_P1,absbias_policy,note,dr_lo,dr_hi
+gain step x0.5 at half time,native,P3 vs P1 (C3),0.782,0.7787,-0.0033,0.3727,0.361,"C3, noise seed 0; P4/P5 = P1 (self-calibration dropped)",,
+gain step x0.75 at half time,native,P3 vs P1 (C3),0.8074,0.7921,-0.0152,0.4081,0.3607,"C3, noise seed 0; P4/P5 = P1 (self-calibration dropped)",,
+gain step x1.5 at half time,native,P3 vs P1 (C3),0.7647,0.7694,0.0047,0.4818,0.505,"C3, noise seed 0; P4/P5 = P1 (self-calibration dropped)",,
+gain step x2.0 at half time,native,P3 vs P1 (C3),0.7584,0.7596,0.0012,0.5526,0.6186,"C3, noise seed 0; P4/P5 = P1 (self-calibration dropped)",,
+gain step x0.5 at half time,nu4,P3 vs P1 (C3),0.6887,0.6887,0.0001,0.4509,0.4478,"C3, noise seed 0; P4/P5 = P1 (self-calibration dropped)",,
+gain step x0.75 at half time,nu4,P3 vs P1 (C3),0.6944,0.6946,0.0001,0.4261,0.4261,"C3, noise seed 0; P4/P5 = P1 (self-calibration dropped)",,
+gain step x1.5 at half time,nu4,P3 vs P1 (C3),0.6844,0.6844,0.0,0.5446,0.5446,"C3, noise seed 0; P4/P5 = P1 (self-calibration dropped)",,
+gain step x2.0 at half time,nu4,P3 vs P1 (C3),0.6621,0.6689,0.0068,0.6602,0.6602,"C3, noise seed 0; P4/P5 = P1 (self-calibration dropped)",,
+gain step x0.5 at half time,nu8,P3 vs P1 (C3),0.538,0.538,0.0,0.4263,0.4263,"C3, noise seed 0; P4/P5 = P1 (self-calibration dropped)",,
+gain step x0.75 at half time,nu8,P3 vs P1 (C3),0.5669,0.5669,0.0,0.4362,0.4362,"C3, noise seed 0; P4/P5 = P1 (self-calibration dropped)",,
+gain step x1.5 at half time,nu8,P3 vs P1 (C3),0.5537,0.5537,0.0,0.683,0.683,"C3, noise seed 0; P4/P5 = P1 (self-calibration dropped)",,
+gain step x2.0 at half time,nu8,P3 vs P1 (C3),0.4992,0.4992,0.0,1.129,1.129,"C3, noise seed 0; P4/P5 = P1 (self-calibration dropped)",,
+noise step native -> nu 8 at half time (second half),nu8,P5 vs P1,0.5759,0.5928,0.011,,,"static lookup at nu 8, no switching transient (upper bound); EXC validation; choices ['gen16']; needs a shadow slot for the switch",-0.0011,0.0441

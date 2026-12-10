@@ -1,0 +1,4 @@
+cfg 0 neuron 4 frame 1: y 184 expected 100
+h_active 8 (SG_H 32, C 4): frames 900, neurons 24, banks 4 (decoy differs in 128 words): output mismatches 48783, state mismatches (first 32 frames) 11782, status ok (33300 frames)
+RESULT FAIL
+exit=1

@@ -1,0 +1,18 @@
+== Stage A (inner validation split, seed 0): median r over cell groups ==
+         config  native    nu8  groups
+  g128d5_lr1e-3  0.8346 0.5308      24
+  g128d5_lr2e-3  0.8313 0.5221      24
+  g128d5_lr5e-3  0.8317 0.5278      24
+  g256d5_lr1e-3  0.8246 0.5253      24
+  g256d5_lr2e-3  0.8489 0.5227      24
+  g256d5_lr5e-3  0.8481 0.5418      24
+ gg128d5_lr1e-3  0.8472 0.5342      24
+ gg128d5_lr2e-3  0.8523 0.5471      24
+ gg128d5_lr5e-3  0.8508 0.5334      24
+tcn128d5_lr1e-3  0.8247 0.5258      24
+tcn128d5_lr2e-3  0.8313 0.5195      24
+tcn128d5_lr5e-3  0.8277 0.4937      24
+ tcn64d5_lr1e-3  0.8277 0.5222      24
+ tcn64d5_lr2e-3  0.8283 0.5065      24
+ tcn64d5_lr5e-3  0.8313 0.5163      24
+selection rule: highest nu = 8; within 0.005 of the best, fewer parameters, then the larger learning rate

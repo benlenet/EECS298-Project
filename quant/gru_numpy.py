@@ -35,7 +35,7 @@ def forward(w, x, record=None):
     If `record` is a dict, min/max of every intermediate value is accumulated into it.
     """
     H = int(w["hidden"])
-    W_ih = w["gru.weight_ih_l0"][:, 0]
+    W_ih = w["gru.weight_ih_l0"]                  # (3H, inputs): 1, or the conv front end's channels
     W_hh, b_ih, b_hh = w["gru.weight_hh_l0"], w["gru.bias_ih_l0"], w["gru.bias_hh_l0"]
     W_out, b_out = w["out.weight"][0], w["out.bias"][0]
     T, N = x.shape
@@ -47,8 +47,16 @@ def forward(w, x, record=None):
             lo, hi = record.get(name, (np.inf, -np.inf))
             record[name] = (min(lo, float(v.min())), max(hi, float(v.max())))
 
+    if "front.weight" in w:                       # causal conv front end: K taps over the last K samples
+        Wf, bf = w["front.weight"][:, 0, :], w["front.bias"]   # (C, K)
+        K = Wf.shape[1]
+        xp = np.concatenate([np.zeros((K - 1, N)), x], axis=0)
+        u = np.maximum(np.stack([xp[t:t + K].T @ Wf.T + bf for t in range(T)]), 0)   # (T, N, C)
+        track("conv", u)
+    else:
+        u = x[:, :, None]
     for t in range(T):
-        gi = x[t][:, None] * W_ih + b_ih          # (N, 3H)
+        gi = u[t] @ W_ih.T + b_ih                 # (N, 3H)
         gh = h @ W_hh.T + b_hh                    # (N, 3H)
         pre_r = gi[:, :H] + gh[:, :H]
         pre_z = gi[:, H:2 * H] + gh[:, H:2 * H]

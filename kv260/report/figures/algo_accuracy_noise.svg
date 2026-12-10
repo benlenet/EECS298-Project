@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fg" viewBox="0 0 540 372" width="540" height="372" role="img" aria-label="Median correlation with the true spike rate at five noise levels, for the deployed model and a non-causal reference network."><style>
+.fg text{font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:12.5px;fill:#10151c}
+.fg .t2{fill:#4a5360}
+.fg .tm{fill:#76808d;font-size:11.5px}
+.fg .tb{font-weight:600}
+.fg .tn{font-variant-numeric:tabular-nums}
+.fg .mono{font-family:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;font-size:11.5px;fill:#4a5360}
+.fg .tw{fill:#ffffff;font-weight:600;font-size:12px}
+.fg .lbl{paint-order:stroke;stroke:#fdfdfe;stroke-width:5px;stroke-linejoin:round}
+.fg .box{fill:#eef2f6;stroke:#b4bec9;stroke-width:1}
+.fg .boxhl{fill:#e4eefb;stroke:#2a78d6;stroke-width:1.25}
+.fg .boxo{fill:#fdeee6;stroke:#eb6834;stroke-width:1.25}
+.fg .boxa{fill:#e2f5ee;stroke:#1baf7a;stroke-width:1.25}
+.fg .lane{fill:#f6f8fa;stroke:#e3e7ec;stroke-width:1}
+.fg .cell{fill:#2a78d6}
+.fg .cell0{fill:none;stroke:#b4bec9;stroke-width:1}
+.fg .cellb{fill:#9aa4b0}
+.fg .ln{fill:none;stroke:#4a5360;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.fg .lnthin{fill:none;stroke:#76808d;stroke-width:1}
+.fg .ah{fill:#4a5360}
+.fg .grid{stroke:#e3e7ec;stroke-width:1;fill:none}
+.fg .axis{stroke:#c2c9d2;stroke-width:1;fill:none}
+.fg .in{fill:none;stroke:#4a5360;stroke-width:1.5;stroke-linejoin:round}
+.fg .gt{fill:none;stroke:#9aa4b0;stroke-width:1.5;stroke-linejoin:round}
+.fg .gtw{fill:#9aa4b0;opacity:.22;stroke:none}
+.fg .spk{stroke:#10151c;stroke-width:1.5}
+.fg .l1{fill:none;stroke:#2a78d6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2{fill:none;stroke:#eb6834;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .w1{fill:#2a78d6;opacity:.12;stroke:none}
+.fg .f1{fill:#2a78d6}
+.fg .f2{fill:#eb6834}
+.fg .f3{fill:#1baf7a}
+.fg .fn{fill:#9aa4b0}
+.fg .ring{stroke:#fdfdfe;stroke-width:2}
+.fg .bud{stroke:#10151c;stroke-width:1.25;fill:none}
+.fg .dim{stroke:#10151c;stroke-width:1;fill:none}
+.fg .idle{fill:none;stroke:#c2c9d2;stroke-width:1}
+.fg .fab{fill:#f6f8fa;stroke:#b4bec9;stroke-width:1}
+.fg .s1t{fill:#2a78d6;opacity:.34}
+.fg .s2t{fill:#eb6834;opacity:.36}
+.fg .site0{fill:none;stroke:#c2c9d2;stroke-width:.6}
+.fg .chain{fill:none;stroke:#10151c;stroke-width:1}
+.fg .dash{fill:none;stroke:#4a5360;stroke-width:1;stroke-dasharray:4 3}
+.fg .zoom{fill:none;stroke:#10151c;stroke-width:1.25}
+.fg .zl{fill:none;stroke:#76808d;stroke-width:.8}
+.fg .l1t{fill:none;stroke:#2a78d6;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2t{fill:none;stroke:#eb6834;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .ah1{fill:#2a78d6}
+.fg .ah2{fill:#eb6834}
+.fg .big{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.fg .hd{font-size:14px;font-weight:600}
+.fg .fifo{fill:#fdfdfe;stroke:#1baf7a;stroke-width:1.25}
+</style><rect width="100%" height="100%" fill="#fdfdfe"/><defs><marker id="algo_accuracy_noise-ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto"><path d="M0,0.5 L9,4 L0,7.5 Z" class="ah"/></marker></defs><line x1="24.0" y1="20.0" x2="42.0" y2="20.0" class="l1"/>
+<text x="48.0" y="24.0" class="t2">deployed GRU, 12-bit, 267 ms look-ahead</text>
+<line x1="24.0" y1="40.0" x2="42.0" y2="40.0" class="l2"/>
+<text x="48.0" y="44.0" class="t2">non-causal CNN reference, 1.03 s look-ahead</text>
+<line x1="56.0" y1="296.0" x2="500.0" y2="296.0" class="grid"/>
+<text x="48.0" y="300.0" class="tm tn" text-anchor="end">0.3</text>
+<line x1="56.0" y1="259.3" x2="500.0" y2="259.3" class="grid"/>
+<text x="48.0" y="263.3" class="tm tn" text-anchor="end">0.4</text>
+<line x1="56.0" y1="222.7" x2="500.0" y2="222.7" class="grid"/>
+<text x="48.0" y="226.7" class="tm tn" text-anchor="end">0.5</text>
+<line x1="56.0" y1="186.0" x2="500.0" y2="186.0" class="grid"/>
+<text x="48.0" y="190.0" class="tm tn" text-anchor="end">0.6</text>
+<line x1="56.0" y1="149.3" x2="500.0" y2="149.3" class="grid"/>
+<text x="48.0" y="153.3" class="tm tn" text-anchor="end">0.7</text>
+<line x1="56.0" y1="112.7" x2="500.0" y2="112.7" class="grid"/>
+<text x="48.0" y="116.7" class="tm tn" text-anchor="end">0.8</text>
+<line x1="56.0" y1="76.0" x2="500.0" y2="76.0" class="grid"/>
+<text x="48.0" y="80.0" class="tm tn" text-anchor="end">0.9</text>
+<path d="M92.0,87.4 L185.0,98.7 L278.0,120.4 L371.0,141.3 L464.0,165.1 L464.0,259.7 L371.0,229.6 L278.0,205.8 L185.0,151.9 L92.0,113.0 Z" class="w1"/>
+<path d="M92.0,106.2 L185.0,121.8 L278.0,144.9 L371.0,167.9 L464.0,180.7" class="l2"/>
+<path d="M92.0,102.9 L185.0,124.1 L278.0,156.0 L371.0,174.7 L464.0,197.5" class="l1"/>
+<circle cx="92.0" cy="106.2" r="4.5" class="f2 ring" data-tip="CNN reference, native noise: 0.818"/>
+<circle cx="92.0" cy="102.9" r="4.5" class="f1 ring" data-tip="Deployed GRU, native noise: 0.827 (IQR 0.799 to 0.869)"/>
+<text x="92.0" y="316.0" class="tm tn" text-anchor="middle">native</text>
+<circle cx="185.0" cy="121.8" r="4.5" class="f2 ring" data-tip="CNN reference, ν = 2: 0.775"/>
+<circle cx="185.0" cy="124.1" r="4.5" class="f1 ring" data-tip="Deployed GRU, ν = 2: 0.769 (IQR 0.693 to 0.838)"/>
+<text x="185.0" y="316.0" class="tm tn" text-anchor="middle">2</text>
+<circle cx="278.0" cy="144.9" r="4.5" class="f2 ring" data-tip="CNN reference, ν = 4: 0.712"/>
+<circle cx="278.0" cy="156.0" r="4.5" class="f1 ring" data-tip="Deployed GRU, ν = 4: 0.682 (IQR 0.546 to 0.779)"/>
+<text x="278.0" y="316.0" class="tm tn" text-anchor="middle">4</text>
+<circle cx="371.0" cy="167.9" r="4.5" class="f2 ring" data-tip="CNN reference, ν = 6: 0.649"/>
+<circle cx="371.0" cy="174.7" r="4.5" class="f1 ring" data-tip="Deployed GRU, ν = 6: 0.631 (IQR 0.481 to 0.722)"/>
+<text x="371.0" y="316.0" class="tm tn" text-anchor="middle">6</text>
+<circle cx="464.0" cy="180.7" r="4.5" class="f2 ring" data-tip="CNN reference, ν = 8: 0.615"/>
+<circle cx="464.0" cy="197.5" r="4.5" class="f1 ring" data-tip="Deployed GRU, ν = 8: 0.569 (IQR 0.399 to 0.657)"/>
+<text x="464.0" y="316.0" class="tm tn" text-anchor="middle">8</text>
+<text x="82.0" y="92.9" class="tb tn lbl" text-anchor="end">0.83</text>
+<text x="474.0" y="178.7" class="t2 tn">0.61</text>
+<text x="474.0" y="209.5" class="tb tn">0.57</text>
+<text x="278.0" y="338.0" class="tm" text-anchor="middle">added noise level ν (native: as recorded)</text>
+<text x="56.0" y="64.0" class="tm">median r over 28 cell groups; band: middle half of the groups</text></svg>

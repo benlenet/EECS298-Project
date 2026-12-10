@@ -1,0 +1,23 @@
+== Description added after R2 (not a registered comparison): three seeds of the deployed d = 8 class, averaged ==
+    variant set  native    nu2    nu4    nu6    nu8    avg  groups
+       sep8 val  0.7825 0.7621 0.6847 0.6247 0.5759 0.6905      28
+  avg888_S0 val  0.7904 0.7669 0.6903 0.6293 0.5838 0.6959      28
+      base8 val  0.7885 0.7680 0.6821 0.6207 0.5702 0.6866      28
+avg888_base val  0.7946 0.7750 0.6883 0.6261 0.5786 0.6928      28
+     avg666 val  0.7990 0.7690 0.6689 0.5909 0.5244 0.6746      28
+     avg246 val  0.8089 0.7421 0.6231 0.5436 0.4955 0.6438      28
+    variant      set  native    nu2    nu4    nu6    nu8    avg  groups
+       sep8 external  0.7303 0.7305 0.6739 0.6519 0.6221 0.6737     265
+  avg888_S0 external  0.7400 0.7444 0.6820 0.6628 0.6300 0.6819     265
+      base8 external  0.7379 0.7389 0.6823 0.6570 0.6179 0.6776     265
+avg888_base external  0.7487 0.7484 0.6978 0.6666 0.6278 0.6882     265
+     avg666 external  0.7291 0.7269 0.6755 0.6392 0.6100 0.6708     265
+     avg246 external  0.7649 0.7578 0.7229 0.6798 0.6436 0.7094     265
+EXC validation     avg888_S0   minus sep8   +0.0066 [+0.0047, +0.0076] (n = 28; seeds +0.0021, +0.0104, +0.0041; medians 0.6959 vs 0.6905)
+EXC validation     avg888_base minus base8  +0.0075 [+0.0059, +0.0089] (n = 28; seeds +0.0027, +0.0119, +0.0051; medians 0.6928 vs 0.6866)
+EXC validation     avg888_S0   minus avg666 +0.0146 [+0.0091, +0.0207] (n = 28; seeds +0.0164, +0.0151, +0.0131; medians 0.6959 vs 0.6746)
+EXC validation     avg888_S0   minus avg246 +0.0192 [+0.0032, +0.0541] (n = 28; seeds +0.0281, +0.0246, +0.0196; medians 0.6959 vs 0.6438)
+held-out datasets  avg888_S0   minus sep8   +0.0085 [+0.0078, +0.0089] (n = 265; seeds +0.0072, +0.0106, +0.0045; medians 0.6819 vs 0.6737)
+held-out datasets  avg888_base minus base8  +0.0089 [+0.0084, +0.0095] (n = 265; seeds +0.0125, +0.0091, +0.0038; medians 0.6882 vs 0.6776)
+held-out datasets  avg888_S0   minus avg666 +0.0112 [+0.0094, +0.0142] (n = 265; seeds +0.0125, +0.0142, +0.0093; medians 0.6819 vs 0.6708)
+held-out datasets  avg888_S0   minus avg246 -0.0195 [-0.0252, -0.0155] (n = 265; seeds -0.0252, -0.0167, -0.0201; medians 0.6819 vs 0.7094)

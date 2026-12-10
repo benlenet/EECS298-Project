@@ -1,0 +1,7 @@
+d512b27b3856bfc6c0e5fcdb8a8d4dc9
+remove from slot 0 returns: 0 (Ok)
+sagru: loaded to slot 0
+                            pl0_ref       2        2        0   249999998          0     0  50000         Y
+verify: frames 900, neurons 24, outputs checked 21600, mismatches 0, status register 900
+BOARD RESULT PASS
+exit=0

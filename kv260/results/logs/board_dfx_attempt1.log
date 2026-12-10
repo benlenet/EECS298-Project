@@ -1,0 +1,106 @@
+# ATTEMPT 1 (2026-11-29): dfx-mgrd crashed during "xmutil loadapp k26-dfx-2rp"; every xmutil time below is INVALID (refused connection). The fpgautil partial loads are valid PCAP write times of a 4.04 MB partial (written over our design, not the shell). See EXPERIMENTS.md.
+date 2026-11-28T18:17:47
+board state before: 2.53 2.40 2.19 2/397 129769
+apt_running 5
+prepare:
+7807932 /lib/firmware/xilinx/k26-dfx-2rp/opendfx_shell_wrapper.bin
+4036308 /lib/firmware/xilinx/k26-dfx-2rp/AES128/AES128_slot0/opendfx_shell_i_RP_0_AES128_inst_0_partial.bin
+3340812 /lib/firmware/xilinx/k26-dfx-2rp/AES128/AES128_slot1/opendfx_shell_i_RP_1_AES128_inst_1_partial.bin
+4036308 /lib/firmware/xilinx/k26-dfx-2rp/AES192/AES192_slot0/opendfx_shell_i_RP_0_AES192_inst_0_partial.bin
+3340812 /lib/firmware/xilinx/k26-dfx-2rp/AES192/AES192_slot1/opendfx_shell_i_RP_1_AES192_inst_1_partial.bin
+4105972 /lib/firmware/xilinx/k26-dfx-2rp/DPU/DPU_slot0/opendfx_shell_i_RP_0_DPU_512_inst_0_partial.bin
+3409684 /lib/firmware/xilinx/k26-dfx-2rp/DPU/DPU_slot1/opendfx_shell_i_RP_1_DPU_512_inst_1_partial.bin
+4036308 /lib/firmware/xilinx/k26-dfx-2rp/FFT/FFT_slot0/opendfx_shell_i_RP_0_FFT_4channel_inst_0_partial.bin
+3340812 /lib/firmware/xilinx/k26-dfx-2rp/FFT/FFT_slot1/opendfx_shell_i_RP_1_FFT_4channel_inst_1_partial.bin
+4036308 /lib/firmware/xilinx/k26-dfx-2rp/FIR/FIR_slot0/opendfx_shell_i_RP_0_FIR_compiler_inst_0_partial.bin
+3340812 /lib/firmware/xilinx/k26-dfx-2rp/FIR/FIR_slot1/opendfx_shell_i_RP_1_FIR_compiler_inst_1_partial.bin
+4036308 /lib/firmware/xilinx/k26-dfx-2rp/PP_PIPELINE/PP_PIPELINE_slot0/opendfx_shell_i_RP_0_pp_pipeline_inst_0_partial.bin
+3340812 /lib/firmware/xilinx/k26-dfx-2rp/PP_PIPELINE/PP_PIPELINE_slot1/opendfx_shell_i_RP_1_pp_pipeline_inst_1_partial.bin
+                     Accelerator          Accel_type                            Base           Base_type      #slots(PL+AIE)         Active_slot
+
+                k26-starter-kits            XRT_FLAT                k26-starter-kits            XRT_FLAT               (0+0)                  -1
+                         sagru            XRT_FLAT                         sagru            XRT_FLAT               (0+0)                  0,
+                          AES128         SIHA_PL_DFX                     k26-dfx-2rp              PL_DFX               (2+0)                  -1
+                          AES192         SIHA_PL_DFX                     k26-dfx-2rp              PL_DFX               (2+0)                  -1
+                             DPU         SIHA_PL_DFX                     k26-dfx-2rp              PL_DFX               (2+0)                  -1
+                             FFT         SIHA_PL_DFX                     k26-dfx-2rp              PL_DFX               (2+0)                  -1
+                             FIR         SIHA_PL_DFX                     k26-dfx-2rp              PL_DFX               (2+0)                  -1
+                     PP_PIPELINE         SIHA_PL_DFX                     k26-dfx-2rp              PL_DFX               (2+0)                  -1
+per command:
+xmutil unloadapp                         n=1   median   371.0 ms  min   371.0  max   371.0
+xmutil loadapp k26-dfx-2rp               n=1   median  5677.5 ms  min  5677.5  max  5677.5
+xmutil loadapp AES128                    n=10  median   361.6 ms  min   351.3  max  3352.6
+xmutil loadapp FFT                       n=10  median   362.4 ms  min   351.2  max  1953.3
+xmutil unloadapp 1                       n=10  median   357.5 ms  min   348.8  max  3085.6
+xmutil unloadapp 0                       n=10  median   356.6 ms  min   349.9  max  2222.0
+fpgautil -b /lib/firmware/xilinx/k26-dfx-2rp/AES128/AES128_slot0/opendfx_shell_i_RP_0_AES128_inst_0_partial.bin n=10  median    89.0 ms  min    76.0  max  9383.4
+failed commands: 0
+
+raw:
+T xmutil unloadapp  rc=0 us=371043
+T xmutil loadapp k26-dfx-2rp rc=0 us=5677516
+No message or read error: Success
+T xmutil loadapp AES128 rc=0 us=2069844
+T xmutil loadapp FFT rc=0 us=822288
+T xmutil unloadapp 1 rc=0 us=3085618
+T xmutil unloadapp 0 rc=0 us=2022883
+T xmutil loadapp AES128 rc=0 us=2136683
+T xmutil loadapp FFT rc=0 us=655613
+T xmutil unloadapp 1 rc=0 us=1464710
+T xmutil unloadapp 0 rc=0 us=2221951
+T xmutil loadapp AES128 rc=0 us=3352605
+T xmutil loadapp FFT rc=0 us=1953298
+T xmutil unloadapp 1 rc=0 us=351736
+T xmutil unloadapp 0 rc=0 us=353963
+T xmutil loadapp AES128 rc=0 us=356296
+T xmutil loadapp FFT rc=0 us=750743
+T xmutil unloadapp 1 rc=0 us=1651064
+T xmutil unloadapp 0 rc=0 us=1643028
+T xmutil loadapp AES128 rc=0 us=543425
+T xmutil loadapp FFT rc=0 us=368499
+T xmutil unloadapp 1 rc=0 us=372922
+T xmutil unloadapp 0 rc=0 us=359206
+T xmutil loadapp AES128 rc=0 us=366928
+T xmutil loadapp FFT rc=0 us=355097
+T xmutil unloadapp 1 rc=0 us=354471
+T xmutil unloadapp 0 rc=0 us=353938
+T xmutil loadapp AES128 rc=0 us=354001
+T xmutil loadapp FFT rc=0 us=356327
+T xmutil unloadapp 1 rc=0 us=360603
+T xmutil unloadapp 0 rc=0 us=361299
+T xmutil loadapp AES128 rc=0 us=354343
+T xmutil loadapp FFT rc=0 us=354078
+T xmutil unloadapp 1 rc=0 us=348814
+T xmutil unloadapp 0 rc=0 us=353945
+T xmutil loadapp AES128 rc=0 us=351258
+T xmutil loadapp FFT rc=0 us=351175
+T xmutil unloadapp 1 rc=0 us=350150
+T xmutil unloadapp 0 rc=0 us=349862
+T xmutil loadapp AES128 rc=0 us=353049
+T xmutil loadapp FFT rc=0 us=356393
+T xmutil unloadapp 1 rc=0 us=348813
+T xmutil unloadapp 0 rc=0 us=350893
+T fpgautil -b /lib/firmware/xilinx/k26-dfx-2rp/AES128/AES128_slot0/opendfx_shell_i_RP_0_AES128_inst_0_partial.bin rc=0 us=76862
+T fpgautil -b /lib/firmware/xilinx/k26-dfx-2rp/AES128/AES128_slot0/opendfx_shell_i_RP_0_AES128_inst_0_partial.bin rc=0 us=86211
+T fpgautil -b /lib/firmware/xilinx/k26-dfx-2rp/AES128/AES128_slot0/opendfx_shell_i_RP_0_AES128_inst_0_partial.bin rc=0 us=84573
+T fpgautil -b /lib/firmware/xilinx/k26-dfx-2rp/AES128/AES128_slot0/opendfx_shell_i_RP_0_AES128_inst_0_partial.bin rc=0 us=76019
+T fpgautil -b /lib/firmware/xilinx/k26-dfx-2rp/AES128/AES128_slot0/opendfx_shell_i_RP_0_AES128_inst_0_partial.bin rc=0 us=117603
+T fpgautil -b /lib/firmware/xilinx/k26-dfx-2rp/AES128/AES128_slot0/opendfx_shell_i_RP_0_AES128_inst_0_partial.bin rc=0 us=90961
+T fpgautil -b /lib/firmware/xilinx/k26-dfx-2rp/AES128/AES128_slot0/opendfx_shell_i_RP_0_AES128_inst_0_partial.bin rc=0 us=86951
+T fpgautil -b /lib/firmware/xilinx/k26-dfx-2rp/AES128/AES128_slot0/opendfx_shell_i_RP_0_AES128_inst_0_partial.bin rc=0 us=107874
+T fpgautil -b /lib/firmware/xilinx/k26-dfx-2rp/AES128/AES128_slot0/opendfx_shell_i_RP_0_AES128_inst_0_partial.bin rc=0 us=214954
+T fpgautil -b /lib/firmware/xilinx/k26-dfx-2rp/AES128/AES128_slot0/opendfx_shell_i_RP_0_AES128_inst_0_partial.bin rc=0 us=9383420
+Time taken to load BIN is 19.000000 Milli Seconds
+BIN FILE loaded through FPGA manager successfully
+[23255.934937] fpga_manager fpga0: writing opendfx_shell_i_RP_0_AES128_inst_0_partial.bin to Xilinx ZynqMP FPGA Manager
+[23256.024068] fpga_manager fpga0: writing opendfx_shell_i_RP_0_AES128_inst_0_partial.bin to Xilinx ZynqMP FPGA Manager
+[23256.104571] fpga_manager fpga0: writing opendfx_shell_i_RP_0_AES128_inst_0_partial.bin to Xilinx ZynqMP FPGA Manager
+[23256.239564] fpga_manager fpga0: writing opendfx_shell_i_RP_0_AES128_inst_0_partial.bin to Xilinx ZynqMP FPGA Manager
+[23256.330334] fpga_manager fpga0: writing opendfx_shell_i_RP_0_AES128_inst_0_partial.bin to Xilinx ZynqMP FPGA Manager
+[23256.424041] fpga_manager fpga0: writing opendfx_shell_i_RP_0_AES128_inst_0_partial.bin to Xilinx ZynqMP FPGA Manager
+[23256.601710] fpga_manager fpga0: writing opendfx_shell_i_RP_0_AES128_inst_0_partial.bin to Xilinx ZynqMP FPGA Manager
+[23265.878364] fpga_manager fpga0: writing opendfx_shell_i_RP_0_AES128_inst_0_partial.bin to Xilinx ZynqMP FPGA Manager
+[stderr] DFX-MGRD> ERROR:initSocket():374 connect(/tmp/dfx-mgrd.socket): Connection refused
+write: Transport endpoint is not connected
+clean-up:
+operating

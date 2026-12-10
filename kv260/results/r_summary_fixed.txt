@@ -1,0 +1,39 @@
+== Fixed point [fixed-sim]: the deployed 12-bit formats against float; same models, same noise (ml/r_fixed.py) ==
+     variant set  native    nu2    nu4    nu6    nu8    avg  groups
+avg246@float val  0.8089 0.7464 0.6315 0.5451 0.5026 0.6452      28
+avg246@fixed val  0.8099 0.7466 0.6323 0.5458 0.5047 0.6461      28
+  sep6@float val  0.7817 0.7640 0.6611 0.5746 0.5215 0.6710      28
+  sep6@fixed val  0.7836 0.7647 0.6617 0.5763 0.5227 0.6721      28
+  sep8@float val  0.7825 0.7750 0.6877 0.6236 0.5653 0.6915      28
+  sep8@fixed val  0.7839 0.7720 0.6906 0.6257 0.5646 0.6912      28
+     variant      set  native    nu2    nu4    nu6    nu8    avg  groups
+avg246@float external  0.7649 0.7585 0.7186 0.6765 0.6553 0.7104     265
+avg246@fixed external  0.7682 0.7592 0.7221 0.6862 0.6601 0.7153     265
+  sep6@float external  0.7055 0.7054 0.6530 0.6173 0.5985 0.6489     265
+  sep6@fixed external  0.7092 0.7046 0.6540 0.6203 0.6039 0.6521     265
+  sep8@float external  0.7303 0.7331 0.6731 0.6527 0.6257 0.6748     265
+  sep8@fixed external  0.7289 0.7323 0.6724 0.6444 0.6223 0.6713     265
+avg246  EXC validation     fixed minus float, averaged over noise: +0.0007 [+0.0002, +0.0010] (n = 28; seeds +0.0001, +0.0002, +0.0004; medians 0.6461 vs 0.6452)
+avg246  held-out datasets  fixed minus float, averaged over noise: +0.0008 [+0.0005, +0.0013] (n = 265; seeds +0.0013, +0.0004, +0.0005; medians 0.7153 vs 0.7104)
+sep6    EXC validation     fixed minus float, averaged over noise: +0.0007 [-0.0011, +0.0011] (n = 28; seeds +0.0009, +0.0002, -0.0005; medians 0.6721 vs 0.6710)
+sep6    held-out datasets  fixed minus float, averaged over noise: +0.0005 [+0.0002, +0.0007] (n = 265; seeds +0.0015, +0.0000, -0.0007; medians 0.6521 vs 0.6489)
+sep8    EXC validation     fixed minus float, averaged over noise: -0.0006 [-0.0022, +0.0004] (n = 28; seeds +0.0001, -0.0010, -0.0004; medians 0.6912 vs 0.6915)
+sep8    held-out datasets  fixed minus float, averaged over noise: -0.0005 [-0.0008, -0.0003] (n = 265; seeds -0.0005, -0.0010, +0.0004; medians 0.6713 vs 0.6748)
+== counts at native noise: median bias, median |bias|, isolated-spike count, bursts ==
+avg246@float  EXC validation     median bias -0.056, median |bias| 0.438, isolated 0.85, bursts -0.12
+avg246@float  held-out datasets  median bias +0.421, median |bias| 0.870, isolated 1.27, bursts -0.01
+avg246@fixed  EXC validation     median bias -0.055, median |bias| 0.420, isolated 0.86, bursts -0.12
+avg246@fixed  held-out datasets  median bias +0.449, median |bias| 0.873, isolated 1.26, bursts -0.00
+sep6@float    EXC validation     median bias +0.013, median |bias| 0.428, isolated 0.88, bursts -0.05
+sep6@float    held-out datasets  median bias +0.456, median |bias| 0.884, isolated 1.35, bursts +0.09
+sep6@fixed    EXC validation     median bias +0.012, median |bias| 0.405, isolated 0.78, bursts -0.03
+sep6@fixed    held-out datasets  median bias +0.446, median |bias| 0.893, isolated 1.36, bursts +0.10
+sep8@float    EXC validation     median bias -0.030, median |bias| 0.409, isolated 0.79, bursts -0.08
+sep8@float    held-out datasets  median bias +0.574, median |bias| 0.899, isolated 1.50, bursts +0.14
+sep8@fixed    EXC validation     median bias -0.020, median |bias| 0.442, isolated 0.70, bursts -0.08
+sep8@fixed    held-out datasets  median bias +0.509, median |bias| 0.915, isolated 1.45, bursts +0.12
+== the delay ensemble against one d = 6 model, in each number format, averaged over noise ==
+float EXC validation     avg246 minus sep6: -0.0027 [-0.0197, +0.0075] (n = 28; seeds -0.0075, -0.0000, -0.0075; medians 0.6452 vs 0.6710)
+float held-out datasets  avg246 minus sep6: +0.0481 [+0.0408, +0.0524] (n = 265; seeds +0.0440, +0.0508, +0.0426; medians 0.7104 vs 0.6489)
+fixed EXC validation     avg246 minus sep6: -0.0018 [-0.0192, +0.0084] (n = 28; seeds -0.0061, -0.0021, -0.0069; medians 0.6461 vs 0.6721)
+fixed held-out datasets  avg246 minus sep6: +0.0494 [+0.0425, +0.0539] (n = 265; seeds +0.0443, +0.0526, +0.0480; medians 0.7153 vs 0.6521)

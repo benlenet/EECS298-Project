@@ -9,9 +9,9 @@ Items marked † came from a summary of the paper, not its text: check them befo
 | Use | Key | Indicator | Imaging | What drove the loop |
 |---|---|---|---|---|
 | Brain–computer interface: mice move an auditory cursor with two neuron ensembles | clancy2014cabmi | GCaMP6f (AAV), mouse cortex L2/3 | Two-photon, 7.23 Hz | Mean ΔF/F per ensemble, 200 ms bins, moving average of the last 3 points |
-| Brain–computer interface with artificial feedback: one M1 neuron's activity drives optogenetic stimulation of S1 | prsa2017feedback | GCaMP6f, mouse M1 L2/3 | Two-photon, ≈ 30 Hz | ΔF/F of one ROI turned "directly into a rate code"; reward above a threshold. Frame-to-feedback delay 19.2–219.2 ms † |
+| Brain–computer interface with artificial feedback: one M1 neuron's activity drives optogenetic stimulation of S1 | prsa2017feedback | GCaMP6f, mouse M1 L2/3 | Two-photon, 29.57 Hz, averaged in blocks of 6 frames (≈ 0.2 s) | ΔF/F of one ROI turned "directly into a rate code"; reward above a threshold. "The total median time delay between frame completion and feedback generation was uniformly distributed between 19.2 ms and 219.2 ms" (STAR Methods). The stage medians sum to 19.2 ms; the extra 200 ms is presumably the 6-frame block (our reading, not stated) |
 | Closed-loop optogenetics: clamp a neuron's activity, boost weak sensory responses | zhang2018closedloop | GCaMP6s ("higher reliability in reporting spikes"); GCaMP6f "to maximize the speed of the feedback loop" | Two-photon, 30 Hz, mouse L2/3 | ROI ΔF/F against thresholds (30/50/80 % ΔF/F). Patch-clamp showed the calcium clamp "reflected clamping of the average spike rate" |
-| Optical brain–computer interface in monkeys: decode reach direction | trautmann2021optbci | GCaMP6f, macaque PMd/M1 dendrites | Two-photon, 30.3 Hz †, under 15 ms processing † | Raw pixels against per-target templates †; the authors name slow indicator kinetics as a limit † |
+| Optical brain–computer interface in monkeys: decode reach direction | trautmann2021optbci | GCaMP6f, macaque PMd/M1 dendrites | Two-photon, 30.3 Hz; "total processing time after frame acquisition was less than 15 ms" (not end to end; no end-to-end delay given) | Raw pixels (no ROIs), pixel-wise MMSE against per-target template frames; a discrete target classifier, not a cursor. Slow indicator kinetics appear only as a point from earlier simulation studies, not as a limit the authors measured |
 | Survey of two-photon closed loops and BMIs | hira2024closedloop | GCaMP6f, G-CaMP7; points to jGCaMP8f as the fast sensor | 3–30 Hz in the studies reviewed | See latency below |
 
 The common setting is **GCaMP (mostly 6f) in mouse or monkey cortex, in vivo, about 30 Hz**. Every loop above is driven by ΔF/F or raw pixels, not by inferred spikes.
@@ -23,6 +23,8 @@ The common setting is **GCaMP (mostly 6f) in mouse or monkey cortex, in vivo, ab
 - "To shorten the feedback time, it is necessary to develop sensors with faster kinetics and speedy image processing algorithms." jGCaMP8f reaches half of its peak about 2 ms after a spike.
 
 For our output delay D: D = 3 frames (100 ms) fits the internal-model limit; D up to 30 frames (1 s) fits reinforcement-learning experiments.
+
+The presented model, SA-GRU ([kv260/](../../kv260/)), uses D = 8 frames (267 ms). That fits reinforcement-learning loops and lies within the 200–500 ms total of the two-photon BMIs above, but not the 100 ms internal-model limit; the paper should motivate it from the first two.
 
 ## Prior real-time processing systems
 

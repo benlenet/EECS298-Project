@@ -1,0 +1,25 @@
+task,clf,win_s,q_min,target,passes,best_precision_at_cov30,at_threshold,coverage,first_passing_threshold
+celltype,lr,10,native,0.861,0,,0.5,0.1525,
+celltype,lr,10,avg,0.707,0,,0.5,0.1525,
+celltype,lr,30,native,0.861,0,,0.5,0.1894,
+celltype,lr,30,avg,0.707,0,,0.5,0.1894,
+celltype,lr,60,native,0.861,0,,0.5,0.2145,
+celltype,lr,60,avg,0.707,0,,0.5,0.2145,
+celltype,hgb,10,native,0.861,0,,0.5,0.2871,
+celltype,hgb,10,avg,0.707,0,,0.5,0.2871,
+celltype,hgb,30,native,0.861,0,0.2498,0.56,0.3096,
+celltype,hgb,30,avg,0.707,0,0.2498,0.56,0.3096,
+celltype,hgb,60,native,0.861,0,0.2973,0.59,0.3541,
+celltype,hgb,60,avg,0.707,0,0.2973,0.59,0.3541,
+family,lr,10,mislabel check,">= 0.90 flagged, FA <= 0.01",0,,tau (calibration 1% quantile),0.1394,FA 0.0304
+family,lr,30,mislabel check,">= 0.90 flagged, FA <= 0.01",0,,tau (calibration 1% quantile),0.1508,FA 0.0237
+family,lr,60,mislabel check,">= 0.90 flagged, FA <= 0.01",0,,tau (calibration 1% quantile),0.1298,FA 0.0185
+family,hgb,10,mislabel check,">= 0.90 flagged, FA <= 0.01",0,,tau (calibration 1% quantile),0.1705,FA 0.0240
+family,hgb,30,mislabel check,">= 0.90 flagged, FA <= 0.01",0,,tau (calibration 1% quantile),0.2773,FA 0.0279
+family,hgb,60,mislabel check,">= 0.90 flagged, FA <= 0.01",0,,tau (calibration 1% quantile),0.3507,FA 0.0310
+region,lr,10,mislabel check,">= 0.90 flagged, FA <= 0.01",0,,tau (calibration 1% quantile),0.448,FA 0.0394
+region,lr,30,mislabel check,">= 0.90 flagged, FA <= 0.01",0,,tau (calibration 1% quantile),0.4791,FA 0.0374
+region,lr,60,mislabel check,">= 0.90 flagged, FA <= 0.01",0,,tau (calibration 1% quantile),0.5034,FA 0.0319
+region,hgb,10,mislabel check,">= 0.90 flagged, FA <= 0.01",0,,tau (calibration 1% quantile),0.5383,FA 0.0378
+region,hgb,30,mislabel check,">= 0.90 flagged, FA <= 0.01",0,,tau (calibration 1% quantile),0.5904,FA 0.0379
+region,hgb,60,mislabel check,">= 0.90 flagged, FA <= 0.01",0,,tau (calibration 1% quantile),0.6198,FA 0.0321

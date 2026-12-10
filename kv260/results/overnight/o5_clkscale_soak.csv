@@ -1,0 +1,4 @@
+label,mode,slots,rois,frames,paced,buf,in,out,wait,dbuf,avg,in_p50,in_p99,start_p50,run_p50,run_p99,out_p50,out_p99,post_p50,post_p99,e2e_p50,e2e_p99,e2e_max,lat_p50,lat_p99,period_us,cpu_per_frame_us,polls_per_frame,checked,mismatches,avg_checked,avg_mismatches
+clk_soak_single,single,57344,0,18000,1,mixed,copy,copy,hybrid,0,,51.5,62.3,0.5,918.8,919.1,73.9,86.9,0.1,0.4,1044.8,1068.3,1207.3,1044.9,1068.5,33333.4,986.9,149,559098000,0,0,0
+clk_soak_ens,ens,57342,19114,9000,1,mixed,direct,copy,hybrid,0,scalar,36.2,39.2,0.5,918.8,919.1,74.3,98.0,105.9,162.4,1030.4,1054.3,1183.5,1139.8,1214.0,33333.5,1139.8,149,516078000,0,171261440,0
+clk_soak_ens: clock raises that finished after the frame was due: 0 of 9000

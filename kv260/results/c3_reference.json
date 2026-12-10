@@ -1,0 +1,48 @@
+{
+ "reference": {
+  "generalist (EXC train)": {
+   "a": 0.3512240199164837,
+   "n": 73
+  },
+  "interneurons fold DS22": {
+   "a": 0.21850221296726735,
+   "n": 10
+  },
+  "interneurons fold DS23": {
+   "a": 0.2654205116403159,
+   "n": 8
+  },
+  "interneurons fold DS24": {
+   "a": 0.26194043329969774,
+   "n": 14
+  },
+  "interneurons fold DS25": {
+   "a": 0.1773329859543013,
+   "n": 20
+  },
+  "interneurons fold DS26": {
+   "a": 0.16954234107935612,
+   "n": 19
+  },
+  "interneurons fold DS27": {
+   "a": 0.16817995398648555,
+   "n": 15
+  },
+  "interneurons fold DS33": {
+   "a": 0.13780662557241238,
+   "n": 6
+  },
+  "gcamp8 fold DS30": {
+   "a": 0.8574437497347798,
+   "n": 65
+  },
+  "gcamp8 fold DS31": {
+   "a": 0.8474659352345433,
+   "n": 46
+  },
+  "gcamp8 fold DS32": {
+   "a": 0.7682941337848801,
+   "n": 41
+  }
+ }
+}

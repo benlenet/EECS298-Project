@@ -1,0 +1,117 @@
+
+% Journals
+
+% First the Full Name is given, then the abbreviation used in the AMS Math
+% Reviews, with an indication if it could not be found there.
+% Note the 2nd overwrites the 1st, so swap them if you want the full name.
+
+
+
+@inproceedings{tan_low-power_2025,
+	title = {Low-{Power} {PIM} {Point} {Cloud} {Recognition} {Hardware} {Accelerator} {Design} with {Dual}-{Granularity} {Sparsity} {Optimization} for {Cost}-{Sensitive} {Edge} {3D}-{Sensing} {Applications}},
+	issn = {2831-3968},
+	url = {https://ieeexplore.ieee.org/document/11329544},
+	doi = {10.1109/ICTA68203.2025.11329544},
+	abstract = {This paper presents a low-power and DSP-free hardware accelerator FPGA design for 3D point cloud recognition in cost-sensitive edge applications. A LUTRAM-based processing-in-memory (PIM) macro with bit-serial multiplications is proposed to perform vector-matrix multiplications (VMM) within on-chip memory, thereby reducing data movement and energy consumption. A configurable multi-macro hardware accelerator based on the PIM macro is proposed to support the DeepSets neural network for 3D point cloud recognition, sustaining high frame rates under milliwatt-level power budgets. Furthermore, a dual-granularity sparsity optimization strategy is proposed to fully exploit the inherent sparsity in the DeepSets model and eliminate redundant VMM operations, therefore reducing inference latency and enhancing energy efficiency. Implementation on Actel's ultra-low-power FPGA device demonstrates the proposed design can achieve 98.2\% accuracy on ModelNet10 dataset while consuming only 151 mW, achieving significantly lower power and hardware overhead against the state-of-the-art designs, operating at 100 MHz and 1.2 V.},
+	urldate = {2026-10-16},
+	booktitle = {2025 {IEEE} {International} {Conference} on {Integrated} {Circuits}, {Technologies} and {Applications} ({ICTA})},
+	author = {Tan, Yulong and Shen, Zixuan and Zhao, Yuansheng and Duan, Ziang and Xiao, Jian and Tang, Ming and Wang, Chao},
+	month = oct,
+	year = {2025},
+	note = {ISSN: 2831-3968},
+	keywords = {3D sensing, Energy consumption, Field programmable gate arrays, Hardware acceleration, hardware accelerator, Optimization, Point cloud compression, point cloud recognition, processing-in-memory, Sensors, Solid modeling, System-on-chip, Three-dimensional displays, Virtual machine monitors},
+	pages = {234--235},
+	file = {Full Text PDF:C\:\\Users\\Ben\\Zotero\\storage\\HB35PUZB\\Tan et al. - 2025 - Low-Power PIM Point Cloud Recognition Hardware Accelerator Design with Dual-Granularity Sparsity Opt.pdf:application/pdf},
+}
+
+@inproceedings{wu_reconfigurable_2020,
+	title = {Reconfigurable {Hardware} {Architecture} {Design} and {Implementation} for {AI} {Deep} {Learning} {Accelerator}},
+	issn = {2378-8143},
+	url = {https://ieeexplore.ieee.org/document/9291854},
+	doi = {10.1109/GCCE50665.2020.9291854},
+	abstract = {This paper proposes the Convolution Neural Network hardware accelerator architecture with 72PEs to achieve 14.4GOPS@100Mhz. The proposed CNN hardware accelerator is a layer-based architecture which can be reconfigured the layer parameters to suitable for different CNN architectures. The proposed architecture is based on operating three rows of input feature maps and then generate a one-row output feature map. The proposed architecture uses 322KB on-chip memory to store input feature maps, bias values, weights, and output feature maps to improve the efficiency of data reuse and reduce bandwidth utilization.},
+	urldate = {2026-10-16},
+	booktitle = {2020 {IEEE} 9th {Global} {Conference} on {Consumer} {Electronics} ({GCCE})},
+	author = {Wu, Chung-Bin and Wang, Ching-Shun and Hsiao, Yu-Kuan},
+	month = oct,
+	year = {2020},
+	note = {ISSN: 2378-8143},
+	keywords = {System-on-chip, Acceleration, AI accelerator, Bandwidth, CNN, Convolution, Deep learning, Hardware, Hardware architecture, Neural network hardware},
+	pages = {154--155},
+	file = {Full Text PDF:C\:\\Users\\Ben\\Zotero\\storage\\LU6FMDVV\\Wu et al. - 2020 - Reconfigurable Hardware Architecture Design and Implementation for AI Deep Learning Accelerator.pdf:application/pdf},
+}
+
+@article{sestito_fpga_2023,
+	title = {{FPGA} {Design} of {Transposed} {Convolutions} for {Deep} {Learning} {Using} {High}-{Level} {Synthesis}},
+	volume = {95},
+	issn = {1939-8115},
+	url = {https://doi.org/10.1007/s11265-023-01883-7},
+	doi = {10.1007/s11265-023-01883-7},
+	abstract = {Deep Learning (DL) is pervasive across a wide variety of domains. Convolutional Neural Networks (CNNs) are often used for image processing DL applications. Modern CNN models are growing to meet the needs of more sophisticated tasks, e.g. using Transposed Convolutions (TCONVs) for image decompression and image generation. Such state-of-the-art DL models often target GPU-based high-performance architectures, due to the high computational and hardware resource needs of TCONV layers. To avoid prohibitive GPU energy costs, CNNs are increasingly deployed to decentralized embedded autonomous devices, such as Field Programmable Gate Arrays (FPGAs). However, this poses challenges for designing efficient hardware implementations of TCONV layers. This paper presents a parameterized design and implementation of a new TCONV module, which is synthesizable onto FPGAs. It is implemented using the High-Level Synthesis (HLS), through a C++ template to parameterize its functional and non-functional properties. These parameters allow kernel sizes, image sizes, quantization and parallelism to be varied by users. With a systematic exploration in this design space, we find an optimal instance of this TCONV module that achieves 6.25 Giga Outputs per Second (Gout/s) using just 1.53 W of power. We then use our TCONV layer in two neural networks for image decompression and image generation. Image decompression achieves a speed throughput of more than 30K frames-per-second (fps) using only the 16\% of resources on average, image generation achieves an energy efficiency of 324 fps/W and outperforms comparable state-of-the-art models by at least 7.3×.},
+	language = {en},
+	number = {10},
+	urldate = {2026-10-25},
+	journal = {Journal of Signal Processing Systems},
+	author = {Sestito, Cristian and Perri, Stefania and Stewart, Robert},
+	month = oct,
+	year = {2023},
+	keywords = {Deep Learning, FPGA, High-Level Synthesis, Parallelism, Quantization, Transposed Convolution},
+	pages = {1245--1263},
+	file = {Full Text PDF:C\:\\Users\\Ben\\Zotero\\storage\\TE2XBH2A\\Sestito et al. - 2023 - FPGA Design of Transposed Convolutions for Deep Learning Using High-Level Synthesis.pdf:application/pdf},
+}
+
+@article{bosio_nn2fpga_2025,
+	title = {{NN2FPGA}: {Optimizing} {CNN} {Inference} on {FPGAs} {With} {Binary} {Integer} {Programming}},
+	volume = {44},
+	issn = {1937-4151},
+	shorttitle = {{NN2FPGA}},
+	url = {https://ieeexplore.ieee.org/document/10769518},
+	doi = {10.1109/TCAD.2024.3507570},
+	abstract = {Skip connections have emerged as a key component of modern convolutional neural networks (CNNs) for computer vision tasks, allowing for the creation of more accurate and deeper models by addressing the vanishing gradient problem. However, the existing implementations of field-programmable gate array (FPGA)-based accelerators for ResNets and MobileNetV2 often experience decreased performance and increased computational latency due to the implementation of skip blocks. This article presents a novel framework for developing deep learning models on FPGAs that focuses on skip connections, with a unique approach to reduce buffering overhead. This results in a more efficient utilization of resources in the implementation of the skip layer. The nn2fpga compiler follows a thorough set of high-level synthesis (HLS) design principles and optimization strategies, exploiting in novel ways standard techniques to effectively map skip connection-based networks into static dataflow accelerators. To maximize throughput and efficiently use the available resources, our compiler employs a fast and effective design space exploration method based on a binary integer programming model which accurately assigns FPGA resources to the network layers, to maximize global throughput under resource constraints and then minimize resources for the achieved maximum throughput. Experimental results on the CIFAR-10 and ImageNet datasets demonstrate substantial gains in throughput ( {\textbackslash}mathbf 3{\textbackslash}times – {\textbackslash}mathbf 7{\textbackslash}times on the past HLS-based work) for ResNet8, ResNet20, and MobileNetV2 models deployed on various Xilinx FPGA boards. Notably, MobileNetV2 deployed on the ZCU102 achieves a throughput of 2115 frame per second, representing even a 10\% speedup over a state-of-the-art highly optimized manual register-transfer level implementation, showing that HLS can actually improve over manual design, thanks to the faster exploration of the design space.},
+	number = {5},
+	urldate = {2026-10-25},
+	journal = {IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems},
+	author = {Bosio, Roberto and Minnella, Filippo and Urso, Teodoro and Casu, Mario R. and Lavagno, Luciano and Lazarescu, Mihai T. and Pasini, Paolo},
+	month = may,
+	year = {2025},
+	keywords = {Accuracy, Artificial neural networks, Codesign, Computational modeling, Convolutional codes, Convolutional neural networks, dataflow architecture, Field programmable gate arrays, field-programmable gate array (FPGA) acceleration, graph optimization, high-level synthesis, Optimization, pipelining, quantization, Quantization (signal), residual neural networks (NNs), System-on-chip, Throughput},
+	pages = {1807--1818},
+	file = {Full Text PDF:C\:\\Users\\Ben\\Zotero\\storage\\DGIBP9G7\\Bosio et al. - 2025 - NN2FPGA Optimizing CNN Inference on FPGAs With Binary Integer Programming.pdf:application/pdf},
+}
+
+@article{rupprecht2021cascade,
+  author = {Peter Rupprecht and Stefano Carta and Adrian Hoffmann
+            and Mayumi Echizen and Antonin Blot and Alex C. Kwan
+            and Yang Dan and Sonja B. Hofer and Kazuo Kitamura
+            and Fritjof Helmchen and Rainer W. Friedrich},
+  title = {A database and deep learning toolbox for noise-optimized,
+           generalized spike inference from calcium imaging},
+  journal = {Nature Neuroscience},
+  volume = {24},
+  number = {9},
+  pages = {1324--1337},
+  year = {2021},
+  doi = {10.1038/s41593-021-00895-5}
+}
+
+@misc{khoda2022hls4ml,
+  author = {Khoda, Elham E. and Rankin, Dylan
+            and Teixeira de Lima, Rafael and Harris, Philip
+            and Hauck, Scott and Hsu, Shih-Chieh and Kagan, Michael
+            and Loncar, Vladimir and Paikara, Chaitanya and Rao, Richa
+            and Summers, Sioni and Vernieri, Caterina and Wang, Aaron},
+  title = {Ultra-low latency recurrent neural network inference
+           on {FPGAs} for physics applications with {hls4ml}},
+  year = {2022},
+  howpublished = {arXiv:2207.00559},
+  url = {https://arxiv.org/abs/2207.00559}
+}
+
+@misc{zhang2025pdswap,
+  author = {Yifan Zhang and Zhiheng Chen and Ye Qiao and Sitao Huang},
+  title = {{PD-Swap}: Prefill-Decode Logic Swapping for End-to-End
+           {LLM} Inference on Edge {FPGAs} via Dynamic Partial Reconfiguration},
+  year = {2025},
+  howpublished = {arXiv:2512.11550},
+  url = {https://arxiv.org/abs/2512.11550}
+}

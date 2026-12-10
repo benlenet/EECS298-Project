@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="One model step for one neuron: the new sample and the stored state feed three gates, which produce the new state and the output rate."><style>
+.fg text{font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:12.5px;fill:#10151c}
+.fg .t2{fill:#4a5360}
+.fg .tm{fill:#76808d;font-size:11.5px}
+.fg .tb{font-weight:600}
+.fg .tn{font-variant-numeric:tabular-nums}
+.fg .mono{font-family:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;font-size:11.5px;fill:#4a5360}
+.fg .tw{fill:#ffffff;font-weight:600;font-size:12px}
+.fg .lbl{paint-order:stroke;stroke:#fdfdfe;stroke-width:5px;stroke-linejoin:round}
+.fg .box{fill:#eef2f6;stroke:#b4bec9;stroke-width:1}
+.fg .boxhl{fill:#e4eefb;stroke:#2a78d6;stroke-width:1.25}
+.fg .boxo{fill:#fdeee6;stroke:#eb6834;stroke-width:1.25}
+.fg .boxa{fill:#e2f5ee;stroke:#1baf7a;stroke-width:1.25}
+.fg .lane{fill:#f6f8fa;stroke:#e3e7ec;stroke-width:1}
+.fg .cell{fill:#2a78d6}
+.fg .cell0{fill:none;stroke:#b4bec9;stroke-width:1}
+.fg .cellb{fill:#9aa4b0}
+.fg .ln{fill:none;stroke:#4a5360;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.fg .lnthin{fill:none;stroke:#76808d;stroke-width:1}
+.fg .ah{fill:#4a5360}
+.fg .grid{stroke:#e3e7ec;stroke-width:1;fill:none}
+.fg .axis{stroke:#c2c9d2;stroke-width:1;fill:none}
+.fg .in{fill:none;stroke:#4a5360;stroke-width:1.5;stroke-linejoin:round}
+.fg .gt{fill:none;stroke:#9aa4b0;stroke-width:1.5;stroke-linejoin:round}
+.fg .gtw{fill:#9aa4b0;opacity:.22;stroke:none}
+.fg .spk{stroke:#10151c;stroke-width:1.5}
+.fg .l1{fill:none;stroke:#2a78d6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2{fill:none;stroke:#eb6834;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .w1{fill:#2a78d6;opacity:.12;stroke:none}
+.fg .f1{fill:#2a78d6}
+.fg .f2{fill:#eb6834}
+.fg .f3{fill:#1baf7a}
+.fg .fn{fill:#9aa4b0}
+.fg .ring{stroke:#fdfdfe;stroke-width:2}
+.fg .bud{stroke:#10151c;stroke-width:1.25;fill:none}
+.fg .dim{stroke:#10151c;stroke-width:1;fill:none}
+.fg .idle{fill:none;stroke:#c2c9d2;stroke-width:1}
+.fg .fab{fill:#f6f8fa;stroke:#b4bec9;stroke-width:1}
+.fg .s1t{fill:#2a78d6;opacity:.34}
+.fg .s2t{fill:#eb6834;opacity:.36}
+.fg .site0{fill:none;stroke:#c2c9d2;stroke-width:.6}
+.fg .chain{fill:none;stroke:#10151c;stroke-width:1}
+.fg .dash{fill:none;stroke:#4a5360;stroke-width:1;stroke-dasharray:4 3}
+.fg .zoom{fill:none;stroke:#10151c;stroke-width:1.25}
+.fg .zl{fill:none;stroke:#76808d;stroke-width:.8}
+.fg .l1t{fill:none;stroke:#2a78d6;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2t{fill:none;stroke:#eb6834;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .ah1{fill:#2a78d6}
+.fg .ah2{fill:#eb6834}
+.fg .big{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.fg .hd{font-size:14px;font-weight:600}
+.fg .fifo{fill:#fdfdfe;stroke:#1baf7a;stroke-width:1.25}
+</style><rect width="100%" height="100%" fill="#fdfdfe"/><defs><marker id="algo_gru_step-ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto"><path d="M0,0.5 L9,4 L0,7.5 Z" class="ah"/></marker></defs><rect x="24.0" y="40.0" width="148.0" height="56.0" rx="6" class="boxo"/>
+<text x="98.0" y="63.5" class="tb" text-anchor="middle">x[t]</text>
+<text x="98.0" y="79.5" class="t2" text-anchor="middle">new ΔF/F sample, 16 bit</text>
+<text x="24.0" y="128.0" class="t2">Every gate reads the new</text>
+<text x="24.0" y="144.0" class="t2">sample and the old state:</text>
+<text x="24.0" y="160.0" class="t2">768 + 48 multiplies.</text>
+<rect x="232.0" y="40.0" width="288.0" height="60.0" rx="6" class="box"/>
+<text x="376.0" y="65.0" class="tb" text-anchor="middle">reset gate r</text>
+<text x="376.0" y="84.0" class="mono" text-anchor="middle">σ(Wr·[x, h] + br)</text>
+<rect x="232.0" y="140.0" width="288.0" height="60.0" rx="6" class="box"/>
+<text x="376.0" y="165.0" class="tb" text-anchor="middle">candidate n</text>
+<text x="376.0" y="184.0" class="mono" text-anchor="middle">tanh(Wn·x + bn + r·(Whn·h + bhn))</text>
+<rect x="232.0" y="240.0" width="288.0" height="60.0" rx="6" class="box"/>
+<text x="376.0" y="265.0" class="tb" text-anchor="middle">update gate z</text>
+<text x="376.0" y="284.0" class="mono" text-anchor="middle">σ(Wz·[x, h] + bz)</text>
+<path d="M172.0,68.0 L204.0,68.0" class="ln"/>
+<path d="M204.0,336.0 L204.0,70.0" class="ln"/>
+<path d="M204.0,70.0 L232.0,70.0" class="ln" marker-end="url(#algo_gru_step-ah)"/>
+<path d="M204.0,170.0 L232.0,170.0" class="ln" marker-end="url(#algo_gru_step-ah)"/>
+<circle cx="204" cy="170" r="2.5" class="ah"/>
+<path d="M204.0,270.0 L232.0,270.0" class="ln" marker-end="url(#algo_gru_step-ah)"/>
+<circle cx="204" cy="270" r="2.5" class="ah"/>
+<circle cx="204" cy="68" r="2.5" class="ah"/>
+<path d="M376.0,100.0 L376.0,140.0" class="ln" marker-end="url(#algo_gru_step-ah)"/>
+<text x="386.0" y="124.0" class="t2 lbl">r decides how much of the past enters n</text>
+<rect x="572.0" y="140.0" width="200.0" height="60.0" rx="6" class="boxhl"/>
+<text x="672.0" y="165.0" class="tb" text-anchor="middle">new state h[t]</text>
+<text x="672.0" y="184.0" class="mono" text-anchor="middle">n + z·(h[t−1] − n)</text>
+<path d="M520.0,170.0 L572.0,170.0" class="ln" marker-end="url(#algo_gru_step-ah)"/>
+<text x="546.0" y="162.0" class="tb lbl" text-anchor="middle">n</text>
+<path d="M520.0,270.0 L600.0,270.0 L600.0,200.0" class="ln" marker-end="url(#algo_gru_step-ah)"/>
+<text x="548.0" y="262.0" class="tb lbl" text-anchor="middle">z</text>
+<path d="M668.0,336.0 L668.0,200.0" class="ln" marker-end="url(#algo_gru_step-ah)"/>
+<text x="676.0" y="302.0" class="mono lbl">h[t−1]</text>
+<path d="M740.0,200.0 L740.0,336.0" class="ln" marker-end="url(#algo_gru_step-ah)"/>
+<text x="748.0" y="302.0" class="mono lbl">h[t]</text>
+<rect x="24.0" y="336.0" width="748.0" height="44.0" rx="6" class="box"/>
+<text x="398.0" y="363.0" class="t2" text-anchor="middle">state memory: 16 values × 12 bit per neuron, read at the start of a step, rewritten at its end</text>
+<rect x="808.0" y="140.0" width="136.0" height="60.0" rx="6" class="box"/>
+<text x="876.0" y="165.5" class="tb" text-anchor="middle">readout</text>
+<text x="876.0" y="181.5" class="mono" text-anchor="middle">ReLU(w·h[t] + b)</text>
+<path d="M772.0,170.0 L808.0,170.0" class="ln" marker-end="url(#algo_gru_step-ah)"/>
+<path d="M876.0,200.0 L876.0,256.0" class="ln" marker-end="url(#algo_gru_step-ah)"/>
+<rect x="792.0" y="256.0" width="152.0" height="64.0" rx="6" class="boxhl"/>
+<text x="868.0" y="275.5" class="tb" text-anchor="middle">y[t], 16 bit</text>
+<text x="868.0" y="291.5" class="t2" text-anchor="middle">spike rate of 8 frames</text>
+<text x="868.0" y="307.5" class="t2" text-anchor="middle">(267 ms) ago</text></svg>

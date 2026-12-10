@@ -1,0 +1,46 @@
+== R4 / HR6: GRU with the smoother's estimate as a second input ==
+(base = one-input recipe; prep = one input, trained on the 16 prepared noise realizations; bay = two inputs; bay_fam = the smoother alone)
+   variant set  native    nu2    nu4    nu6    nu8    avg  groups
+     base4 val  0.7817 0.7249 0.5938 0.5116 0.4582 0.6212      28
+     prep4 val  0.7836 0.7231 0.5957 0.5124 0.4512 0.6206      28
+      bay4 val  0.7796 0.7092 0.5888 0.5102 0.4452 0.6066      28
+bay_fam_d4 val  0.6997 0.6111 0.5151 0.4661 0.4304 0.4969      28
+     base8 val  0.7885 0.7680 0.6821 0.6207 0.5702 0.6866      28
+     prep8 val  0.7857 0.7524 0.6828 0.6209 0.5680 0.6839      28
+      bay8 val  0.7802 0.7499 0.6607 0.5988 0.5466 0.6769      28
+bay_fam_d8 val  0.7168 0.6572 0.5942 0.5700 0.5334 0.5890      28
+   variant      set  native    nu2    nu4    nu6    nu8    avg  groups
+     base4 external  0.7317 0.7225 0.6838 0.6442 0.6064 0.6770     265
+     prep4 external  0.7245 0.7166 0.6898 0.6479 0.6065 0.6788     265
+      bay4 external  0.7433 0.7468 0.6901 0.6556 0.6131 0.6880     265
+bay_fam_d4 external  0.8037 0.7936 0.7238 0.6796 0.6263 0.7219     265
+     base8 external  0.7379 0.7389 0.6823 0.6570 0.6179 0.6776     265
+     prep8 external  0.7121 0.7171 0.6767 0.6517 0.6165 0.6670     265
+      bay8 external  0.7361 0.7292 0.6746 0.6409 0.6177 0.6708     265
+bay_fam_d8 external  0.7817 0.7715 0.7350 0.6903 0.6523 0.7270     265
+== R4: control and the smoother alone, averaged over noise ==
+d = 4 EXC validation     prep4 minus base4       +0.0005 [-0.0019, +0.0027] (n = 28; seeds +0.0000, +0.0024, -0.0007; medians 0.6206 vs 0.6212)
+d = 4 EXC validation     bay4  minus prep4       +0.0052 [-0.0074, +0.0102] (n = 28; seeds +0.0018, -0.0020, +0.0026; medians 0.6066 vs 0.6206)
+d = 4 EXC validation     bay4  minus bay_fam_d4  +0.0464 [+0.0258, +0.0777] (n = 28; seeds +0.0527, +0.0408, +0.0502; medians 0.6066 vs 0.4969)
+d = 4 held-out datasets  prep4 minus base4       -0.0025 [-0.0043, -0.0012] (n = 265; seeds -0.0021, -0.0094, +0.0011; medians 0.6788 vs 0.6770)
+d = 4 held-out datasets  bay4  minus prep4       +0.0121 [+0.0037, +0.0177] (n = 265; seeds +0.0140, +0.0054, +0.0084; medians 0.6880 vs 0.6788)
+d = 4 held-out datasets  bay4  minus bay_fam_d4  -0.0330 [-0.0427, -0.0226] (n = 265; seeds -0.0264, -0.0406, -0.0274; medians 0.6880 vs 0.7219)
+d = 4 held-out datasets |bias| change, bay minus base: -0.0347 [-0.0603, -0.0090] (n = 265; seeds +0.2097, -0.1902, -0.0245; medians 0.8797 vs 0.8603)
+d = 4 held-out, DS28 to DS33 (indicators not in training): bay minus base +0.0233 [+0.0190, +0.0276] (n = 164; seeds +0.0254, +0.0096, +0.0289; medians 0.7627 vs 0.7411)
+d = 4 held-out, the other held-out datasets: bay minus base -0.0267 [-0.0398, -0.0199] (n = 101; seeds -0.0212, -0.0368, -0.0298; medians 0.3517 vs 0.3966)
+d = 4 held-out, native only: bay minus base +0.0066 [-0.0013, +0.0160] (n = 265; seeds +0.0137, -0.0135, +0.0204; medians 0.7433 vs 0.7317)
+d = 4 held-out, nu8 only: bay minus base +0.0089 [+0.0022, +0.0152] (n = 263; seeds +0.0094, +0.0025, +0.0144; medians 0.6131 vs 0.6064)
+d = 8 EXC validation     prep8 minus base8       -0.0033 [-0.0108, -0.0000] (n = 28; seeds -0.0049, -0.0088, -0.0001; medians 0.6839 vs 0.6866)
+d = 8 EXC validation     bay8  minus prep8       -0.0015 [-0.0110, +0.0067] (n = 28; seeds -0.0076, -0.0015, -0.0082; medians 0.6769 vs 0.6839)
+d = 8 EXC validation     bay8  minus bay_fam_d8  +0.0463 [+0.0327, +0.0741] (n = 28; seeds +0.0452, +0.0525, +0.0437; medians 0.6769 vs 0.5890)
+d = 8 held-out datasets  prep8 minus base8       -0.0101 [-0.0116, -0.0082] (n = 265; seeds -0.0051, -0.0068, -0.0093; medians 0.6670 vs 0.6776)
+d = 8 held-out datasets  bay8  minus prep8       +0.0021 [-0.0019, +0.0051] (n = 265; seeds -0.0068, -0.0012, +0.0118; medians 0.6708 vs 0.6670)
+d = 8 held-out datasets  bay8  minus bay_fam_d8  -0.0350 [-0.0449, -0.0253] (n = 265; seeds -0.0418, -0.0477, -0.0190; medians 0.6708 vs 0.7270)
+d = 8 held-out datasets |bias| change, bay minus base: -0.0752 [-0.1375, -0.0452] (n = 265; seeds -0.0772, +0.1034, -0.3041; medians 0.8504 vs 0.8681)
+d = 8 held-out, DS28 to DS33 (indicators not in training): bay minus base -0.0029 [-0.0078, +0.0015] (n = 164; seeds -0.0070, -0.0162, +0.0116; medians 0.7285 vs 0.7275)
+d = 8 held-out, the other held-out datasets: bay minus base -0.0156 [-0.0235, -0.0107] (n = 101; seeds -0.0112, -0.0244, -0.0125; medians 0.4416 vs 0.4697)
+d = 8 held-out, native only: bay minus base -0.0138 [-0.0186, -0.0095] (n = 265; seeds -0.0153, -0.0181, -0.0103; medians 0.7361 vs 0.7379)
+d = 8 held-out, nu8 only: bay minus base -0.0020 [-0.0052, +0.0011] (n = 263; seeds -0.0001, -0.0120, +0.0068; medians 0.6177 vs 0.6179)
+HR6 d = 4: EXC validation +0.0017 [-0.0057, +0.0101] (n = 28; seeds +0.0049, +0.0015, -0.0017; medians 0.6066 vs 0.6212) | |bias| change -0.0991 [-0.2227, +0.0706] (n = 28; seeds -0.0809, -0.1582, -0.0477; medians 0.3663 vs 0.4291) | held-out +0.0086 [+0.0020, +0.0136] (n = 265; seeds +0.0145, -0.0042, +0.0153; medians 0.6880 vs 0.6770)
+HR6 d = 8: EXC validation -0.0073 [-0.0165, +0.0005] (n = 28; seeds -0.0160, -0.0087, -0.0118; medians 0.6769 vs 0.6866) | |bias| change -0.0569 [-0.2468, +0.0164] (n = 28; seeds -0.0547, -0.1216, -0.0907; medians 0.4057 vs 0.4448) | held-out -0.0078 [-0.0118, -0.0041] (n = 265; seeds -0.0082, -0.0185, +0.0021; medians 0.6708 vs 0.6776)
+HR6 (>= +0.01 on EXC validation at either delay, |bias| not worse by more than 0.05) -> FAIL

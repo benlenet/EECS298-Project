@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fg" viewBox="0 0 960 268" width="960" height="268" role="img" aria-label="Time per frame at 57,344 neurons in three configurations, split into input write, kernel and output read: 2,248, 1,045 and 586 microseconds."><style>
+.fg text{font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:12.5px;fill:#10151c}
+.fg .t2{fill:#4a5360}
+.fg .tm{fill:#76808d;font-size:11.5px}
+.fg .tb{font-weight:600}
+.fg .tn{font-variant-numeric:tabular-nums}
+.fg .mono{font-family:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;font-size:11.5px;fill:#4a5360}
+.fg .tw{fill:#ffffff;font-weight:600;font-size:12px}
+.fg .lbl{paint-order:stroke;stroke:#fdfdfe;stroke-width:5px;stroke-linejoin:round}
+.fg .box{fill:#eef2f6;stroke:#b4bec9;stroke-width:1}
+.fg .boxhl{fill:#e4eefb;stroke:#2a78d6;stroke-width:1.25}
+.fg .boxo{fill:#fdeee6;stroke:#eb6834;stroke-width:1.25}
+.fg .boxa{fill:#e2f5ee;stroke:#1baf7a;stroke-width:1.25}
+.fg .lane{fill:#f6f8fa;stroke:#e3e7ec;stroke-width:1}
+.fg .cell{fill:#2a78d6}
+.fg .cell0{fill:none;stroke:#b4bec9;stroke-width:1}
+.fg .cellb{fill:#9aa4b0}
+.fg .ln{fill:none;stroke:#4a5360;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.fg .lnthin{fill:none;stroke:#76808d;stroke-width:1}
+.fg .ah{fill:#4a5360}
+.fg .grid{stroke:#e3e7ec;stroke-width:1;fill:none}
+.fg .axis{stroke:#c2c9d2;stroke-width:1;fill:none}
+.fg .in{fill:none;stroke:#4a5360;stroke-width:1.5;stroke-linejoin:round}
+.fg .gt{fill:none;stroke:#9aa4b0;stroke-width:1.5;stroke-linejoin:round}
+.fg .gtw{fill:#9aa4b0;opacity:.22;stroke:none}
+.fg .spk{stroke:#10151c;stroke-width:1.5}
+.fg .l1{fill:none;stroke:#2a78d6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2{fill:none;stroke:#eb6834;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .w1{fill:#2a78d6;opacity:.12;stroke:none}
+.fg .f1{fill:#2a78d6}
+.fg .f2{fill:#eb6834}
+.fg .f3{fill:#1baf7a}
+.fg .fn{fill:#9aa4b0}
+.fg .ring{stroke:#fdfdfe;stroke-width:2}
+.fg .bud{stroke:#10151c;stroke-width:1.25;fill:none}
+.fg .dim{stroke:#10151c;stroke-width:1;fill:none}
+.fg .idle{fill:none;stroke:#c2c9d2;stroke-width:1}
+.fg .fab{fill:#f6f8fa;stroke:#b4bec9;stroke-width:1}
+.fg .s1t{fill:#2a78d6;opacity:.34}
+.fg .s2t{fill:#eb6834;opacity:.36}
+.fg .site0{fill:none;stroke:#c2c9d2;stroke-width:.6}
+.fg .chain{fill:none;stroke:#10151c;stroke-width:1}
+.fg .dash{fill:none;stroke:#4a5360;stroke-width:1;stroke-dasharray:4 3}
+.fg .zoom{fill:none;stroke:#10151c;stroke-width:1.25}
+.fg .zl{fill:none;stroke:#76808d;stroke-width:.8}
+.fg .l1t{fill:none;stroke:#2a78d6;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2t{fill:none;stroke:#eb6834;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .ah1{fill:#2a78d6}
+.fg .ah2{fill:#eb6834}
+.fg .big{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.fg .hd{font-size:14px;font-weight:600}
+.fg .fifo{fill:#fdfdfe;stroke:#1baf7a;stroke-width:1.25}
+</style><rect width="100%" height="100%" fill="#fdfdfe"/><defs><marker id="hw_frame_time-ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto"><path d="M0,0.5 L9,4 L0,7.5 Z" class="ah"/></marker></defs><rect x="250.0" y="18.0" width="11" height="11" rx="2.5" class="f2"/>
+<text x="267.0" y="28.0" class="t2">write inputs (host)</text>
+<rect x="422.0" y="18.0" width="11" height="11" rx="2.5" class="f1"/>
+<text x="439.0" y="28.0" class="t2">kernel (FPGA)</text>
+<rect x="552.0" y="18.0" width="11" height="11" rx="2.5" class="f3"/>
+<text x="569.0" y="28.0" class="t2">read outputs (host)</text>
+<line x1="250.0" y1="48.0" x2="250.0" y2="212.0" class="axis"/>
+<text x="250.0" y="232.0" class="tm tn" text-anchor="middle">0</text>
+<line x1="366.6" y1="48.0" x2="366.6" y2="212.0" class="grid"/>
+<text x="366.6" y="232.0" class="tm tn" text-anchor="middle">500</text>
+<line x1="483.3" y1="48.0" x2="483.3" y2="212.0" class="grid"/>
+<text x="483.3" y="232.0" class="tm tn" text-anchor="middle">1,000</text>
+<line x1="600.0" y1="48.0" x2="600.0" y2="212.0" class="grid"/>
+<text x="600.0" y="232.0" class="tm tn" text-anchor="middle">1,500</text>
+<line x1="716.6" y1="48.0" x2="716.6" y2="212.0" class="grid"/>
+<text x="716.6" y="232.0" class="tm tn" text-anchor="middle">2,000</text>
+<text x="24.0" y="81.0" class="tb">Start of the night</text>
+<rect x="250.0" y="66.0" width="125.5" height="22.0" rx="0" class="f2" data-tip="Start of the night, write inputs: 547 µs"/>
+<text x="312.8" y="81.5" class="tw tn" text-anchor="middle">547</text>
+<rect x="377.5" y="66.0" width="212.3" height="22.0" rx="0" class="f1" data-tip="Start of the night, kernel: 919 µs"/>
+<text x="483.7" y="81.5" class="tw tn" text-anchor="middle">919</text>
+<path d="M591.9,66.0 h178.4 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-178.4 Z" class="f3" data-tip="Start of the night, read outputs: 782 µs"/>
+<text x="683.1" y="81.5" class="tw tn" text-anchor="middle">782</text>
+<text x="784.3" y="81.0" class="tb tn">2,248 µs</text>
+<text x="850.3" y="81.0" class="tm tn">p99 2,300</text>
+<text x="24.0" y="131.0" class="tb">New host data path</text>
+<rect x="250.0" y="116.0" width="10.1" height="22.0" rx="0" class="f2" data-tip="New host data path, write inputs: 52 µs"/>
+<rect x="262.1" y="116.0" width="212.4" height="22.0" rx="0" class="f1" data-tip="New host data path, kernel: 919 µs"/>
+<text x="368.2" y="131.5" class="tw tn" text-anchor="middle">919</text>
+<path d="M476.4,116.0 h13.1 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-13.1 Z" class="f3" data-tip="New host data path, read outputs: 74 µs"/>
+<text x="503.6" y="131.0" class="tb tn">1,045 µs</text>
+<text x="569.6" y="131.0" class="tm tn">p99 1,068</text>
+<text x="24.0" y="181.0" class="tb">+ 8-column kernel</text>
+<rect x="250.0" y="166.0" width="10.0" height="22.0" rx="0" class="f2" data-tip="+ 8-column kernel, write inputs: 51 µs"/>
+<rect x="262.0" y="166.0" width="105.3" height="22.0" rx="0" class="f1" data-tip="+ 8-column kernel, kernel: 460 µs"/>
+<text x="314.6" y="181.5" class="tw tn" text-anchor="middle">460</text>
+<path d="M369.3,166.0 h13.1 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-13.1 Z" class="f3" data-tip="+ 8-column kernel, read outputs: 74 µs"/>
+<text x="396.5" y="181.0" class="tb tn">586 µs</text>
+<text x="448.5" y="181.0" class="tm tn">p99 614</text>
+<text x="530.0" y="254.0" class="tm" text-anchor="middle">time per frame (µs, median of each phase)</text></svg>

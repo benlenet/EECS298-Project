@@ -10,6 +10,8 @@
 
 #include "gru_math.h"
 
+static_assert(GRU_CONV_TAPS == 0, "the kernel has no conv front end yet; only hls/include/gru_ref.h does");
+
 // On-chip weights, loaded once over AXI.
 static weight_t w_ih[3][H], b_ih[3][H], b_hh[3][H];
 static weight_t w_hh[3][H][H];
@@ -64,6 +66,7 @@ void gru_kernel(hls::stream<axis_word> &in, hls::stream<axis_word> &out,
 #pragma HLS ARRAY_PARTITION variable=b_hh dim=1 complete
 #pragma HLS ARRAY_PARTITION variable=w_hh dim=1 complete
 #pragma HLS ARRAY_PARTITION variable=w_hh dim=3 complete
+#pragma HLS BIND_STORAGE variable=w_hh type=ram_1p impl=lutram
 #pragma HLS ARRAY_PARTITION variable=w_out complete
 #pragma HLS ARRAY_PARTITION variable=h_state dim=2 complete
 

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fg" viewBox="0 0 960 372" width="960" height="372" role="img" aria-label="The host writes one frame of inputs into shared memory, starts the kernel, sleeps until just before it finishes, and reads the outputs back."><style>
+.fg text{font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:12.5px;fill:#10151c}
+.fg .t2{fill:#4a5360}
+.fg .tm{fill:#76808d;font-size:11.5px}
+.fg .tb{font-weight:600}
+.fg .tn{font-variant-numeric:tabular-nums}
+.fg .mono{font-family:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;font-size:11.5px;fill:#4a5360}
+.fg .tw{fill:#ffffff;font-weight:600;font-size:12px}
+.fg .lbl{paint-order:stroke;stroke:#fdfdfe;stroke-width:5px;stroke-linejoin:round}
+.fg .box{fill:#eef2f6;stroke:#b4bec9;stroke-width:1}
+.fg .boxhl{fill:#e4eefb;stroke:#2a78d6;stroke-width:1.25}
+.fg .boxo{fill:#fdeee6;stroke:#eb6834;stroke-width:1.25}
+.fg .boxa{fill:#e2f5ee;stroke:#1baf7a;stroke-width:1.25}
+.fg .lane{fill:#f6f8fa;stroke:#e3e7ec;stroke-width:1}
+.fg .cell{fill:#2a78d6}
+.fg .cell0{fill:none;stroke:#b4bec9;stroke-width:1}
+.fg .cellb{fill:#9aa4b0}
+.fg .ln{fill:none;stroke:#4a5360;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.fg .lnthin{fill:none;stroke:#76808d;stroke-width:1}
+.fg .ah{fill:#4a5360}
+.fg .grid{stroke:#e3e7ec;stroke-width:1;fill:none}
+.fg .axis{stroke:#c2c9d2;stroke-width:1;fill:none}
+.fg .in{fill:none;stroke:#4a5360;stroke-width:1.5;stroke-linejoin:round}
+.fg .gt{fill:none;stroke:#9aa4b0;stroke-width:1.5;stroke-linejoin:round}
+.fg .gtw{fill:#9aa4b0;opacity:.22;stroke:none}
+.fg .spk{stroke:#10151c;stroke-width:1.5}
+.fg .l1{fill:none;stroke:#2a78d6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2{fill:none;stroke:#eb6834;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .w1{fill:#2a78d6;opacity:.12;stroke:none}
+.fg .f1{fill:#2a78d6}
+.fg .f2{fill:#eb6834}
+.fg .f3{fill:#1baf7a}
+.fg .fn{fill:#9aa4b0}
+.fg .ring{stroke:#fdfdfe;stroke-width:2}
+.fg .bud{stroke:#10151c;stroke-width:1.25;fill:none}
+.fg .dim{stroke:#10151c;stroke-width:1;fill:none}
+.fg .idle{fill:none;stroke:#c2c9d2;stroke-width:1}
+.fg .fab{fill:#f6f8fa;stroke:#b4bec9;stroke-width:1}
+.fg .s1t{fill:#2a78d6;opacity:.34}
+.fg .s2t{fill:#eb6834;opacity:.36}
+.fg .site0{fill:none;stroke:#c2c9d2;stroke-width:.6}
+.fg .chain{fill:none;stroke:#10151c;stroke-width:1}
+.fg .dash{fill:none;stroke:#4a5360;stroke-width:1;stroke-dasharray:4 3}
+.fg .zoom{fill:none;stroke:#10151c;stroke-width:1.25}
+.fg .zl{fill:none;stroke:#76808d;stroke-width:.8}
+.fg .l1t{fill:none;stroke:#2a78d6;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2t{fill:none;stroke:#eb6834;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .ah1{fill:#2a78d6}
+.fg .ah2{fill:#eb6834}
+.fg .big{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.fg .hd{font-size:14px;font-weight:600}
+.fg .fifo{fill:#fdfdfe;stroke:#1baf7a;stroke-width:1.25}
+</style><rect width="100%" height="100%" fill="#fdfdfe"/><defs><marker id="hw_system-ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto"><path d="M0,0.5 L9,4 L0,7.5 Z" class="ah"/></marker></defs><rect x="16.0" y="16.0" width="268.0" height="300.0" rx="10" class="lane"/>
+<text x="32.0" y="40.0" class="tb">Cortex-A53 host, one core</text>
+<rect x="676.0" y="16.0" width="268.0" height="300.0" rx="10" class="lane"/>
+<text x="692.0" y="40.0" class="tb">FPGA kernel, 250 MHz</text>
+<text x="480.0" y="40.0" class="tb" text-anchor="middle">shared DDR memory</text>
+<rect x="32.0" y="60.0" width="236.0" height="54.0" rx="6" class="boxo"/>
+<text x="150.0" y="82.5" class="tb" text-anchor="middle">1  write inputs</text>
+<text x="150.0" y="98.5" class="t2" text-anchor="middle">one prepared frame: 51 µs</text>
+<rect x="32.0" y="146.0" width="236.0" height="68.0" rx="6" class="box"/>
+<text x="150.0" y="167.5" class="tb" text-anchor="middle">2  start, then sleep</text>
+<text x="150.0" y="183.5" class="t2" text-anchor="middle">wake 40 µs before the kernel</text>
+<text x="150.0" y="199.5" class="t2" text-anchor="middle">is due, then poll</text>
+<rect x="32.0" y="246.0" width="236.0" height="54.0" rx="6" class="boxa"/>
+<text x="150.0" y="268.5" class="tb" text-anchor="middle">4  read outputs</text>
+<text x="150.0" y="284.5" class="t2" text-anchor="middle">74 µs</text>
+<rect x="362.0" y="60.0" width="236.0" height="54.0" rx="6" class="box"/>
+<text x="480.0" y="82.5" class="tb" text-anchor="middle">x[ ]: 114,688 bytes</text>
+<text x="480.0" y="98.5" class="t2" text-anchor="middle">57,344 × 16 bit, write-combining</text>
+<rect x="362.0" y="246.0" width="236.0" height="54.0" rx="6" class="box"/>
+<text x="480.0" y="268.5" class="tb" text-anchor="middle">y[ ]: 114,688 bytes</text>
+<text x="480.0" y="284.5" class="t2" text-anchor="middle">57,344 × 16 bit, cached</text>
+<rect x="692.0" y="60.0" width="236.0" height="54.0" rx="6" class="box"/>
+<text x="810.0" y="82.5" class="tb" text-anchor="middle">burst reader</text>
+<text x="810.0" y="98.5" class="t2" text-anchor="middle">128-bit AXI: 8 samples per beat</text>
+<rect x="692.0" y="146.0" width="236.0" height="68.0" rx="6" class="boxhl"/>
+<text x="810.0" y="167.5" class="tb" text-anchor="middle">3  frame loop: 460 µs</text>
+<text x="810.0" y="183.5" class="t2" text-anchor="middle">one GRU step per neuron,</text>
+<text x="810.0" y="199.5" class="t2" text-anchor="middle">state and weights on chip</text>
+<rect x="692.0" y="246.0" width="236.0" height="54.0" rx="6" class="box"/>
+<text x="810.0" y="268.5" class="tb" text-anchor="middle">burst writer</text>
+<text x="810.0" y="284.5" class="t2" text-anchor="middle">128-bit AXI</text>
+<path d="M268.0,87.0 L362.0,87.0" class="ln" marker-end="url(#hw_system-ah)"/>
+<text x="315.0" y="79.0" class="tm lbl" text-anchor="middle">writes</text>
+<path d="M598.0,87.0 L692.0,87.0" class="ln" marker-end="url(#hw_system-ah)"/>
+<text x="645.0" y="79.0" class="tm lbl" text-anchor="middle">bursts</text>
+<path d="M810.0,114.0 L810.0,146.0" class="ln" marker-end="url(#hw_system-ah)"/>
+<path d="M810.0,214.0 L810.0,246.0" class="ln" marker-end="url(#hw_system-ah)"/>
+<path d="M692.0,273.0 L598.0,273.0" class="ln" marker-end="url(#hw_system-ah)"/>
+<text x="645.0" y="265.0" class="tm lbl" text-anchor="middle">bursts</text>
+<path d="M362.0,273.0 L268.0,273.0" class="ln" marker-end="url(#hw_system-ah)"/>
+<text x="315.0" y="265.0" class="tm lbl" text-anchor="middle">reads</text>
+<path d="M268.0,166.0 L692.0,166.0" class="ln" marker-end="url(#hw_system-ah)"/>
+<text x="480.0" y="158.0" class="t2 lbl" text-anchor="middle">register write: RUN_FRAME, neuron count</text>
+<path d="M692.0,194.0 L268.0,194.0" class="ln" marker-end="url(#hw_system-ah)"/>
+<text x="480.0" y="212.0" class="t2 lbl" text-anchor="middle">done flag, polled (an interrupt is wired but slower)</text>
+<text x="480.0" y="346.0" class="tb" text-anchor="middle">Steps 1 to 4 together: 586 µs median, 614 µs at the 99th percentile, once every 33,333 µs.</text></svg>

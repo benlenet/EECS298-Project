@@ -1,0 +1,46 @@
+{
+  "tools": "Vitis HLS and Vivado 2026.2",
+  "board": "Kria KV260 Vision AI Starter Kit SOM",
+  "part": "xck26-sfvc784-2LV-c",
+  "ip": "xilinx.com:hls:cnn_gru_h32:1.0",
+  "c_simulation": {
+    "neurons": 75,
+    "frames": 450,
+    "output_words": 33750,
+    "reset_output_words": 375,
+    "mismatches": 0
+  },
+  "rtl_cosimulation": {
+    "simulator": "xsim",
+    "rtl": "Verilog",
+    "neurons": 3,
+    "frames": 32,
+    "output_words": 96,
+    "reset_output_words": 15,
+    "mismatches": 0,
+    "steady_frame_cycles": 18055
+  },
+  "hls_synthesis": {
+    "target_period_ns": 4.0,
+    "estimated_period_ns": 2.92,
+    "max_cycles": 6605838,
+    "bram18k": 58,
+    "dsp": 10,
+    "ff": 4722,
+    "lut": 6531
+  },
+  "vivado_implementation": {
+    "pl_clock_hz": 99999001,
+    "wns_ns": 4.694,
+    "tns_ns": 0.0,
+    "whs_ns": 0.011,
+    "ths_ns": 0.0,
+    "control_base_hex": "0xB0000000",
+    "bitstream_generated": true
+  },
+  "board_tested": false,
+  "sha256": {
+    "xilinx_com_hls_cnn_gru_h32_1_0.zip": "f1d747cdf03b5c57229d2e7a259c6628e4de47e9598b8399199b0d128341df2c",
+    "cnn_gru_kv260_overlay.zip": "d962744c71d6e083ecb94189054ee40d5e4d93c7dafddb6502909cecc6bbaa16"
+  }
+}

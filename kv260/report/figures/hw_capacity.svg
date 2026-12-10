@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fg" viewBox="0 0 540 372" width="540" height="372" role="img" aria-label="Neurons processed in real time at 30 Hz: about 2,500 to 14,000 on the board&#x27;s ARM cores, 57,344 on the FPGA kernel."><style>
+.fg text{font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:12.5px;fill:#10151c}
+.fg .t2{fill:#4a5360}
+.fg .tm{fill:#76808d;font-size:11.5px}
+.fg .tb{font-weight:600}
+.fg .tn{font-variant-numeric:tabular-nums}
+.fg .mono{font-family:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;font-size:11.5px;fill:#4a5360}
+.fg .tw{fill:#ffffff;font-weight:600;font-size:12px}
+.fg .lbl{paint-order:stroke;stroke:#fdfdfe;stroke-width:5px;stroke-linejoin:round}
+.fg .box{fill:#eef2f6;stroke:#b4bec9;stroke-width:1}
+.fg .boxhl{fill:#e4eefb;stroke:#2a78d6;stroke-width:1.25}
+.fg .boxo{fill:#fdeee6;stroke:#eb6834;stroke-width:1.25}
+.fg .boxa{fill:#e2f5ee;stroke:#1baf7a;stroke-width:1.25}
+.fg .lane{fill:#f6f8fa;stroke:#e3e7ec;stroke-width:1}
+.fg .cell{fill:#2a78d6}
+.fg .cell0{fill:none;stroke:#b4bec9;stroke-width:1}
+.fg .cellb{fill:#9aa4b0}
+.fg .ln{fill:none;stroke:#4a5360;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.fg .lnthin{fill:none;stroke:#76808d;stroke-width:1}
+.fg .ah{fill:#4a5360}
+.fg .grid{stroke:#e3e7ec;stroke-width:1;fill:none}
+.fg .axis{stroke:#c2c9d2;stroke-width:1;fill:none}
+.fg .in{fill:none;stroke:#4a5360;stroke-width:1.5;stroke-linejoin:round}
+.fg .gt{fill:none;stroke:#9aa4b0;stroke-width:1.5;stroke-linejoin:round}
+.fg .gtw{fill:#9aa4b0;opacity:.22;stroke:none}
+.fg .spk{stroke:#10151c;stroke-width:1.5}
+.fg .l1{fill:none;stroke:#2a78d6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2{fill:none;stroke:#eb6834;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .w1{fill:#2a78d6;opacity:.12;stroke:none}
+.fg .f1{fill:#2a78d6}
+.fg .f2{fill:#eb6834}
+.fg .f3{fill:#1baf7a}
+.fg .fn{fill:#9aa4b0}
+.fg .ring{stroke:#fdfdfe;stroke-width:2}
+.fg .bud{stroke:#10151c;stroke-width:1.25;fill:none}
+.fg .dim{stroke:#10151c;stroke-width:1;fill:none}
+.fg .idle{fill:none;stroke:#c2c9d2;stroke-width:1}
+.fg .fab{fill:#f6f8fa;stroke:#b4bec9;stroke-width:1}
+.fg .s1t{fill:#2a78d6;opacity:.34}
+.fg .s2t{fill:#eb6834;opacity:.36}
+.fg .site0{fill:none;stroke:#c2c9d2;stroke-width:.6}
+.fg .chain{fill:none;stroke:#10151c;stroke-width:1}
+.fg .dash{fill:none;stroke:#4a5360;stroke-width:1;stroke-dasharray:4 3}
+.fg .zoom{fill:none;stroke:#10151c;stroke-width:1.25}
+.fg .zl{fill:none;stroke:#76808d;stroke-width:.8}
+.fg .l1t{fill:none;stroke:#2a78d6;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2t{fill:none;stroke:#eb6834;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .ah1{fill:#2a78d6}
+.fg .ah2{fill:#eb6834}
+.fg .big{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.fg .hd{font-size:14px;font-weight:600}
+.fg .fifo{fill:#fdfdfe;stroke:#1baf7a;stroke-width:1.25}
+</style><rect width="100%" height="100%" fill="#fdfdfe"/><defs><marker id="hw_capacity-ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto"><path d="M0,0.5 L9,4 L0,7.5 Z" class="ah"/></marker></defs><line x1="176.0" y1="60.0" x2="176.0" y2="290.0" class="axis"/>
+<text x="176.0" y="310.0" class="tm tn" text-anchor="middle">0</text>
+<line x1="264.0" y1="60.0" x2="264.0" y2="290.0" class="grid"/>
+<text x="264.0" y="310.0" class="tm tn" text-anchor="middle">20,000</text>
+<line x1="352.0" y1="60.0" x2="352.0" y2="290.0" class="grid"/>
+<text x="352.0" y="310.0" class="tm tn" text-anchor="middle">40,000</text>
+<line x1="440.0" y1="60.0" x2="440.0" y2="290.0" class="grid"/>
+<text x="440.0" y="310.0" class="tm tn" text-anchor="middle">60,000</text>
+<text x="164.0" y="97.0" class="t2" text-anchor="end">A53, numpy</text>
+<path d="M176.0,82.0 h7.0 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-7.0 Z" class="fn" data-tip="A53, numpy: about 2,500 neurons"/>
+<text x="195.0" y="97.0" class="t2 tn">≈ 2,500</text>
+<text x="164.0" y="151.0" class="t2" text-anchor="end">A53, C++, one core</text>
+<path d="M176.0,136.0 h13.6 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-13.6 Z" class="fn" data-tip="A53, C++, one core: about 4,000 neurons"/>
+<text x="201.6" y="151.0" class="t2 tn">≈ 4,000</text>
+<text x="164.0" y="205.0" class="t2" text-anchor="end">A53, C++, four cores</text>
+<path d="M176.0,190.0 h57.6 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-57.6 Z" class="fn" data-tip="A53, C++, four cores: about 14,000 neurons"/>
+<text x="245.6" y="205.0" class="t2 tn">≈ 14,000</text>
+<text x="164.0" y="259.0" class="tb" text-anchor="end">FPGA kernel</text>
+<path d="M176.0,244.0 h248.3 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-248.3 Z" class="f1" data-tip="FPGA kernel: 57,344 neurons"/>
+<text x="436.3" y="259.0" class="tb tn">57,344</text>
+<text x="308.0" y="332.0" class="tm" text-anchor="middle">neurons at 30 Hz with the 99th-percentile frame under 33.3 ms</text>
+<text x="24.0" y="28.0" class="tm">same model, same traces, outputs checked first</text></svg>

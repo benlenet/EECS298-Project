@@ -26,12 +26,15 @@ from quant.gru_numpy import forward, load_weights, random_weights
 
 FORMATS = {   # name -> default (W, I); every type is ap_fixed<W, I, AP_RND, AP_SAT> except acc
     "data": "16,6", "weight": "16,4", "state": "16,2", "act": "16,2", "out": "16,8", "acc": "32,12",
+    "feat": "16,8",   # conv front end output only (ReLU, profiled up to about 100)
 }
 
 
 def flat_weights(w):
-    """Kernel load order: W_ih, W_hh, b_ih, b_hh, W_out, b_out (PyTorch layouts, row-major)."""
-    return np.concatenate([
+    """Kernel load order: [front.weight, front.bias,] W_ih, W_hh, b_ih, b_hh, W_out, b_out
+    (PyTorch layouts, row-major; the front-end pair only with the conv front end)."""
+    front = [w["front.weight"][:, 0, :].ravel(), w["front.bias"].ravel()] if "front.weight" in w else []
+    return np.concatenate(front + [
         w["gru.weight_ih_l0"].ravel(), w["gru.weight_hh_l0"].ravel(),
         w["gru.bias_ih_l0"].ravel(), w["gru.bias_hh_l0"].ravel(),
         w["out.weight"].ravel(), w["out.bias"].ravel(),
@@ -91,7 +94,8 @@ def main(argv=None):
         print("warning: the kernel applies ReLU; this model was trained with", w["out_act"])
 
     flat = flat_weights(w)
-    assert flat.size == 3 * H * H + 10 * H + 1
+    taps, ch = (int(w["front.weight"].shape[2]), int(w["front.weight"].shape[0])) if "front.weight" in w else (0, 0)
+    assert flat.size == ch * taps + ch + 3 * H * max(ch, 1) + 3 * H * H + 7 * H + 1
     w_max = 2.0 ** (fmts["weight"][1] - 1)
     if np.abs(flat).max() >= w_max:
         print(f"warning: {np.sum(np.abs(flat) >= w_max)} weights saturate weight_t (|w| max {np.abs(flat).max():.3f})")
@@ -112,6 +116,9 @@ def main(argv=None):
 #define GRU_H {H}
 #define GRU_N_MAX {a.n_max}
 #define GRU_N_WEIGHTS {flat.size}
+// Causal conv front end (taps, channels); 0 = none. Only the reference implements it.
+#define GRU_CONV_TAPS {taps}
+#define GRU_CONV_CH {ch}
 // The host divides dF/F by this before sending it to the kernel.
 #define GRU_INPUT_SCALE {scale:.9g}f
 

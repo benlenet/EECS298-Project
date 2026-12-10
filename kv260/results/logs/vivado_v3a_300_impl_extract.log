@@ -1,0 +1,158 @@
+# Extract of the implementation log of the 300 MHz attempt (variant A, C = 4), stopped during routing on 2026-11-30 07:29.
+# Full log outside git: sagru-work/build/vivado_v3a_300/proj/sagru_kv260.runs/impl_1/sagru_wrapper.vdi
+7:# Start of session at: Mon Nov 30 05:16:06 2026
+30:Command: link_design -top sagru_wrapper -part xck26-sfvc784-2LV-c
+74:Command: opt_design -directive Explore
+89:Phase 1 Initialization
+100:Phase 1 Initialization | Checksum: 1e874066a
+104:Phase 2 Timer Update And Timing Data Collection
+121:Phase 2 Timer Update And Timing Data Collection | Checksum: 1e874066a
+125:Phase 3 Retarget
+132:Phase 3 Retarget | Checksum: 1422e13c6
+139:Phase 4 Constant propagation
+141:Phase 4 Constant propagation | Checksum: 156121b55
+148:Phase 5 Sweep
+153:Phase 5 Sweep | Checksum: 197b674b8
+160:Phase 6 BUFG optimization
+162:Phase 6 BUFG optimization | Checksum: 197b674b8
+168:Phase 7 Shift Register Optimization
+170:Phase 7 Shift Register Optimization | Checksum: 229d485d4
+177:Phase 8 Post Processing Netlist
+178:Phase 8 Post Processing Netlist | Checksum: 1969d5b97
+185:Phase 9 Finalization
+200:Phase 9 Finalization | Checksum: 188c6f56d
+227:opt_design: Time (s): cpu = 00:01:05 ; elapsed = 00:00:42 . Memory (MB): peak = 3530.496 ; gain = 427.285
+229:Command: report_drc -file sagru_wrapper_drc_opted.rpt -pb sagru_wrapper_drc_opted.pb -rpx sagru_wrapper_drc_opted.rpx
+242:Command: place_design -directive Explore
+255:Phase 1 Placer Initialization
+278:Phase 1 Placer Initialization | Checksum: 1de87aa5e
+282:Phase 2 Global Placement
+512:Phase 2 Global Placement | Checksum: 233509d41
+516:Phase 3 Detail Placement
+562:Phase 3 Detail Placement | Checksum: 2f7bd24ec
+566:Phase 4 Post Placement Optimization and Clean-Up
+578:Phase 1 Physical Synthesis Initialization
+580:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.493 | TNS=-139.093 |
+581:Phase 1 Physical Synthesis Initialization | Checksum: 655d7d08
+594:INFO: [Place 30-746] Post Placement Timing Summary WNS=-0.489. For the most accurate timing information please run report_timing.
+639:Phase 4 Post Placement Optimization and Clean-Up | Checksum: 13aee01bd
+648:place_design: Time (s): cpu = 00:14:49 ; elapsed = 00:09:56 . Memory (MB): peak = 4767.000 ; gain = 490.480
+671:Command: phys_opt_design -directive Explore
+684:Phase 1 Physical Synthesis Initialization
+687:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.480 | TNS=-126.521 |
+688:Phase 1 Physical Synthesis Initialization | Checksum: 148734994
+692:Phase 2 SLR Crossing Optimization
+693:Phase 2 SLR Crossing Optimization | Checksum: 148734994
+696:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.480 | TNS=-126.521 |
+698:Phase 3 Fanout Optimization
+740:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.480 | TNS=-109.747 |
+742:Phase 3 Fanout Optimization | Checksum: 235f87747
+746:Phase 4 Single Cell Placement Optimization
+994:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.476 | TNS=-101.163 |
+996:Phase 4 Single Cell Placement Optimization | Checksum: 22f7412b9
+1000:Phase 5 Multi Cell Placement Optimization
+1063:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.476 | TNS=-100.377 |
+1065:Phase 5 Multi Cell Placement Optimization | Checksum: 1935b3317
+1069:Phase 6 Rewire
+1077:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.476 | TNS=-98.898 |
+1079:Phase 6 Rewire | Checksum: 1ef28328e
+1083:Phase 7 Critical Cell Optimization
+1093:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.476 | TNS=-97.959 |
+1095:Phase 7 Critical Cell Optimization | Checksum: 15732da55
+1099:Phase 8 Fanout Optimization
+1121:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.476 | TNS=-96.002 |
+1123:Phase 8 Fanout Optimization | Checksum: 198ba9b06
+1127:Phase 9 Single Cell Placement Optimization
+1322:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.476 | TNS=-94.266 |
+1324:Phase 9 Single Cell Placement Optimization | Checksum: 19b7f4a0c
+1328:Phase 10 Multi Cell Placement Optimization
+1396:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.476 | TNS=-94.213 |
+1398:Phase 10 Multi Cell Placement Optimization | Checksum: 192cb55b0
+1402:Phase 11 Rewire
+1410:Phase 11 Rewire | Checksum: 191820f37
+1414:Phase 12 Critical Cell Optimization
+1420:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.476 | TNS=-94.066 |
+1422:Phase 12 Critical Cell Optimization | Checksum: 1d574f134
+1426:Phase 13 SLR Crossing Optimization
+1427:Phase 13 SLR Crossing Optimization | Checksum: 1d574f134
+1431:Phase 14 Fanout Optimization
+1444:Phase 14 Fanout Optimization | Checksum: 1b9b22bb3
+1448:Phase 15 Single Cell Placement Optimization
+1674:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.476 | TNS=-93.581 |
+1676:Phase 15 Single Cell Placement Optimization | Checksum: 17d683edd
+1680:Phase 16 Multi Cell Placement Optimization
+1750:Phase 16 Multi Cell Placement Optimization | Checksum: 1abd85ac7
+1754:Phase 17 Rewire
+1762:Phase 17 Rewire | Checksum: 17c4a3a55
+1766:Phase 18 Critical Cell Optimization
+1772:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.476 | TNS=-93.393 |
+1774:Phase 18 Critical Cell Optimization | Checksum: 1dfb120b6
+1778:Phase 19 DSP Register Optimization
+1880:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.476 | TNS=-50.712 |
+1882:Phase 19 DSP Register Optimization | Checksum: 29061ee2e
+1886:Phase 20 BRAM Register Optimization
+1895:Phase 20 BRAM Register Optimization | Checksum: 29061ee2e
+1899:Phase 21 URAM Register Optimization
+1904:Phase 21 URAM Register Optimization | Checksum: 29061ee2e
+1908:Phase 22 Shift Register Optimization
+1912:Phase 22 Shift Register Optimization | Checksum: 29061ee2e
+1916:Phase 23 DSP Register Optimization
+1929:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.476 | TNS=-50.712 |
+1931:Phase 23 DSP Register Optimization | Checksum: 15a582383
+1935:Phase 24 BRAM Register Optimization
+1944:Phase 24 BRAM Register Optimization | Checksum: 15a582383
+1948:Phase 25 URAM Register Optimization
+1953:Phase 25 URAM Register Optimization | Checksum: 15a582383
+1957:Phase 26 Shift Register Optimization
+1961:Phase 26 Shift Register Optimization | Checksum: 15a582383
+1965:Phase 27 Critical Pin Optimization
+1969:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.356 | TNS=-50.215 |
+1971:Phase 27 Critical Pin Optimization | Checksum: 15a582383
+1975:Phase 28 Very High Fanout Optimization
+2001:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.356 | TNS=-50.215 |
+2003:Phase 28 Very High Fanout Optimization | Checksum: 161edd047
+2007:Phase 29 Single Cell Placement Optimization
+2240:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.356 | TNS=-49.499 |
+2242:Phase 29 Single Cell Placement Optimization | Checksum: 136f5c664
+2246:Phase 30 Multi Cell Placement Optimization
+2320:Phase 30 Multi Cell Placement Optimization | Checksum: 103c03dfe
+2324:Phase 31 SLR Crossing Optimization
+2325:Phase 31 SLR Crossing Optimization | Checksum: 103c03dfe
+2329:Phase 32 Critical Path Optimization
+2330:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.356 | TNS=-49.499 |
+2335:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.355 | TNS=-49.436 |
+2340:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.349 | TNS=-49.396 |
+2349:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.349 | TNS=-49.396 |
+2351:Phase 32 Critical Path Optimization | Checksum: 1c01660d8
+2355:Phase 33 Critical Path Optimization
+2356:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.349 | TNS=-49.396 |
+2365:INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.349 | TNS=-49.396 |
+2367:Phase 33 Critical Path Optimization | Checksum: 1c01660d8
+2371:Phase 34 BRAM Enable Optimization
+2372:Phase 34 BRAM Enable Optimization | Checksum: 1c01660d8
+2378:INFO: [Physopt 32-603] Post Physical Optimization Timing Summary | WNS=-0.349 | TNS=-49.396 |
+2413:phys_opt_design: Time (s): cpu = 00:20:02 ; elapsed = 00:14:06 . Memory (MB): peak = 4790.969 ; gain = 23.969
+2429:Command: route_design -directive Explore -tns_cleanup
+2437:Starting Routing Task
+2441:Phase 1 Build RT Design
+2445:Phase 1 Build RT Design | Checksum: 2063321d6
+2449:Phase 2 Router Initialization
+2462: Number of Nodes with overlaps = 0
+2471:INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.322 | TNS=-34.571| WHS=-0.088 | THS=-101.653|
+2491:Phase 2 Router Initialization | Checksum: 30e900d97
+2495:Phase 3 Global Routing
+2496:Phase 3 Global Routing | Checksum: 30e900d97
+2500:Phase 4 Initial Routing
+2506:Phase 4 Initial Routing | Checksum: 194951395
+2601:INFO: [Route 35-448] Estimated Global/Short routing congestion is level 5 (32x32). Congestion levels of 5 and greater can reduce routability and impact timing closure.
+2603:INFO: [Route 35-581] Estimated Timing congestion is level 5 (32x32). Congestion levels of 5 and greater may impact timing closure.
+2605:Phase 5 Rip-up And Reroute
+2608: Number of Nodes with overlaps = 41809
+2609: Number of Nodes with overlaps = 16550
+2610: Number of Nodes with overlaps = 8281
+2611: Number of Nodes with overlaps = 5157
+2612: Number of Nodes with overlaps = 3448
+2613: Number of Nodes with overlaps = 2595
+2614: Number of Nodes with overlaps = 1992
+2615: Number of Nodes with overlaps = 1626
+2616: Number of Nodes with overlaps = 1258

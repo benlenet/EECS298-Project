@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fg" viewBox="0 0 960 536" width="960" height="536" role="img" aria-label="Inside the kernel: one multiplier array is shared by all neurons. Each neuron takes two clock cycles with eight state columns per cycle, against four cycles with four columns before."><style>
+.fg text{font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:12.5px;fill:#10151c}
+.fg .t2{fill:#4a5360}
+.fg .tm{fill:#76808d;font-size:11.5px}
+.fg .tb{font-weight:600}
+.fg .tn{font-variant-numeric:tabular-nums}
+.fg .mono{font-family:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;font-size:11.5px;fill:#4a5360}
+.fg .tw{fill:#ffffff;font-weight:600;font-size:12px}
+.fg .lbl{paint-order:stroke;stroke:#fdfdfe;stroke-width:5px;stroke-linejoin:round}
+.fg .box{fill:#eef2f6;stroke:#b4bec9;stroke-width:1}
+.fg .boxhl{fill:#e4eefb;stroke:#2a78d6;stroke-width:1.25}
+.fg .boxo{fill:#fdeee6;stroke:#eb6834;stroke-width:1.25}
+.fg .boxa{fill:#e2f5ee;stroke:#1baf7a;stroke-width:1.25}
+.fg .lane{fill:#f6f8fa;stroke:#e3e7ec;stroke-width:1}
+.fg .cell{fill:#2a78d6}
+.fg .cell0{fill:none;stroke:#b4bec9;stroke-width:1}
+.fg .cellb{fill:#9aa4b0}
+.fg .ln{fill:none;stroke:#4a5360;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.fg .lnthin{fill:none;stroke:#76808d;stroke-width:1}
+.fg .ah{fill:#4a5360}
+.fg .grid{stroke:#e3e7ec;stroke-width:1;fill:none}
+.fg .axis{stroke:#c2c9d2;stroke-width:1;fill:none}
+.fg .in{fill:none;stroke:#4a5360;stroke-width:1.5;stroke-linejoin:round}
+.fg .gt{fill:none;stroke:#9aa4b0;stroke-width:1.5;stroke-linejoin:round}
+.fg .gtw{fill:#9aa4b0;opacity:.22;stroke:none}
+.fg .spk{stroke:#10151c;stroke-width:1.5}
+.fg .l1{fill:none;stroke:#2a78d6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2{fill:none;stroke:#eb6834;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .w1{fill:#2a78d6;opacity:.12;stroke:none}
+.fg .f1{fill:#2a78d6}
+.fg .f2{fill:#eb6834}
+.fg .f3{fill:#1baf7a}
+.fg .fn{fill:#9aa4b0}
+.fg .ring{stroke:#fdfdfe;stroke-width:2}
+.fg .bud{stroke:#10151c;stroke-width:1.25;fill:none}
+.fg .dim{stroke:#10151c;stroke-width:1;fill:none}
+.fg .idle{fill:none;stroke:#c2c9d2;stroke-width:1}
+.fg .fab{fill:#f6f8fa;stroke:#b4bec9;stroke-width:1}
+.fg .s1t{fill:#2a78d6;opacity:.34}
+.fg .s2t{fill:#eb6834;opacity:.36}
+.fg .site0{fill:none;stroke:#c2c9d2;stroke-width:.6}
+.fg .chain{fill:none;stroke:#10151c;stroke-width:1}
+.fg .dash{fill:none;stroke:#4a5360;stroke-width:1;stroke-dasharray:4 3}
+.fg .zoom{fill:none;stroke:#10151c;stroke-width:1.25}
+.fg .zl{fill:none;stroke:#76808d;stroke-width:.8}
+.fg .l1t{fill:none;stroke:#2a78d6;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .l2t{fill:none;stroke:#eb6834;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fg .ah1{fill:#2a78d6}
+.fg .ah2{fill:#eb6834}
+.fg .big{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.fg .hd{font-size:14px;font-weight:600}
+.fg .fifo{fill:#fdfdfe;stroke:#1baf7a;stroke-width:1.25}
+</style><rect width="100%" height="100%" fill="#fdfdfe"/><defs><marker id="hw_kernel_datapath-ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto"><path d="M0,0.5 L9,4 L0,7.5 Z" class="ah"/></marker></defs><path d="M649.0,48.0 L649.0,22.0 L114.0,22.0 L114.0,48.0" class="ln" marker-end="url(#hw_kernel_datapath-ah)"/>
+<text x="380.0" y="15.0" class="t2" text-anchor="middle">new state written back; the same neuron reads it again one frame (33.3 ms) later</text>
+<rect x="24.0" y="48.0" width="180.0" height="64.0" rx="6" class="box"/>
+<text x="114.0" y="67.5" class="tb" text-anchor="middle">state memory</text>
+<text x="114.0" y="83.5" class="t2" text-anchor="middle">57,344 × 192 bit</text>
+<text x="114.0" y="99.5" class="t2" text-anchor="middle">42 URAM blocks</text>
+<rect x="264.0" y="48.0" width="230.0" height="128.0" rx="6" class="boxhl"/>
+<text x="379.0" y="89.0" class="tb" text-anchor="middle">multiplier array</text>
+<text x="379.0" y="107.0" class="t2" text-anchor="middle">48 gate rows × 8 state columns</text>
+<text x="379.0" y="125.0" class="t2" text-anchor="middle">= 384 multiplies per clock cycle,</text>
+<text x="379.0" y="143.0" class="t2" text-anchor="middle">2 cycles per neuron</text>
+<rect x="554.0" y="48.0" width="190.0" height="128.0" rx="6" class="box"/>
+<text x="649.0" y="89.0" class="tb" text-anchor="middle">gate update</text>
+<text x="649.0" y="107.0" class="t2" text-anchor="middle">σ and tanh from tables,</text>
+<text x="649.0" y="125.0" class="t2" text-anchor="middle">blend old and new state,</text>
+<text x="649.0" y="143.0" class="t2" text-anchor="middle">readout</text>
+<rect x="800.0" y="84.0" width="144.0" height="56.0" rx="6" class="boxa"/>
+<text x="872.0" y="107.5" class="tb" text-anchor="middle">y[n], 16 bit</text>
+<text x="872.0" y="123.5" class="t2" text-anchor="middle">to the burst writer</text>
+<rect x="24.0" y="208.0" width="180.0" height="52.0" rx="6" class="box"/>
+<text x="114.0" y="229.5" class="tb" text-anchor="middle">bank map</text>
+<text x="114.0" y="245.5" class="t2" text-anchor="middle">3 bit per neuron</text>
+<rect x="264.0" y="208.0" width="230.0" height="52.0" rx="6" class="box"/>
+<text x="379.0" y="229.5" class="tb" text-anchor="middle">8 weight banks</text>
+<text x="379.0" y="245.5" class="t2" text-anchor="middle">small LUT memories</text>
+<rect x="24.0" y="300.0" width="180.0" height="52.0" rx="6" class="boxo"/>
+<text x="114.0" y="321.5" class="tb" text-anchor="middle">x[n], 16 bit</text>
+<text x="114.0" y="337.5" class="t2" text-anchor="middle">from the burst reader</text>
+<path d="M204.0,80.0 L264.0,80.0" class="ln" marker-end="url(#hw_kernel_datapath-ah)"/>
+<text x="234.0" y="72.0" class="tb lbl" text-anchor="middle">h</text>
+<path d="M494.0,112.0 L554.0,112.0" class="ln" marker-end="url(#hw_kernel_datapath-ah)"/>
+<text x="524.0" y="104.0" class="tm lbl" text-anchor="middle">48 sums</text>
+<path d="M744.0,112.0 L800.0,112.0" class="ln" marker-end="url(#hw_kernel_datapath-ah)"/>
+<path d="M204.0,234.0 L264.0,234.0" class="ln" marker-end="url(#hw_kernel_datapath-ah)"/>
+<text x="234.0" y="226.0" class="tm lbl" text-anchor="middle">bank</text>
+<path d="M379.0,208.0 L379.0,176.0" class="ln" marker-end="url(#hw_kernel_datapath-ah)"/>
+<text x="389.0" y="196.0" class="tm lbl">weights</text>
+<path d="M494.0,234.0 L600.0,234.0 L600.0,176.0" class="ln" marker-end="url(#hw_kernel_datapath-ah)"/>
+<text x="504.0" y="252.0" class="tm lbl">biases, input and readout weights</text>
+<path d="M204.0,326.0 L716.0,326.0 L716.0,176.0" class="ln" marker-end="url(#hw_kernel_datapath-ah)"/>
+<text x="452.0" y="318.0" class="tm lbl" text-anchor="middle">the neuron&#x27;s new sample</text>
+<line x1="24.0" y1="376.0" x2="936.0" y2="376.0" class="grid"/>
+<text x="24.0" y="400.0" class="tb">What changed in the 8-column kernel: the same pipeline, half the clock cycles per neuron</text>
+<line x1="200.0" y1="432.0" x2="200.0" y2="438.0" class="axis"/>
+<line x1="236.0" y1="432.0" x2="236.0" y2="438.0" class="axis"/>
+<line x1="272.0" y1="432.0" x2="272.0" y2="438.0" class="axis"/>
+<line x1="308.0" y1="432.0" x2="308.0" y2="438.0" class="axis"/>
+<line x1="344.0" y1="432.0" x2="344.0" y2="438.0" class="axis"/>
+<line x1="380.0" y1="432.0" x2="380.0" y2="438.0" class="axis"/>
+<line x1="416.0" y1="432.0" x2="416.0" y2="438.0" class="axis"/>
+<line x1="452.0" y1="432.0" x2="452.0" y2="438.0" class="axis"/>
+<line x1="488.0" y1="432.0" x2="488.0" y2="438.0" class="axis"/>
+<line x1="524.0" y1="432.0" x2="524.0" y2="438.0" class="axis"/>
+<line x1="560.0" y1="432.0" x2="560.0" y2="438.0" class="axis"/>
+<line x1="596.0" y1="432.0" x2="596.0" y2="438.0" class="axis"/>
+<line x1="632.0" y1="432.0" x2="632.0" y2="438.0" class="axis"/>
+<line x1="668.0" y1="432.0" x2="668.0" y2="438.0" class="axis"/>
+<line x1="704.0" y1="432.0" x2="704.0" y2="438.0" class="axis"/>
+<line x1="740.0" y1="432.0" x2="740.0" y2="438.0" class="axis"/>
+<line x1="776.0" y1="432.0" x2="776.0" y2="438.0" class="axis"/>
+<text x="200.0" y="427.0" class="tm tn" text-anchor="middle">0</text>
+<text x="776.0" y="427.0" class="tm tn" text-anchor="end">16 clock cycles = 64 ns</text>
+<text x="24.0" y="463.0" class="tb">4 columns per cycle</text>
+<rect x="201.0" y="446.0" width="142.0" height="24.0" rx="4" class="box" data-tip="neuron 0: 4 cycles = 16 ns"/>
+<text x="272.0" y="462.5" class="t2" text-anchor="middle">neuron 0</text>
+<rect x="345.0" y="446.0" width="142.0" height="24.0" rx="4" class="box" data-tip="neuron 1: 4 cycles = 16 ns"/>
+<text x="416.0" y="462.5" class="t2" text-anchor="middle">neuron 1</text>
+<rect x="489.0" y="446.0" width="142.0" height="24.0" rx="4" class="box" data-tip="neuron 2: 4 cycles = 16 ns"/>
+<text x="560.0" y="462.5" class="t2" text-anchor="middle">neuron 2</text>
+<rect x="633.0" y="446.0" width="142.0" height="24.0" rx="4" class="box" data-tip="neuron 3: 4 cycles = 16 ns"/>
+<text x="704.0" y="462.5" class="t2" text-anchor="middle">neuron 3</text>
+<text x="790.0" y="463.0" class="tb tn">919 µs per frame</text>
+<text x="24.0" y="501.0" class="tb">8 columns per cycle</text>
+<rect x="201.0" y="484.0" width="70.0" height="24.0" rx="4" class="f1" data-tip="neuron 0: 2 cycles = 8 ns"/>
+<text x="236.0" y="500.5" class="tw" text-anchor="middle">n0</text>
+<rect x="273.0" y="484.0" width="70.0" height="24.0" rx="4" class="f1" data-tip="neuron 1: 2 cycles = 8 ns"/>
+<text x="308.0" y="500.5" class="tw" text-anchor="middle">n1</text>
+<rect x="345.0" y="484.0" width="70.0" height="24.0" rx="4" class="f1" data-tip="neuron 2: 2 cycles = 8 ns"/>
+<text x="380.0" y="500.5" class="tw" text-anchor="middle">n2</text>
+<rect x="417.0" y="484.0" width="70.0" height="24.0" rx="4" class="f1" data-tip="neuron 3: 2 cycles = 8 ns"/>
+<text x="452.0" y="500.5" class="tw" text-anchor="middle">n3</text>
+<rect x="489.0" y="484.0" width="70.0" height="24.0" rx="4" class="f1" data-tip="neuron 4: 2 cycles = 8 ns"/>
+<text x="524.0" y="500.5" class="tw" text-anchor="middle">n4</text>
+<rect x="561.0" y="484.0" width="70.0" height="24.0" rx="4" class="f1" data-tip="neuron 5: 2 cycles = 8 ns"/>
+<text x="596.0" y="500.5" class="tw" text-anchor="middle">n5</text>
+<rect x="633.0" y="484.0" width="70.0" height="24.0" rx="4" class="f1" data-tip="neuron 6: 2 cycles = 8 ns"/>
+<text x="668.0" y="500.5" class="tw" text-anchor="middle">n6</text>
+<rect x="705.0" y="484.0" width="70.0" height="24.0" rx="4" class="f1" data-tip="neuron 7: 2 cycles = 8 ns"/>
+<text x="740.0" y="500.5" class="tw" text-anchor="middle">n7</text>
+<text x="790.0" y="501.0" class="tb tn">460 µs per frame</text>
+<text x="200.0" y="528.0" class="tm">The pipeline is 44 stages deep and takes a new chunk every 4 ns, so about 22 neurons are in flight at once.</text></svg>

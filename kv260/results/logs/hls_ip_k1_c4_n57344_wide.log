@@ -1,0 +1,104 @@
+Vitis 2026.2 (new CLI), work dir C:\Users\areeb\sagru-work\build\ip_k1_c4_n57344_wide
+csim: rc=0 63s log=C:\Users\areeb\sagru-work\build\ip_k1_c4_n57344_wide\csim.log
+synth: rc=0 131s log=C:\Users\areeb\sagru-work\build\ip_k1_c4_n57344_wide\synth.log
+package: rc=0 20s log=C:\Users\areeb\sagru-work\build\ip_k1_c4_n57344_wide\package.log
+
+{'date': '2026-11-28T18:13:46', 'name': 'ip_k1_c4_n57344_wide', 'kernel': 'top', 'tag': 'h16d8relu_w12h12', 'defines': 'SG_C=4 SG_NMAX=57344', 'clock_target_ns': 4.0, 'steps': 'csim synth package', 'rc_csim': '0', 'rc_synth': '0', 'rc_cosim': '', 'rc_impl': '', 'csim': 'PASS', 'csim_mismatches': 0, 'est_clock_ns': '2.920', 'target_ns': '4.00', 'loop_nc_ii': '1', 'loop_nc_depth': '34', 'BRAM_18K': '60', 'DSP': '288', 'FF': '48005', 'LUT': '62843', 'URAM': '42'}
+
+
+
+=== csynth.rpt: performance and resource estimates, M_AXI burst information
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+----------+-------+-----------+-----------------------------------------------------------------------------------------+
+| HW Interface | Direction | Length   | Width | Loop      | Loop Location                                                                           |
++--------------+-----------+----------+-------+-----------+-----------------------------------------------------------------------------------------+
+| m_axi_gmem0  | read      | variable | 128   | READ_X    | sagru_top.cpp:43:3                                                                    |
+| m_axi_gmem1  | write     | variable | 128   | WRITE_Y   | sagru_top.cpp:51:3                                                                    |
+| m_axi_gmem2  | read      | 48       | 64    | LOAD_WI   | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:81:3  |
+| m_axi_gmem2  | read      | 768      | 64    | LOAD_WH_R | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:86:3  |
+| m_axi_gmem2  | read      | 48       | 64    | LOAD_B    | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:94:3  |
+| m_axi_gmem2  | read      | 16       | 64    | LOAD_BHN  | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:99:3  |
+| m_axi_gmem2  | read      | 16       | 64    | LOAD_WO   | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:104:3 |
++--------------+-----------+----------+-------+-----------+-----------------------------------------------------------------------------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+------------------------------------------------------------------------------------------+-----------+--------------+----------+-----------+-----------------------------------------------------------------------------------------+------------+--------------------------------------------------------------------------------------------------------+
+| HW Interface | Variable | Access Location                                                                          | Direction | Burst Status | Length   | Loop      | Loop Location                                                                           | Resolution | Problem                                                                                                |
++--------------+----------+------------------------------------------------------------------------------------------+-----------+--------------+----------+-----------+-----------------------------------------------------------------------------------------+------------+--------------------------------------------------------------------------------------------------------+
+| m_axi_gmem0  | x        | sagru_top.cpp:45:8                                                                     | read      | Widen Fail   |          | READ_X    | sagru_top.cpp:43:3                                                                    | 214-353    | Could not widen since type i128 size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem0  | x        | sagru_top.cpp:45:8                                                                     | read      | Inferred     | variable | READ_X    | sagru_top.cpp:43:3                                                                    |            |                                                                                                        |
+| m_axi_gmem1  | y        | sagru_top.cpp:53:10                                                                    | write     | Widen Fail   |          | WRITE_Y   | sagru_top.cpp:51:3                                                                    | 214-353    | Could not widen since type i128 size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem1  | y        | sagru_top.cpp:53:10                                                                    | write     | Inferred     | variable | WRITE_Y   | sagru_top.cpp:51:3                                                                    |            |                                                                                                        |
+| m_axi_gmem2  | payload  | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:83:18  | read      | Widen Fail   |          | LOAD_WI   | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:81:3  | 214-353    | Could not widen since type i64 size is greater than or equal to the max_widen_bitwidth threshold of 0  |
+| m_axi_gmem2  | payload  | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:83:18  | read      | Inferred     | 48       | LOAD_WI   | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:81:3  |            |                                                                                                        |
+| m_axi_gmem2  | payload  | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:90:29  | read      | Widen Fail   |          | LOAD_WH_C | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:88:5  | 214-353    | Could not widen since type i64 size is greater than or equal to the max_widen_bitwidth threshold of 0  |
+| m_axi_gmem2  | payload  | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:90:29  | read      | Inferred     | 768      | LOAD_WH_R | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:86:3  |            |                                                                                                        |
+| m_axi_gmem2  | payload  | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:96:17  | read      | Widen Fail   |          | LOAD_B    | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:94:3  | 214-353    | Could not widen since type i64 size is greater than or equal to the max_widen_bitwidth threshold of 0  |
+| m_axi_gmem2  | payload  | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:96:17  | read      | Inferred     | 48       | LOAD_B    | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:94:3  |            |                                                                                                        |
+| m_axi_gmem2  | payload  | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:101:19 | read      | Widen Fail   |          | LOAD_BHN  | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:99:3  | 214-353    | Could not widen since type i64 size is greater than or equal to the max_widen_bitwidth threshold of 0  |
+| m_axi_gmem2  | payload  | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:101:19 | read      | Inferred     | 16       | LOAD_BHN  | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:99:3  |            |                                                                                                        |
+| m_axi_gmem2  | payload  | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:106:18 | read      | Widen Fail   |          | LOAD_WO   | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:104:3 | 214-353    | Could not widen since type i64 size is greater than or equal to the max_widen_bitwidth threshold of 0  |
+| m_axi_gmem2  | payload  | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:106:18 | read      | Inferred     | 16       | LOAD_WO   | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:104:3 |            |                                                                                                        |
+| m_axi_gmem2  | nmap     | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:199:11 | read      | Fail         |          |           |                                                                                         |            | Inferred burst reverted due to burst accesses data width is different from m_axi port width            |
+| m_axi_gmem2  | nmap     | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:199:11 | read      | Widen Fail   |          | RESET     | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:197:5 | 214-353    | Could not widen since type i8 size is greater than or equal to the max_widen_bitwidth threshold of 0   |
+| m_axi_gmem2  | nmap     | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:199:11 | read      | Inferred     | variable | RESET     | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:197:5 |            |                                                                                                        |
+| m_axi_gmem2  | nmap     | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:205:21 | read      | Fail         |          |           |                                                                                         |            | Inferred burst reverted due to burst accesses data width is different from m_axi port width            |
+| m_axi_gmem2  | nmap     | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:205:21 | read      | Widen Fail   |          | BANKMAP   | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:203:5 | 214-353    | Could not widen since type i8 size is greater than or equal to the max_widen_bitwidth threshold of 0   |
+| m_axi_gmem2  | nmap     | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:205:21 | read      | Inferred     | variable | BANKMAP   | C:/Users/areeb/sagru-work/build/ip_k1_c4_n57344_wide_stage/src\sagru_kernel.h:203:5 |            |                                                                                                        |
++--------------+----------+------------------------------------------------------------------------------------------+-----------+--------------+----------+-----------+-----------------------------------------------------------------------------------------+------------+--------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.amd.com/access/sources/dita/topic?Doc_Version=2026.2%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+=== csynth.rpt: synthesis summary (latency, II, resources per module)
+
+
+================================================================
+== Synthesis Summary Report of 'sagru_top'
+================================================================
++ General Information: 
+    * Date:           Sat Nov 28 18:16:32 2026
+    * Version:        2026.2 (Build 6713330 on Nov  6 2026)
+    * Project:        comp
+    * Solution:       hls (Vivado IP Flow Target)
+    * Product family: zynquplus
+    * Target device:  xck26-sfvc784-2LV-c
+    
+
+* Performance & Resource Estimates: 
++---------------------------------------------------------------------------+------+---------------+----------+-----------+-----------+----------+-----------+-----------+------+----------+-----------+-------------+-------------+----------+
+|                                  Modules                                  | Issue|               | Iteration|           |    Trip   |          |        Latency        |      |          |           |             |             |          |
+|                                  & Loops                                  | Type | Violation Type|  Latency |  Interval |   Count   | Pipelined|  (cycles) |    (ns)   | Slack|   BRAM   |    DSP    |      FF     |     LUT     |   URAM   |
++---------------------------------------------------------------------------+------+---------------+----------+-----------+-----------+----------+-----------+-----------+------+----------+-----------+-------------+-------------+----------+
+|+ sagru_top                                                              |     -|              -|         -|          -|          -|        no|          -|          -|  0.00|  60 (20%)|  288 (23%)|  48005 (20%)|  62851 (53%)|  42 (65%)|
+| + sagru_top_Pipeline_BANKMAP                                            |     -|              -|         -|          -|          -|       yes|          -|          -|  0.00|         -|          -|    334 (~0%)|    438 (~0%)|         -|
+|  o BANKMAP                                                                |     -|              -|        11|          1|          -|       yes|          -|          -|  2.92|         -|          -|            -|            -|         -|
+| + sagru_top_Pipeline_RESET                                              |     -|              -|         -|          -|          -|       yes|          -|          -|  0.00|         -|          -|    340 (~0%)|    451 (~0%)|         -|
+|  o RESET                                                                  |     -|              -|        11|          1|          -|       yes|          -|          -|  2.92|         -|          -|            -|            -|         -|
+| + sagru_top_Pipeline_LOAD_WI                                            |     -|              -|         -|         52|          -|       yes|         51|    204.000|  0.00|         -|          -|    121 (~0%)|     77 (~0%)|         -|
+|  o LOAD_WI                                                                |     -|              -|         3|          1|         48|       yes|         49|    196.000|  2.92|         -|          -|            -|            -|         -|
+| + sagru_top_Pipeline_LOAD_WH_R_LOAD_WH_C                                |     -|              -|         -|        772|          -|       yes|        771|  3.084e+03|  0.00|         -|          -|     51 (~0%)|    161 (~0%)|         -|
+|  o LOAD_WH_R_LOAD_WH_C                                                    |     -|              -|         3|          1|        768|       yes|        769|  3.076e+03|  2.92|         -|          -|            -|            -|         -|
+| + sagru_top_Pipeline_LOAD_B                                             |     -|              -|         -|         52|          -|       yes|         51|    204.000|  0.00|         -|          -|    149 (~0%)|     77 (~0%)|         -|
+|  o LOAD_B                                                                 |     -|              -|         3|          1|         48|       yes|         49|    196.000|  2.92|         -|          -|            -|            -|         -|
+| + sagru_top_Pipeline_LOAD_BHN                                           |     -|              -|         -|         20|          -|       yes|         19|     76.000|  0.00|         -|          -|     85 (~0%)|     74 (~0%)|         -|
+|  o LOAD_BHN                                                               |     -|              -|         3|          1|         16|       yes|         17|     68.000|  2.92|         -|          -|            -|            -|         -|
+| + sagru_top_Pipeline_LOAD_WO                                            |     -|              -|         -|         20|          -|       yes|         19|     76.000|  0.00|         -|          -|     57 (~0%)|     74 (~0%)|         -|
+|  o LOAD_WO                                                                |     -|              -|         3|          1|         16|       yes|         17|     68.000|  2.92|         -|          -|            -|            -|         -|
+| + sg_frame*                                                               |     -|              -|         -|          -|          -|  dataflow|          -|          -|  0.00|  40 (13%)|  288 (23%)|  37546 (16%)|  43846 (37%)|         -|
+|  + sg_read_x                                                              |     -|              -|         -|  268435469|          -|        no|  268435468|  1.074e+09|  0.00|         -|          -|    294 (~0%)|    561 (~0%)|         -|
+|   + sg_read_x_Pipeline_READ_X                                             |     -|              -|         -|  268435459|          -|       yes|  268435458|  1.074e+09|  0.00|         -|          -|    161 (~0%)|    130 (~0%)|         -|
+|    o READ_X                                                               |     -|              -|         3|          1|  268435455|       yes|  268435456|  1.074e+09|  2.92|         -|          -|            -|            -|         -|
+|  + run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_s                  |     -|              -|         -|          -|          -|        no|          -|          -|  0.09|  40 (13%)|  288 (23%)|  36650 (15%)|  42584 (36%)|         -|
+|   + run_frame_stream_ap_uint_128_0_stream_ap_uint_128_0_Pipeline_LOOP_NC  |     -|              -|         -|          -|          -|       yes|          -|          -|  0.09|  40 (13%)|  288 (23%)|  36378 (15%)|  42441 (36%)|         -|
+|    o LOOP_NC                                                              |     -|              -|        34|          1|          -|       yes|          -|          -|  2.92|         -|          -|            -|            -|         -|
+|  + sg_write_y                                                             |     -|              -|         -|  268435467|          -|        no|  268435466|  1.074e+09|  0.00|         -|          -|    292 (~0%)|    577 (~0%)|         -|
+|   + sg_write_y_Pipeline_WRITE_Y                                           |     -|              -|         -|  268435459|          -|       yes|  268435458|  1.074e+09|  0.00|         -|          -|    161 (~0%)|    134 (~0%)|         -|
+|    o WRITE_Y                                                              |     -|              -|         3|          1|  268435455|       yes|  268435456|  1.074e+09|  2.92|         -|          -|            -|            -|         -|
++---------------------------------------------------------------------------+------+---------------+----------+-----------+-----------+----------+-----------+-----------+------+----------+-----------+-------------+-------------+----------+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
