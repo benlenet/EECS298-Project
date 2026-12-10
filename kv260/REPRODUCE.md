@@ -45,6 +45,9 @@ Re-running step 3 uses the EXC test split again. That only reproduces the number
 - **[fixed-sim]** `python ref/final_test.py` -> `results/final_test.json`.
   - It evaluates the deployed model, bank 0, in float and through the bit-exact integer model on the test split: native noise and ν = 2, 4, 6, 8 with five noise seeds each (`ml/eval.py`, `ml/metrics.py`).
   - It asserts that the integer model's parameters equal the kernel's bank-0 payload in `ref/golden/`.
+  - **Rerun on Dec 9, 2026** (desktop, CPU only, CASCADE `5c5ccef`, `SAGRU_CKPT` = this folder's `ckpt/`): `results/final_test_rerun_cpu.json`. The deployed model, float and fixed point, matches `results/final_test.json` exactly in every field, so r = 0.827 is reproduced.
+  - **The added noise depends on the device.** `ml/metrics.py` draws it with `torch.Generator(device=...)`, and CUDA and CPU generators give different numbers for the same seed. The deployed model always runs on the CPU. The finalists and the CNN run on CUDA when it is present, as in the recorded file. On a CPU-only machine their native-noise results agree within 0.00001, but their ν = 2–8 results move by up to 0.016 (the CNN at ν = 8: 0.615 recorded on CUDA, 0.599 on the CPU noise the deployed model also sees). Compare models at ν > 0 only on the same device.
+  - `ref/final_test.py` now names the CNN reference (`CNN_REF = 903f0f0b8a35.pt`). It used to take the newest CNN checkpoint by file time, which a git checkout changes.
 - **[board]** `python ref/board_test.py export`, then `run-board` (needs `KRIA_PW` and a loaded bitstream), then `score` -> `results/board_test.json`.
   - `export` records every evaluation batch as int16.
   - `run-board` streams the batches through the FPGA with `sagru_host stream`.
