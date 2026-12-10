@@ -34,3 +34,10 @@ hw/*/
 
 # Copyrighted papers: cite by DOI, keep PDFs local
 paper/*.pdf
+
+# ACM template files Overleaf adds next to the proposal; only the files sigconf.tex uses are tracked
+paper/proposal/*
+!paper/proposal/sigconf.tex
+!paper/proposal/acmart.cls
+!paper/proposal/ACM-Reference-Format.bst
+!paper/proposal/sample-base.bib

@@ -1,0 +1,12 @@
+# New text files are stored with LF. Files already committed with CRLF stay as they are
+# until a separate `git add --renormalize .` commit.
+* text=auto
+
+*.bit.bin binary
+*.bit binary
+*.dtbo binary
+*.pt binary
+*.gz binary
+*.png binary
+*.pdf binary
+*.xlsx binary
