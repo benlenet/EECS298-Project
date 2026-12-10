@@ -7,7 +7,7 @@ Built by `build_figures.py` (`python report/figures/build_figures.py`). Each fig
 | A1 | `algo_example_trace.svg` | The model turns a fluorescence trace into a spike rate, 267 ms behind real time | [fixed-sim] | report/figures/example_trace.json (from extract_example.py) |
 | A2 | `algo_delay_zoom.svg` | Why the output is late: the model waits to see the fluorescence rise | [fixed-sim], [float-sim] | report/figures/example_trace.json; design report section 2 |
 | A3 | `algo_gru_step.svg` | One step of the model: three gates decide what to keep of a 16-value memory | [analytic] | ref/fixed_gru.py; design report sections 2, 4 and 6 |
-| A4 | `algo_accuracy_noise.svg` | Accuracy falls with noise, and the small causal model stays close to the large reference | [board], [float-sim] | results/board_test.json, results/final_test.json |
+| A4 | `algo_accuracy_noise.svg` | Accuracy falls with noise, and the small causal model stays close to the large reference | [board], [float-sim] | results/board_test.json, results/final_test_rerun_cpu.json |
 | A5 | `algo_bank_gain.svg` | A weight bank trained for an indicator or a cell type helps where the generalist is miscalibrated | [float-sim] | design report section 8 (results/n1_*.csv) |
 | A6 | `algo_banks_ensemble.svg` | Two ways the same hardware changes behaviour without a new bitstream | [fixed-sim], [board] | design report sections 6, 8, 12.5 and 12.7 |
 | B1 | `hw_system.svg` | The data path: two memory copies on the host around one kernel call | [board] | sw/board/sagru_host2.cpp; results/overnight/o1_host.csv, o2_board_c8.csv |

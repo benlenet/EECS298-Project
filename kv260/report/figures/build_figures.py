@@ -214,7 +214,7 @@ FS, DLY = EX["fs"], EX["delay_frames"]
 LEVELS = ["native", "2", "4", "6", "8"]
 R_GRU = [0.8267, 0.7689, 0.6818, 0.6308, 0.5686]
 IQR_GRU = [(0.799, 0.869), (0.693, 0.838), (0.546, 0.779), (0.481, 0.722), (0.399, 0.657)]
-R_CNN = [0.8177, 0.7752, 0.7120, 0.6495, 0.6145]
+R_CNN = [0.8177, 0.7802, 0.7077, 0.6570, 0.5989]   # same CPU-drawn noise as the GRU (results/final_test_rerun_cpu.json)
 
 # held-out median r at native noise, bank / generalist (design report section 8)
 BANKS = [("GCaMP8", 117, 0.782, 0.912, "+0.135"), ("Interneurons", 74, 0.695, 0.717, "+0.021"),
@@ -441,14 +441,14 @@ def fig_noise():
               % ("native noise" if i == 0 else "ν = " + LEVELS[i], R_GRU[i], IQR_GRU[i][0], IQR_GRU[i][1]))
         f.text(xs[i], bot + 20, LEVELS[i], "tm tn", "middle")
     f.text(xs[0] - 10, sy(R_GRU[0]) - 10, "0.83", "tb tn lbl", "end")
-    f.text(xs[4] + 10, sy(R_CNN[4]) - 2, "0.61", "t2 tn")
+    f.text(xs[4] + 10, sy(R_CNN[4]) - 2, "0.60", "t2 tn")
     f.text(xs[4] + 10, sy(R_GRU[4]) + 12, "0.57", "tb tn")
     f.text((X0 + X1) / 2, bot + 42, "added noise level ν (native: as recorded)", "tm", "middle")
     f.text(X0, top - 12, "median r over 28 cell groups; band: middle half of the groups", "tm")
     done(f, "Accuracy falls with noise, and the small causal model stays close to the large reference",
          "Test split, run once after every choice was fixed. The deployed model's numbers were streamed through the FPGA "
          "(22.4 million outputs, all identical to the fixed-point model). The CNN sees four times further ahead and keeps "
-         "0.05 more at the highest noise.", ["board", "float-sim"], "results/board_test.json, results/final_test.json")
+         "0.03 more at the highest noise (same noise draws for both).", ["board", "float-sim"], "results/board_test.json, results/final_test_rerun_cpu.json")
 
 
 # A5  specialist banks
