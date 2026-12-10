@@ -1,4 +1,4 @@
-# Systolic Array GRU (SA-GRU) on the Kria KV260
+# SA-GRU on the Kria KV260
 
 An HLS kernel that runs a small GRU spike-inference model for every imaged neuron, every frame, on the AMD Kria KV260. The model has 16 hidden units, a ReLU readout and a 267 ms output delay. The neurons stream through a pipeline that accepts a new neuron every 2 cycles. The kernel on the board computes 8 columns of the recurrent product per cycle and sums them with an adder tree. The two-lane variant (`sagru_lanes.cpp`) instead arranges the multiplies as systolic chains of DSP multiply-add blocks and takes one neuron per cycle; it met timing but has not run on the board yet (see below). This folder holds the hardware side of the work: kernel, block design, board software, the bit-exact fixed-point reference with its golden vectors, the reports and the measurements. It is separate from the kernel in the repository's top-level `hls/`.
 
@@ -18,13 +18,13 @@ Every number in the reports carries an evidence label:
 
 | | Value | Evidence |
 |---|---|---|
-| Neurons in real time at 30 Hz | **57,344.** A frame takes **0.61 ms** p99 end to end, under 2% of the 33.3 ms budget; the kernel alone takes 0.46 ms. The first board version took 2.32 ms. | [board], 250 MHz, kernel v3 with 8 columns per cycle |
+| Neurons in real time at 30 Hz | **57,344.** A frame takes **0.61 ms** p99 end to end, under 2% of the 33.3 ms budget; the kernel alone takes 0.46 ms. Kernel v2 (C = 4, the first with burst memory access) took 2.32 ms. | [board], 250 MHz, kernel v3 with 8 columns per cycle |
 | Accuracy | Median r **0.827** at native noise on the test split. Every board output is identical to the fixed-point model's (22.4 million outputs). | [board] |
 | What limits N | Hidden-state memory: 42 of the 64 URAM blocks. | [post-impl] |
 | Power | **3.29 W** for the whole SOM with the PL clock at 250 MHz only while a frame runs, at the same 0.62 ms latency. At a fixed 250 MHz it is 3.78 W. | [board] |
 | Against the laptop GPU, streaming | With inputs arriving in chunks over the frame, the FPGA answers **12.1 µs** after the last chunk at 57,344 neurons; the tuned GPU needs 44.7 µs. | [board], [desktop] |
 | Against the laptop GPU, whole frames | At full capacity the GPU wins: 72 µs back to back against 488 µs for the FPGA. | [board], [desktop] |
-| Against the A53 | 54× faster than all four cores at N = 10,000, about 35× less energy per neuron-step. Measured on the first board version. | [board] |
+| Against the A53 | 54× faster than all four cores at N = 10,000, about 35× less energy per neuron-step. Measured on kernel v2 (C = 4). | [board] |
 | Algorithm tests (physics run) | Parallel delays, physics-informed training and Bayesian inputs: none passed its pre-registered gate, so the deployed model is unchanged. | [float-sim] |
 | Shorter output delay | At 167 ms (d = 5) no model of any size reaches 90% of the maximum at the highest noise; at 200 ms (d = 6) a 48-unit GRU reaches it in fixed point, at the line rather than clearly over it. | [float-sim], [fixed-sim] |
 
@@ -80,7 +80,7 @@ All three pass C-sim [fixed-sim]. The first build of the configuration accelerat
 
 ```
 python hls/scripts/board_csim.py --local --kernel top --tag h16d8relu_w12h12_v3 --defines SG_C=8 SG_NMAX=64 SG_V3_OFFSET SG_V3_WIDEMAP   # the configuration on the board
-python hls/scripts/board_csim.py --local --kernel top --defines SG_C=4 SG_NMAX=64                                                    # first board version, deployed bank set
+python hls/scripts/board_csim.py --local --kernel top --defines SG_C=4 SG_NMAX=64                                                    # kernel v2 (C = 4), deployed bank set
 python hls/scripts/board_csim.py --local --kernel top --tag h16d8relu_w12h12_n1 --defines SG_C=4 SG_NMAX=64                          # 4 indicator and cell-type banks
 python hls/scripts/board_mutants.py --local --config a                                                                              # planted bugs, kernel v3
 python ref/test_fixed_gru.py; python ref/test_fxp.py                                                                                # integer reference

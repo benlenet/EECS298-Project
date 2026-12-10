@@ -92,7 +92,7 @@ sudo taskset -c 3 chrt -f 50 ./sagru_host2 prof 0xA0000000 golden h16d8relu_w12h
 - **Checking:** every output of the first pass over the traces is checked against the golden outputs (`mismatches` must be 0).
 - **The other rows** of `o2_board_c8.csv` and `o1_host.csv` use the same program with the options named in their labels (`sagru_host2.cpp`, usage comment).
 
-**2.32 ms, first board version** (burst C = 4 bitstream loaded): `KRIA_PW=... python sw/board/run_board_bench.py --label 250mhz_burst --rt` -> `results/board_bench_250mhz_burst.csv`.
+**2.32 ms, kernel v2** (burst C = 4 bitstream loaded): `KRIA_PW=... python sw/board/run_board_bench.py --label 250mhz_burst --rt` -> `results/board_bench_250mhz_burst.csv`.
 
 ## 6. Retraining the deployed model
 

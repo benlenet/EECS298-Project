@@ -29,7 +29,7 @@
 ## Host programs and golden vectors
 
 - `~/sagru/host/` holds the host programs and a `golden/` folder with the golden vectors of every tag used, copied flat from `ref/golden/txt_<tag>/` (`<tag>_x.txt`, `<tag>_y.txt`, `<tag>_bank.txt`, ...).
-- `sagru_host` (first board version, verify / bench / stream): `g++ -O2 -std=c++17 -o sagru_host sagru_host.cpp -lpthread` (`deploy.py` builds it).
+- `sagru_host` (the original host program, used with kernels v1 and v2; verify / bench / stream): `g++ -O2 -std=c++17 -o sagru_host sagru_host.cpp -lpthread` (`deploy.py` builds it).
 - `sagru_host2` (the optimized host data path; the 0.61 ms result): `g++ -O3 -std=c++17 -o sagru_host2 sagru_host2.cpp -lpthread`.
 - Timing runs pin the host to core 3 at real-time priority: `sudo taskset -c 3 chrt -f 50 ./sagru_host2 ...`. Linux throttles a real-time thread that never sleeps for 50 ms per second (`sched_rt_runtime_us` 950,000); the paced runs and `sagru_host2`'s sleep-then-poll wait avoid it.
 - Board scripts take the board's host name and user from `env/board.yaml` (`access`; SSH key login as `ubuntu`).
