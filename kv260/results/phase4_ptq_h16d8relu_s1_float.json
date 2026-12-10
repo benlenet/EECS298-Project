@@ -1,0 +1,30 @@
+{
+ "cfg": {
+  "family": "gru",
+  "H": 16,
+  "layers": 1,
+  "front": "raw",
+  "out": "relu",
+  "seed": 1,
+  "kind": "gauss",
+  "delay": 8,
+  "iters": 12000,
+  "lr": 0.005,
+  "batch": 32,
+  "T": 1024,
+  "alpha": 0.5,
+  "nu_lo": 0.0,
+  "nu_hi": 8.0,
+  "eval_every": 400,
+  "patience": 8,
+  "burnin": 96,
+  "clip": 1.0,
+  "wd": 0.0
+ },
+ "median_r": {
+  "native": 0.7980385422706604,
+  "nu4": 0.6882970035076141,
+  "nu8": 0.5752869248390198
+ },
+ "iw": 3
+}

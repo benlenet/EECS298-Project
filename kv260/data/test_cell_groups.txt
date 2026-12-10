@@ -1,0 +1,30 @@
+# The 28 cell groups of the EXC test split, as <dataset>:<neuron> of the CASCADE ground truth.
+# Source: data/splits.json (seed 20261124, by cell group, per dataset, 70/15/15); data/preprocess.py writes the same split into processed/manifest.json.
+DS03:S1_Cal520_cell3
+DS04:OGB_pDp_190125_Fish1_cell3
+DS04:OGB_pDp_190301_Fish1_cell6
+DS05:Cal520_pDp_190118_Fish1_cellC
+DS06:GC_aDp_190501_Fish1_cell5
+DS07:GC_dorsal_190522_Fish2_cell1
+DS07:GC_dorsal_190522_Fish2_cell5
+DS08:GC_OB_190508_Fish2_cell8
+DS09:cell10
+DS10:Allen_Emx1_103000_neuropil_subtracted
+DS10:Allen_Emx1_103467_neuropil_subtracted
+DS10:Allen_Emx1_103472_neuropil_subtracted
+DS11:Allen_Cux2f_103703_neuropil_subtracted
+DS11:Allen_Cux2f_103712_neuropil_subtracted
+DS11:Allen_Cux2f_103947_neuropil_subtracted
+DS11:Allen_Cux2f_103991_neuropil_subtracted
+DS12:Allen_tetO_102941_neuropil_subtracted
+DS13:Allen_Cux2f_102437_neuropil_subtracted
+DS13:Allen_Cux2f_102511_neuropil_subtracted
+DS13:Allen_Cux2f_103753_neuropil_subtracted
+DS13:Allen_Cux2f_103844_neuropil_subtracted
+DS14:cell1
+DS15:Theis16_set3_GCaMP6s_V1_cell_1_corrected
+DS16:Theis16_set5_GCaMP6s_V1_7
+DS17:cell2
+DS18:cell1
+DS19:S1_cell5
+DS20:Mohar16_jRCaMP1a_V1_3

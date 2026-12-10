@@ -1,0 +1,29 @@
+== smoother at lag 5 against the 16-unit GRU at d = 5, EXC validation ==
+    variant set  native    nu8  nu8_lo  nu8_hi    avg  pct_max_nu8         seeds_nu8  groups
+ bay_fam_d5 val  0.7077 0.4677  0.3541  0.5410 0.5298      78.8702             0.468      28
+bay_self_d5 val  0.6962 0.4821  0.3822  0.5531 0.5874      81.2976             0.482      28
+      g16d5 val  0.7814 0.4836  0.4224  0.5952 0.6459      81.5520 0.490 0.481 0.480      28
+  bay_fam_d5 minus GRU, nu8: -0.0228 [-0.0482, -0.0077] (n = 28; seeds -0.0222, -0.0241, -0.0247; medians 0.4677 vs 0.4836)
+  bay_fam_d5 minus GRU, native: -0.0771 [-0.1295, -0.0190] (n = 28; seeds -0.1005, -0.0876, -0.0491; medians 0.7077 vs 0.7814)
+  bay_fam_d5 minus GRU, avg: -0.0470 [-0.0705, -0.0187] (n = 28; seeds -0.0540, -0.0595, -0.0321; medians 0.5298 vs 0.6459)
+  bay_self_d5 minus GRU, nu8: -0.0213 [-0.0311, -0.0077] (n = 28; seeds -0.0208, -0.0240, -0.0136; medians 0.4821 vs 0.4836)
+  bay_self_d5 minus GRU, native: -0.0636 [-0.0945, -0.0337] (n = 28; seeds -0.0751, -0.0680, -0.0684; medians 0.6962 vs 0.7814)
+  bay_self_d5 minus GRU, avg: -0.0311 [-0.0657, -0.0170] (n = 28; seeds -0.0323, -0.0360, -0.0314; medians 0.5874 vs 0.6459)
+== smoother at lag 5 against the 16-unit GRU at d = 5, held-out datasets ==
+    variant      set  native    nu8  nu8_lo  nu8_hi    avg  pct_max_nu8         seeds_nu8  groups
+ bay_fam_d5 external  0.8007 0.6545  0.5950  0.6838 0.7293     110.3693             0.654     263
+bay_self_d5 external  0.8133 0.6217  0.5692  0.6720 0.7306     104.8381             0.622     263
+      g16d5 external  0.7175 0.5960  0.5613  0.6279 0.6700     100.5031 0.605 0.588 0.613     263
+  bay_fam_d5 minus GRU, nu8: +0.0196 [+0.0128, +0.0296] (n = 263; seeds +0.0145, +0.0184, +0.0252; medians 0.6545 vs 0.5960)
+  bay_fam_d5 minus GRU, native: +0.0536 [+0.0450, +0.0744] (n = 265; seeds +0.0523, +0.0626, +0.0556; medians 0.8007 vs 0.7175)
+  bay_fam_d5 minus GRU, avg: +0.0406 [+0.0293, +0.0528] (n = 265; seeds +0.0364, +0.0444, +0.0387; medians 0.7293 vs 0.6700)
+  bay_self_d5 minus GRU, nu8: +0.0226 [+0.0111, +0.0342] (n = 263; seeds +0.0154, +0.0226, +0.0249; medians 0.6217 vs 0.5960)
+  bay_self_d5 minus GRU, native: +0.0709 [+0.0449, +0.0895] (n = 265; seeds +0.0631, +0.0697, +0.0681; medians 0.8133 vs 0.7175)
+  bay_self_d5 minus GRU, avg: +0.0422 [+0.0278, +0.0569] (n = 265; seeds +0.0364, +0.0421, +0.0457; medians 0.7306 vs 0.6700)
+== GCaMP8 bank at d = 5 against the d = 8 bank (held-out GCaMP8 cell groups, seed-matched, leave-one-dataset-out) ==
+  d = 4, native: bank median r 0.9159 (d = 8 bank 0.9124); difference +0.0044 [+0.0033, +0.0054] over 117 groups
+  d = 4, nu8   : bank median r 0.8047 (d = 8 bank 0.8203); difference -0.0152 [-0.0192, -0.0130] over 117 groups
+  d = 4, avg   : bank median r 0.8736 (d = 8 bank 0.8801); difference -0.0029 [-0.0041, -0.0010] over 117 groups
+  d = 5, native: bank median r 0.9182 (d = 8 bank 0.9124); difference +0.0045 [+0.0039, +0.0058] over 117 groups
+  d = 5, nu8   : bank median r 0.8109 (d = 8 bank 0.8203); difference -0.0069 [-0.0089, -0.0038] over 117 groups
+  d = 5, avg   : bank median r 0.8791 (d = 8 bank 0.8801); difference -0.0002 [-0.0009, +0.0010] over 117 groups

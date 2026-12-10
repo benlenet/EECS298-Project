@@ -26,6 +26,9 @@ Every number in the reports carries an evidence label:
 | Against the laptop GPU, whole frames | At full capacity the GPU wins: 72 µs back to back against 488 µs for the FPGA. | [board], [desktop] |
 | Against the A53 | 54× faster than all four cores at N = 10,000, about 35× less energy per neuron-step. Measured on the first board version. | [board] |
 | Algorithm tests (physics run) | Parallel delays, physics-informed training and Bayesian inputs: none passed its pre-registered gate, so the deployed model is unchanged. | [float-sim] |
+| Shorter output delay | At 167 ms (d = 5) no model of any size reaches 90% of the maximum at the highest noise; at 200 ms (d = 6) a 48-unit GRU reaches it in fixed point, at the line rather than clearly over it. | [float-sim], [fixed-sim] |
+
+**To reproduce these numbers, start with [`REPRODUCE.md`](REPRODUCE.md).** It covers the data pipeline, the test split, scoring, the two measured bitstreams, board set-up and the timing runs.
 
 ## Reports
 
@@ -35,9 +38,14 @@ Every number in the reports carries an evidence label:
 | [`report/OVERNIGHT_REPORT.md`](report/OVERNIGHT_REPORT.md) | Host data path, kernel v3 (8 columns per cycle), run-time clock scaling and power (design report section 13) |
 | [`report/GPU_REPORT.md`](report/GPU_REPORT.md) | FPGA against a tuned laptop GPU: batch, streaming, energy, jitter, frame-to-decision |
 | [`report/PHYSICS_REPORT.md`](report/PHYSICS_REPORT.md) | Parallel delays, physics-informed training and a Bayesian smoother baseline, with per-seed numbers and intervals (design report section 14) |
+| [`report/D5_REPORT.md`](report/D5_REPORT.md) | Can a 167 ms or 200 ms output delay reach 90% of the maximum at the highest noise (design report, end of section 14) |
 | [`report/figures/`](report/figures/) | Figures (SVG and PNG), including the kernel and fabric architecture; `visuals.html` shows them all on one page |
+| [`REPRODUCE.md`](REPRODUCE.md) | Step by step: from the CASCADE ground truth to the headline numbers |
+| [`hw/builds/README.md`](hw/builds/README.md) | The two measured bitstreams: md5, exact sources, build commands, overlays |
+| [`EXPERIMENTS.md`](EXPERIMENTS.md) | The lab notebook: every command, result file and decision, with the pre-registrations, in order |
+| [`env/BOARD_SETUP.md`](env/BOARD_SETUP.md), [`env/TOOLCHAIN_REPORT.md`](env/TOOLCHAIN_REPORT.md) | Board image, kernel and u-dma-buf; AMD tools and licence |
 
-The reports mention `EXPERIMENTS.md`, `PLAN.md`, the run briefs (`PROMPT_*.md`) and `ml/` scripts. Those belong to the author's full project and are not in this folder.
+The reports mention `PLAN.md` and the run briefs (`PROMPT_*.md`). Those are not in this folder (see "Not included").
 
 ## Layout
 
@@ -51,7 +59,12 @@ The reports mention `EXPERIMENTS.md`, `PLAN.md`, the run briefs (`PROMPT_*.md`) 
 | `sw/baselines/` | CPU baselines (A53 C++ and numpy, desktop PyTorch) and the tuned GPU benchmark (`gpu_bench.py`, `gpu_tables.py`) |
 | `ref/` | Bit-exact integer reference (`fixed_gru.py`, `fxp.py`) with tests; golden vectors and bank payloads (`golden/`); bank library with per-bank output delays |
 | `docs/` | Weight-bank assignment guide, the delay-ensemble hardware design, microscope requirements, a precompute analysis and the physics-run data audit |
-| `results/` | Board benchmarks, power, reconfiguration timings, C-sim and mutant results, HLS sweep, post-implementation reports, CPU baselines, logs; `overnight/` and `gpu/` for those runs; `r_summary_*.txt` and related tables for the physics run |
+| `hw/builds/` | The two measured bitstreams (`sagru.bit.bin`), their overlays (`sagru.dtbo`) and `shell.json`, with the exact kernel sources, scripts and golden vectors each was built from |
+| `ml/` | Training, evaluation and analysis code of every round: data loading and noise (`datasets.py`), metrics (`metrics.py`), evaluation (`eval.py`), Phase 2 search (`sweep.py`), Phase 3 banks (`spec_run.py`, `switch.py`, `policy.py`), and the later rounds (`n*`, `c*`, `e*`, `o*`, `r*`, `q*`) |
+| `data/` | Preprocessing from the CASCADE ground truth (`preprocess.py`; later rounds: `preprocess_rates.py`, `preprocess_extras.py`, `audit_fields.py`), the dataset table (`DATASETS.md`), the split (`splits.json`) and the 28 test cell groups (`test_cell_groups.txt`) |
+| `ckpt/` | Float checkpoints: every Phase 2 and Phase 3 model, the N1 banks and the N2 single-delay models; the deployed weights come from `phase3/S0_s0.pt` and the files named in `REPRODUCE.md` |
+| `env/` | Python requirements, toolchain report, board settings and set-up |
+| `results/` | Every result file of every round: board benchmarks, power, reconfiguration timings, C-sim and mutant results, HLS sweep, post-implementation reports, evaluation tables and summaries, logs; `overnight/` and `gpu/` for those runs |
 
 ## Built but never run on the board
 
@@ -73,18 +86,20 @@ python hls/scripts/board_mutants.py --local --config a                          
 python ref/test_fixed_gru.py; python ref/test_fxp.py                                                                                # integer reference
 ```
 
-C-sim needs a local Vitis install: the script copies AMD's `ap_int` headers into a temporary build folder. They are not in this repository. Building the bitstream uses `hls/scripts/synth_kernel.py` and then `hw/vivado/create_bd.tcl`; the design report's section 17 has the exact commands. Board scripts read the board password from the `KRIA_PW` environment variable; it is not stored anywhere.
+C-sim uses the open-source `ap_int` headers (`HLS_arbitrary_Precision_Types`) and, for the stream interfaces, AMD's `hls_stream.h` from a local Vitis install, copied into a temporary build folder; neither is in this repository. The two measured bitstreams were built with the commands in `hw/builds/README.md`; the design report's section 17 lists every build. Board scripts read the board password from the `KRIA_PW` environment variable; it is not stored anywhere.
 
 ## Not included
 
-- **The training and evaluation code (`ml/`), the datasets and the lab notebook.** They live in the author's full project. Scripts in `ref/` that export banks or run the test split import that code and will not run on their own. The integer reference, its tests, the golden vectors and the kernel do run on their own.
-- **Bitstreams and AMD headers.**
-- **Per-cell-group evaluation tables.** Only their summaries are here.
-- **Absolute paths.** Some scripts point to local working folders (`C:/Users/areeb/sagru-work/...`) for checkpoints, data and build output; adjust them before running. Kernel C-sim (`hls/scripts/board_csim.py`, also used by `board_mutants.py`) reads the ap_int header folder from `SAGRU_AP_INC`, and `ref/board_test.py` its working folder from `SAGRU_BOARD_TEST_WORK`; both fall back to the original paths.
+- **The datasets.** The CASCADE ground truth (Rupprecht et al., GPL-3.0) is not redistributed; `REPRODUCE.md` names the repository commit used (`5c5ccef3`) and the preprocessing command. Processed data and the noisy test batches are derived from it and are not included either.
+- **`PLAN.md` and the run briefs (`PROMPT_*.md`).** They are the working plan and the instructions for each run, including board-access arrangements; every command, decision and pre-registration they led to is in `EXPERIMENTS.md`.
+- **Bitstreams that never ran on the board** (two-lane kernel, configuration accelerator, DDR state cache, and the first configuration-accelerator build that froze the board). Their timing and resource reports are in `results/`.
+- **Checkpoints of the later algorithm rounds** (third, fourth, overnight, physics and d = 5 runs). Their result files are here; the models can be retrained with the scripts in `ml/`.
+- **AMD headers and the AMD tools.**
+- **Absolute paths.** Some scripts point to a local work folder (`C:/Users/areeb/sagru-work/...`) for data, checkpoints and build output; `REPRODUCE.md`, step 0, lists what to set. Kernel C-sim (`hls/scripts/board_csim.py`, also used by `board_mutants.py`) reads the ap_int header folder from `SAGRU_AP_INC`, and `ref/board_test.py` its working folder from `SAGRU_BOARD_TEST_WORK`; both fall back to the original paths.
 
 ## Naming
 
-The project was developed under an earlier internal name. For publication every file name, identifier, path and log line was changed to SA-GRU (`sagru` in code) by plain text substitution. Logs and Vivado reports were produced under the earlier name; nothing else in them was changed, except that the host name in Vivado reports is redacted. The renamed sources were checked again with C-sim and the reference tests. They were not rebuilt in Vivado.
+The project was developed under an earlier internal name. For publication every file name, identifier, path and log line was changed to SA-GRU (`sagru` in code) by plain text substitution. Logs and Vivado reports were produced under the earlier name; nothing else in them was changed, except that the host name in Vivado reports, the board's network address and host key, and the licence account details are redacted. The renamed sources were checked again with C-sim and the reference tests, and both build snapshots pass C-sim against their golden vectors. They were not rebuilt in Vivado. Binary files are unchanged: the bitstreams and checkpoints hold no name, so their md5 are the measured ones. The overlays in `hw/builds/` were compiled from the renamed sources; `hw/builds/README.md` gives the md5 of the overlay that was on the board.
 
 ## Data and licence notes
 

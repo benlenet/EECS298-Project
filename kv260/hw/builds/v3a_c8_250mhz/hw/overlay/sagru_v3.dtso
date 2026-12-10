@@ -1,0 +1,43 @@
+// Kernel v3 overlay (overnight run O2): as sagru.dtso, plus a generic-uio node for the kernel's completion
+// interrupt (pl_ps_irq0[0] = GIC SPI 89, level high). The host needs `modprobe uio_pdrv_genirq of_id=generic-uio`
+// (not persistent; sw/board/deploy.py does it for v3 installs) and finds the device by its name "sagru-irq" in
+// /sys/class/uio/*/name. The register map itself is still accessed through /dev/mem as before.
+// Device-tree overlay for the SA-GRU design, loaded with `xmutil loadapp sagru` (dfx-mgr) from
+// /lib/firmware/xilinx/sagru/. Same resets as the stock k26-starter-kits overlay (PL resets 0x74..0x77), plus a
+// clocking node that sets PL clock 0 (zynqmp_clk 71 = PL0_REF) to 250 MHz, the HLS target; the FPGA manager
+// does not apply the PS clock settings of the .xsa. Interface widths are left at the PS defaults (128 bit),
+// which the design uses. Compile: dtc -@ -I dts -O dtb -o sagru.dtbo sagru.dtso
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target = <&fpga_full>;
+		__overlay__ {
+			#address-cells = <2>;
+			#size-cells = <2>;
+			firmware-name = "sagru.bit.bin";
+			resets = <&zynqmp_reset 116>, <&zynqmp_reset 117>, <&zynqmp_reset 118>, <&zynqmp_reset 119>;
+		};
+	};
+
+	fragment@1 {
+		target = <&amba>;
+		__overlay__ {
+			clocking0: clocking0 {
+				#clock-cells = <0>;
+				assigned-clock-rates = <250000000>;
+				assigned-clocks = <&zynqmp_clk 71>;
+				clock-output-names = "fabric_clk";
+				clocks = <&zynqmp_clk 71>;
+				compatible = "xlnx,fclk";
+			};
+			sagru_irq: sagru-irq@a0000000 {
+				compatible = "generic-uio";
+				reg = <0x0 0xa0000000 0x0 0x10000>;
+				interrupt-parent = <&gic>;
+				interrupts = <0 89 4>;
+			};
+		};
+	};
+};

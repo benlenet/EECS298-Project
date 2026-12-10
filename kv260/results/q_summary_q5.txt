@@ -1,0 +1,15 @@
+== Q5: candidates against the recipe at the same size (g48d5) ==
+               variant set  native    nu8  nu8_lo  nu8_hi    avg  pct_max_nu8         seeds_nu8  groups
+                 g48d5 val  0.7959 0.5043  0.3901  0.5955 0.6533      85.0424 0.507 0.508 0.498      28
+g48d5_tgg128d16_lr2e-3 val  0.8075 0.5040  0.3901  0.6018 0.6518      84.9963 0.506 0.497 0.509      28
+               variant      set  native    nu8  nu8_lo  nu8_hi    avg  pct_max_nu8         seeds_nu8  groups
+                 g48d5 external  0.7315 0.5815  0.5431  0.6355 0.6710      98.0680 0.588 0.606 0.578     263
+g48d5_tgg128d16_lr2e-3 external  0.7487 0.6140  0.5799  0.6556 0.6872     103.5447 0.624 0.630 0.596     263
+g48d5_tgg128d16_lr2e-3   EXC validation     nu8    +0.0028 [-0.0032, +0.0105] (n = 28; seeds +0.0055, -0.0037, +0.0043; medians 0.5040 vs 0.5043)
+g48d5_tgg128d16_lr2e-3   EXC validation     native +0.0009 [-0.0051, +0.0127] (n = 28; seeds +0.0045, -0.0038, +0.0051; medians 0.8075 vs 0.7959)
+g48d5_tgg128d16_lr2e-3   EXC validation     avg    +0.0025 [-0.0005, +0.0080] (n = 28; seeds +0.0066, +0.0010, +0.0078; medians 0.6518 vs 0.6533)
+g48d5_tgg128d16_lr2e-3   held-out datasets  nu8    +0.0096 [+0.0066, +0.0115] (n = 263; seeds +0.0067, +0.0058, +0.0092; medians 0.6140 vs 0.5815)
+g48d5_tgg128d16_lr2e-3   held-out datasets  native +0.0014 [-0.0028, +0.0062] (n = 265; seeds -0.0007, -0.0094, +0.0194; medians 0.7487 vs 0.7315)
+g48d5_tgg128d16_lr2e-3   held-out datasets  avg    +0.0052 [+0.0020, +0.0081] (n = 265; seeds +0.0059, -0.0005, +0.0130; medians 0.6872 vs 0.6710)
+gated variants: g48d5_tgg128d16_lr2e-3 (the specialist alone, if listed above, is description only)
+HQ4 (g48d5_tgg128d16_lr2e-3: +0.0028 at nu = 8 needs >= +0.02; +0.0009 native needs >= -0.01) -> FAIL

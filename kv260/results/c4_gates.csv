@@ -1,0 +1,3 @@
+policy,gate1_matches_P1,gate1_worst,gate2_recovery,gate2_values,gate3_improves,gate3_best,adopt
+P4,1,0 native +0.0000,0,iii-a native r 1.00 bias 1.00; iii-a mix r 0.86 bias 0.75; iii-b native r 1.00 bias 1.00; iii-b mix r 0.00 bias 0.01,1,dr iii-b native +0.1377; |bias| cut iii-a native 0.60,0
+P5,0,i-a native -0.0128,0,iii-a native r 1.03 bias 1.03; iii-a mix r 0.88 bias 0.82; iii-b native r 0.93 bias 1.55; iii-b mix r -0.14 bias 0.09,1,dr iii-a native +0.1308; |bias| cut iii-a native 0.62,0

@@ -1,0 +1,31 @@
+== Q4: candidates against the recipe at the same size (g48d5) ==
+         variant set  native    nu8  nu8_lo  nu8_hi    avg  pct_max_nu8         seeds_nu8  groups
+           g48d5 val  0.7959 0.5043  0.3901  0.5955 0.6533      85.0424 0.507 0.508 0.498      28
+        g48d5_hi val  0.8213 0.4983  0.4210  0.6063 0.6614      84.0343 0.499 0.488 0.507      28
+      g48d5_spec val  0.6912 0.4979  0.4233  0.6008 0.6045      83.9592 0.498 0.500 0.501      28
+route_g48d5_spec val  0.7959 0.4979  0.4233  0.6008 0.6515      83.9592 0.498 0.500 0.501      28
+         variant      set  native    nu8  nu8_lo  nu8_hi    avg  pct_max_nu8         seeds_nu8  groups
+           g48d5 external  0.7315 0.5815  0.5431  0.6355 0.6710      98.0680 0.588 0.606 0.578     263
+        g48d5_hi external  0.7457 0.6009  0.5518  0.6478 0.6789     101.3333 0.576 0.628 0.593     263
+      g48d5_spec external  0.7084 0.5987  0.5599  0.6453 0.6598     100.9601 0.588 0.610 0.605     263
+route_g48d5_spec external  0.7315 0.5987  0.5599  0.6453 0.6660     100.9601 0.588 0.610 0.605     263
+g48d5_hi                 EXC validation     nu8    +0.0043 [-0.0006, +0.0087] (n = 28; seeds +0.0049, -0.0001, +0.0058; medians 0.4983 vs 0.5043)
+g48d5_hi                 EXC validation     native +0.0069 [-0.0026, +0.0145] (n = 28; seeds +0.0069, -0.0011, +0.0099; medians 0.8213 vs 0.7959)
+g48d5_hi                 EXC validation     avg    +0.0051 [+0.0017, +0.0087] (n = 28; seeds +0.0093, +0.0032, +0.0101; medians 0.6614 vs 0.6533)
+g48d5_hi                 held-out datasets  nu8    +0.0053 [+0.0037, +0.0064] (n = 263; seeds -0.0046, +0.0032, +0.0151; medians 0.6009 vs 0.5815)
+g48d5_hi                 held-out datasets  native +0.0026 [-0.0009, +0.0064] (n = 265; seeds -0.0054, -0.0049, +0.0188; medians 0.7457 vs 0.7315)
+g48d5_hi                 held-out datasets  avg    +0.0022 [+0.0010, +0.0036] (n = 265; seeds -0.0043, -0.0016, +0.0161; medians 0.6789 vs 0.6710)
+g48d5_spec               EXC validation     nu8    +0.0020 [-0.0024, +0.0103] (n = 28; seeds +0.0025, +0.0030, +0.0069; medians 0.4979 vs 0.5043)
+g48d5_spec               EXC validation     native -0.0934 [-0.1213, -0.0564] (n = 28; seeds -0.1103, -0.1028, -0.0697; medians 0.6912 vs 0.7959)
+g48d5_spec               EXC validation     avg    -0.0240 [-0.0409, -0.0166] (n = 28; seeds -0.0306, -0.0291, -0.0144; medians 0.6045 vs 0.6533)
+g48d5_spec               held-out datasets  nu8    +0.0046 [+0.0024, +0.0075] (n = 263; seeds -0.0008, -0.0022, +0.0219; medians 0.5987 vs 0.5815)
+g48d5_spec               held-out datasets  native -0.0367 [-0.0439, -0.0280] (n = 263; seeds -0.0591, -0.0301, -0.0209; medians 0.7090 vs 0.7411)
+g48d5_spec               held-out datasets  avg    -0.0188 [-0.0218, -0.0133] (n = 265; seeds -0.0308, -0.0219, -0.0032; medians 0.6598 vs 0.6710)
+route_g48d5_spec         EXC validation     nu8    +0.0020 [-0.0024, +0.0103] (n = 28; seeds +0.0025, +0.0030, +0.0069; medians 0.4979 vs 0.5043)
+route_g48d5_spec         EXC validation     native +0.0000 [+0.0000, +0.0000] (n = 28; seeds +0.0000, +0.0000, +0.0000; medians 0.7959 vs 0.7959)
+route_g48d5_spec         EXC validation     avg    +0.0012 [-0.0006, +0.0020] (n = 28; seeds +0.0009, +0.0002, +0.0012; medians 0.6515 vs 0.6533)
+route_g48d5_spec         held-out datasets  nu8    +0.0043 [+0.0018, +0.0072] (n = 263; seeds -0.0011, -0.0022, +0.0219; medians 0.5987 vs 0.5815)
+route_g48d5_spec         held-out datasets  native +0.0000 [+0.0000, +0.0000] (n = 265; seeds +0.0000, +0.0000, +0.0000; medians 0.7315 vs 0.7315)
+route_g48d5_spec         held-out datasets  avg    -0.0009 [-0.0020, +0.0002] (n = 265; seeds -0.0028, -0.0037, +0.0054; medians 0.6660 vs 0.6710)
+gated variants: g48d5_hi, route_g48d5_spec (the specialist alone, if listed above, is description only)
+HQ3 (g48d5_hi: +0.0043 at nu = 8 needs >= +0.02; +0.0069 native needs >= -0.01) -> FAIL

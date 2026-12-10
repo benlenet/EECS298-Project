@@ -1,0 +1,183 @@
+{
+ "results": {
+  "exact_10s": {
+   "method": "exact",
+   "window_s": 10,
+   "accuracy": {
+    "native": 0.9995103728420137,
+    "nu4": 0.9322844251507483,
+    "nu8": 0.9995454545454546
+   },
+   "n_steps": 68,
+   "never_settled": 0,
+   "lag_median_s": 7.666666666666667,
+   "lag_p90_s": 9.81,
+   "flicker": 0.021035425025358077
+  },
+  "hist_10s": {
+   "method": "hist",
+   "window_s": 10,
+   "accuracy": {
+    "native": 0.9993834324677209,
+    "nu4": 0.9216235423849877,
+    "nu8": 0.9989318181818181
+   },
+   "n_steps": 68,
+   "never_settled": 0,
+   "lag_median_s": 4.766666666666667,
+   "lag_p90_s": 9.686666666666671,
+   "flicker": 0.03316747240226701
+  },
+  "ema_10s": {
+   "method": "ema",
+   "window_s": 10,
+   "accuracy": {
+    "native": 0.9988974321775714,
+    "nu4": 0.9299044630167306,
+    "nu8": 0.9993257575757575
+   },
+   "n_steps": 68,
+   "never_settled": 0,
+   "lag_median_s": 7.716666666666667,
+   "lag_p90_s": 12.043333333333337,
+   "flicker": 0.02453943755693533
+  },
+  "p2_10s": {
+   "method": "p2",
+   "window_s": 10,
+   "accuracy": {
+    "native": 0.9984755417956016,
+    "nu4": 0.8826774536950888,
+    "nu8": 0.9966525980480144
+   },
+   "n_steps": 68,
+   "never_settled": 0,
+   "lag_median_s": 4.183333333333334,
+   "lag_p90_s": 8.330000000000002,
+   "flicker": 0.05844719678528157
+  },
+  "exact_30s": {
+   "method": "exact",
+   "window_s": 30,
+   "accuracy": {
+    "native": 1.0,
+    "nu4": 0.9611070038831955,
+    "nu8": 1.0
+   },
+   "n_steps": 68,
+   "never_settled": 0,
+   "lag_median_s": 22.383333333333333,
+   "lag_p90_s": 26.82,
+   "flicker": 0.004762996491764972
+  },
+  "hist_30s": {
+   "method": "hist",
+   "window_s": 30,
+   "accuracy": {
+    "native": 1.0,
+    "nu4": 0.9591541122817795,
+    "nu8": 1.0
+   },
+   "n_steps": 68,
+   "never_settled": 0,
+   "lag_median_s": 14.166666666666668,
+   "lag_p90_s": 23.050000000000008,
+   "flicker": 0.013441463657331525
+  },
+  "ema_30s": {
+   "method": "ema",
+   "window_s": 30,
+   "accuracy": {
+    "native": 1.0,
+    "nu4": 0.952416626088376,
+    "nu8": 1.0
+   },
+   "n_steps": 68,
+   "never_settled": 0,
+   "lag_median_s": 21.65,
+   "lag_p90_s": 31.396666666666672,
+   "flicker": 0.010905620210164169
+  },
+  "p2_30s": {
+   "method": "p2",
+   "window_s": 30,
+   "accuracy": {
+    "native": 0.9997223557132738,
+    "nu4": 0.9262224857422264,
+    "nu8": 0.9994653178565145
+   },
+   "n_steps": 68,
+   "never_settled": 0,
+   "lag_median_s": 12.3,
+   "lag_p90_s": 21.37,
+   "flicker": 0.02621961622743271
+  },
+  "exact_60s": {
+   "method": "exact",
+   "window_s": 60,
+   "accuracy": {
+    "native": 1.0,
+    "nu4": 0.9784788040737411,
+    "nu8": 1.0
+   },
+   "n_steps": 68,
+   "never_settled": 7,
+   "lag_median_s": 42.1,
+   "lag_p90_s": 51.833333333333336,
+   "flicker": 0.00021206252007020194
+  },
+  "hist_60s": {
+   "method": "hist",
+   "window_s": 60,
+   "accuracy": {
+    "native": 1.0,
+    "nu4": 0.9754363654026239,
+    "nu8": 1.0
+   },
+   "n_steps": 68,
+   "never_settled": 4,
+   "lag_median_s": 27.883333333333333,
+   "lag_p90_s": 43.96333333333333,
+   "flicker": 0.0034433683604641434
+  },
+  "ema_60s": {
+   "method": "ema",
+   "window_s": 60,
+   "accuracy": {
+    "native": 1.0,
+    "nu4": 0.9702627666030587,
+    "nu8": 1.0
+   },
+   "n_steps": 68,
+   "never_settled": 8,
+   "lag_median_s": 43.9,
+   "lag_p90_s": 56.35333333333333,
+   "flicker": 0.003348439073514603
+  },
+  "p2_60s": {
+   "method": "p2",
+   "window_s": 60,
+   "accuracy": {
+    "native": 0.9996217728526748,
+    "nu4": 0.941545509632266,
+    "nu8": 0.999853290233131
+   },
+   "n_steps": 68,
+   "never_settled": 3,
+   "lag_median_s": 14.133333333333333,
+   "lag_p90_s": 40.873333333333335,
+   "flicker": 0.011642118114394667
+  }
+ },
+ "cost": {
+  "exact": "sliding buffer of W values: memory 2 W bytes at 16 bit; sort per update",
+  "hist": "1 bin index, 1 increment, periodic halving of 48 bins; 96 bytes at 16 bit",
+  "ema": "2 multiplies, 2 adds, 1 min; 4 bytes",
+  "p2": "about 5 compares plus up to 3 parabolic marker moves; 40 bytes"
+ },
+ "n_recordings": 40,
+ "bands": [
+  3.0,
+  5.0
+ ]
+}

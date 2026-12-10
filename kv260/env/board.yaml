@@ -1,0 +1,26 @@
+# Board-specific settings. Retarget to the KR260 by changing `active`.
+active: kv260
+common:
+  som: K26                       # same SOM on KV260 and KR260
+  part_pattern: "*xck26*"
+  part: xck26-sfvc784-2LV-c      # check against get_parts (Phase 0)
+  clocks_mhz: [250, 300]
+kv260:
+  board_part_pattern: "*kv260*"
+  board_part: null               # filled in from get_board_parts
+kr260:
+  board_part_pattern: "*kr260*"
+  board_part: null
+
+# Board access (2026-11-25; checked read-only with sw/board/probe.py). Password is not stored anywhere in the repo.
+access:
+  host: kria                     # SSH host alias of the board on the local network
+  user: ubuntu
+  host_key: null                 # recorded locally, not published
+  os: "Ubuntu 22.04.5 LTS, kernel 5.15.0-1062-xilinx-zynqmp, aarch64"
+  model: "ZynqMP KV260 revB"
+  cpus: 4
+  ram_mb: 3910
+  tools: [gcc 11.4.0, g++, make, python3 3.10.12, git, xmutil, fpgautil, dfx-mgr-client]
+  pynq: false                    # no /usr/local/share/pynq-venv
+  permissions: "login + read-only checks granted; copying files, running programs, sudo and bitstreams not yet"

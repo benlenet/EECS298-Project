@@ -1,0 +1,70 @@
+== Q3, EXC validation (float) ==
+   variant set  native    nu8  nu8_lo  nu8_hi    avg  pct_max_nu8         seeds_nu8  groups
+     g16d5 val  0.7814 0.4836  0.4224  0.5952 0.6459      81.5520 0.490 0.481 0.480      28
+     g32d5 val  0.7882 0.4984  0.4120  0.5961 0.6530      84.0427 0.501 0.496 0.499      28
+     g48d5 val  0.7959 0.5043  0.3901  0.5955 0.6533      85.0424 0.507 0.508 0.498      28
+     g64d5 val  0.7893 0.4979  0.4080  0.5977 0.6496      83.9562 0.496 0.496 0.501      28
+    gg32d5 val  0.8250 0.5018  0.4033  0.5983 0.6525      84.6158 0.496 0.498 0.512      28
+avg3_g32d5 val  0.7995 0.5027  0.4228  0.6039 0.6607      84.7757             0.503      28
+avg3_g48d5 val  0.8068 0.5103  0.4021  0.6031 0.6636      86.0599             0.510      28
+== Q3, held-out datasets (float) ==
+   variant      set  native    nu8  nu8_lo  nu8_hi    avg  pct_max_nu8         seeds_nu8  groups
+     g16d5 external  0.7175 0.5960  0.5613  0.6279 0.6700     100.5031 0.605 0.588 0.613     263
+     g32d5 external  0.7342 0.6100  0.5647  0.6521 0.6764     102.8623 0.607 0.619 0.605     263
+     g48d5 external  0.7315 0.5815  0.5431  0.6355 0.6710      98.0680 0.588 0.606 0.578     263
+     g64d5 external  0.7492 0.6124  0.5747  0.6622 0.6933     103.2704 0.601 0.619 0.626     263
+    gg32d5 external  0.7498 0.6201  0.5825  0.6618 0.6993     104.5705 0.609 0.634 0.622     263
+avg3_g32d5 external  0.7473 0.6277  0.5746  0.6637 0.6899     105.8465             0.628     263
+avg3_g48d5 external  0.7569 0.5925  0.5556  0.6479 0.6877      99.9191             0.593     263
+== Q3 against the 16-unit d = 5 model, paired, EXC validation (float) ==
+g32d5          nu8    +0.0028 [-0.0034, +0.0106] (n = 28; seeds -0.0034, +0.0049, +0.0087; medians 0.4984 vs 0.4836)
+g32d5          native +0.0060 [-0.0019, +0.0199] (n = 28; seeds +0.0042, +0.0039, +0.0238; medians 0.7882 vs 0.7814)
+g32d5          avg    +0.0037 [-0.0028, +0.0124] (n = 28; seeds -0.0011, +0.0009, +0.0119; medians 0.6530 vs 0.6459)
+g48d5          nu8    +0.0017 [-0.0010, +0.0090] (n = 28; seeds -0.0007, +0.0004, +0.0065; medians 0.5043 vs 0.4836)
+g48d5          native +0.0161 [-0.0102, +0.0252] (n = 28; seeds +0.0066, +0.0128, +0.0179; medians 0.7959 vs 0.7814)
+g48d5          avg    +0.0048 [-0.0058, +0.0156] (n = 28; seeds +0.0058, +0.0040, +0.0108; medians 0.6533 vs 0.6459)
+g64d5          nu8    +0.0031 [-0.0058, +0.0075] (n = 28; seeds +0.0039, -0.0026, +0.0064; medians 0.4979 vs 0.4836)
+g64d5          native +0.0068 [-0.0075, +0.0142] (n = 28; seeds -0.0001, +0.0044, +0.0149; medians 0.7893 vs 0.7814)
+g64d5          avg    +0.0027 [-0.0053, +0.0116] (n = 28; seeds +0.0011, -0.0013, +0.0036; medians 0.6496 vs 0.6459)
+gg32d5         nu8    +0.0062 [-0.0001, +0.0126] (n = 28; seeds +0.0025, +0.0023, +0.0106; medians 0.5018 vs 0.4836)
+gg32d5         native +0.0185 [+0.0063, +0.0323] (n = 28; seeds +0.0149, +0.0092, +0.0327; medians 0.8250 vs 0.7814)
+gg32d5         avg    +0.0110 [+0.0029, +0.0216] (n = 28; seeds +0.0091, +0.0024, +0.0198; medians 0.6525 vs 0.6459)
+avg3_g32d5     nu8    +0.0089 [+0.0027, +0.0182] (n = 28; seeds +0.0067, +0.0058, +0.0207; medians 0.5027 vs 0.4836)
+avg3_g32d5     native +0.0159 [+0.0073, +0.0320] (n = 28; seeds +0.0066, +0.0088, +0.0246; medians 0.7995 vs 0.7814)
+avg3_g32d5     avg    +0.0116 [+0.0064, +0.0233] (n = 28; seeds +0.0078, +0.0087, +0.0232; medians 0.6607 vs 0.6459)
+avg3_g48d5     nu8    +0.0100 [+0.0036, +0.0157] (n = 28; seeds +0.0039, +0.0032, +0.0161; medians 0.5103 vs 0.4836)
+avg3_g48d5     native +0.0268 [+0.0080, +0.0343] (n = 28; seeds +0.0159, +0.0195, +0.0334; medians 0.8068 vs 0.7814)
+avg3_g48d5     avg    +0.0119 [+0.0057, +0.0257] (n = 28; seeds +0.0064, +0.0071, +0.0226; medians 0.6636 vs 0.6459)
+best feasible single model (float, nu = 8, EXC validation): g48d5
+== Q3 fixed point [fixed-sim] against float, EXC validation ==
+         variant set  native    nu8  nu8_lo  nu8_hi    avg  pct_max_nu8         seeds_nu8  groups
+avg3_g32d5@float val  0.7995 0.5059  0.4282  0.6034 0.6580      85.3106             0.506      28
+avg3_g32d5@fixed val  0.8140 0.5076  0.4322  0.6025 0.6609      85.5943             0.508      28
+avg3_g48d5@float val  0.8068 0.5134  0.4123  0.6065 0.6613      86.5712             0.513      28
+avg3_g48d5@fixed val  0.8094 0.5145  0.4134  0.6067 0.6621      86.7685             0.515      28
+     g32d5@float val  0.7882 0.5015  0.4177  0.5962 0.6504      84.5752 0.500 0.488 0.504      28
+     g32d5@fixed val  0.7947 0.5025  0.4219  0.5952 0.6531      84.7404 0.499 0.490 0.505      28
+     g48d5@float val  0.7959 0.5076  0.4024  0.5980 0.6503      85.6064 0.516 0.506 0.501      28
+     g48d5@fixed val  0.7958 0.5087  0.4037  0.5979 0.6516      85.7852 0.518 0.506 0.503      28
+      sep5@float val  0.7814 0.4821  0.4226  0.5942 0.6446      81.2984 0.487 0.467 0.486      28
+      sep5@fixed val  0.7812 0.4818  0.4216  0.5939 0.6442      81.2551 0.487 0.469 0.487      28
+  avg3_g32d5 fixed minus float, nu8: +0.0009 [+0.0002, +0.0018] (n = 28; seeds +0.0009; medians 0.5076 vs 0.5059)
+  avg3_g32d5 fixed minus float, native: -0.0007 [-0.0021, +0.0018] (n = 28; seeds -0.0007; medians 0.8140 vs 0.7995)
+  avg3_g32d5 fixed minus float, avg: +0.0002 [-0.0008, +0.0017] (n = 28; seeds +0.0002; medians 0.6609 vs 0.6580)
+  avg3_g48d5 fixed minus float, nu8: +0.0010 [+0.0000, +0.0030] (n = 28; seeds +0.0010; medians 0.5145 vs 0.5134)
+  avg3_g48d5 fixed minus float, native: -0.0004 [-0.0023, +0.0008] (n = 28; seeds -0.0004; medians 0.8094 vs 0.8068)
+  avg3_g48d5 fixed minus float, avg: +0.0006 [-0.0002, +0.0019] (n = 28; seeds +0.0006; medians 0.6621 vs 0.6613)
+  g32d5 fixed minus float, nu8: +0.0009 [-0.0003, +0.0019] (n = 28; seeds +0.0007, -0.0002, +0.0025; medians 0.5025 vs 0.5015)
+  g32d5 fixed minus float, native: -0.0017 [-0.0037, +0.0006] (n = 28; seeds +0.0002, -0.0036, -0.0002; medians 0.7947 vs 0.7882)
+  g32d5 fixed minus float, avg: -0.0002 [-0.0013, +0.0012] (n = 28; seeds +0.0002, -0.0014, +0.0003; medians 0.6531 vs 0.6504)
+  g48d5 fixed minus float, nu8: +0.0012 [-0.0002, +0.0023] (n = 28; seeds +0.0019, +0.0003, +0.0013; medians 0.5087 vs 0.5076)
+  g48d5 fixed minus float, native: -0.0004 [-0.0020, +0.0008] (n = 28; seeds -0.0001, -0.0010, -0.0004; medians 0.7958 vs 0.7959)
+  g48d5 fixed minus float, avg: +0.0000 [-0.0010, +0.0010] (n = 28; seeds +0.0008, -0.0004, -0.0001; medians 0.6516 vs 0.6503)
+  sep5 fixed minus float, nu8: +0.0002 [-0.0010, +0.0007] (n = 28; seeds -0.0006, -0.0001, +0.0004; medians 0.4818 vs 0.4821)
+  sep5 fixed minus float, native: +0.0000 [-0.0008, +0.0004] (n = 28; seeds -0.0001, +0.0000, +0.0002; medians 0.7812 vs 0.7814)
+  sep5 fixed minus float, avg: -0.0001 [-0.0009, +0.0002] (n = 28; seeds -0.0001, -0.0001, +0.0001; medians 0.6442 vs 0.6446)
+== HQ2 (feasible candidates in fixed point; native against the 16-unit d = 5 model in fixed point) ==
+  avg3_g32d5: nu = 8 median r 0.5076 [0.4322, 0.6025] (target 0.534); native against 16 units +0.0196 [+0.0114, +0.0309] (n = 28; seeds +0.0102, +0.0131, +0.0257; medians 0.8140 vs 0.7812) -> fails
+  g32d5: nu = 8 median r 0.5025 [0.4219, 0.5952] (target 0.534); native against 16 units +0.0078 [-0.0053, +0.0212] (n = 28; seeds +0.0082, -0.0024, +0.0161; medians 0.7947 vs 0.7812) -> fails
+  g48d5: nu = 8 median r 0.5087 [0.4037, 0.5979] (target 0.534); native against 16 units +0.0146 [-0.0098, +0.0244] (n = 28; seeds +0.0063, +0.0103, +0.0082; medians 0.7958 vs 0.7812) -> fails
+HQ2 -> FAIL

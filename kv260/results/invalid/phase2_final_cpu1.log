@@ -1,0 +1,2 @@
+1/8 {'family': 'gruref', 'H': 16, 'delay': 4, 'kind': 'gauss', 'T': 512, 'iters': 1500, 'eval_every': 300, 'seed': 1} val 0.5712 197s
+2/8 {'family': 'gruref', 'H': 16, 'delay': 8, 'kind': 'gauss', 'T': 512, 'iters': 1500, 'eval_every': 300, 'seed': 1} val 0.6273 209s

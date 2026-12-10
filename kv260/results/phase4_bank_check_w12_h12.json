@@ -1,0 +1,38 @@
+[
+ {
+  "bank": "S0_s0.pt",
+  "float_native": 0.7942,
+  "drop_native": -0.0059,
+  "float_nu4": 0.6894,
+  "drop_nu4": -0.002,
+  "float_nu8": 0.5844,
+  "drop_nu8": -0.0017
+ },
+ {
+  "bank": "S2b_low_s0.pt",
+  "float_native": 0.8104,
+  "drop_native": 0.0055,
+  "float_nu4": 0.6899,
+  "drop_nu4": 0.0026,
+  "float_nu8": 0.5851,
+  "drop_nu8": -0.0022
+ },
+ {
+  "bank": "S2b_mid_s0.pt",
+  "float_native": 0.8016,
+  "drop_native": 0.0097,
+  "float_nu4": 0.6892,
+  "drop_nu4": 0.0036,
+  "float_nu8": 0.582,
+  "drop_nu8": -0.0014
+ },
+ {
+  "bank": "S2b_high_s0.pt",
+  "float_native": 0.8028,
+  "drop_native": 0.0105,
+  "float_nu4": 0.6858,
+  "drop_nu4": -0.0008,
+  "float_nu8": 0.5836,
+  "drop_nu8": -0.0006
+ }
+]
