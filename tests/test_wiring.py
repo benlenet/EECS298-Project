@@ -62,6 +62,9 @@ def test_run_names(data, tmp_path):
     assert name("--freeze-recurrent") == "rgru_H4_all_s0"
     assert name("--cell", "miru", "--miru-learn") == "miru-learn_H4_all_s0"
     assert name("--cell", "ligru", "--freeze-recurrent") == "ligru-frozen_H4_all_s0"
+    assert name("--cell", "ligru") == "ligru_H4_all_s0"                 # clipped (default c = 1)
+    assert name("--cell", "ligru", "--clip", "inf") == "ligru-relu_H4_all_s0"
+    assert name("--target-delay", "8") == "H4_all_s0_D8"            # never overwrites the D = 3 runs
 
 
 def test_frozen_recurrent_weights_do_not_train(data, tmp_path):
@@ -108,3 +111,24 @@ def test_export_refuses_cells_without_a_kernel(tmp_path):
 def test_sweep_hidden_refuses_state_that_does_not_split(state_words):
     with pytest.raises(SystemExit, match="mingru"):
         sweep_hidden("mingru", state_words, match_state=True)
+
+
+def test_conv_front_end_streams_and_matches_numpy(data, tmp_path):
+    """The conv front end carries its last K - 1 samples across chunks and matches the NumPy reference."""
+    args = tiny(data, tmp_path, "--conv-taps", "5")
+    assert run_name(args) == "H4_all_s0_conv5"
+    run(args)
+    w = dict(np.load(tmp_path / run_name(args) / "weights.npz"))
+    model = SpikeRNN.from_weights(w)
+    x = np.random.default_rng(0).standard_normal((40, 3)).astype(np.float32)
+    with torch.no_grad():
+        whole, _ = model(torch.from_numpy(x.T))
+        a, state = model(torch.from_numpy(x.T[:, :13]))
+        b, _ = model(torch.from_numpy(x.T[:, 13:]), state)
+    np.testing.assert_allclose(torch.cat([a, b], 1).numpy(), whole.numpy(), atol=1e-6)
+    np.testing.assert_allclose(forward(w, x.astype(np.float64)), whole.numpy().T, atol=1e-5)
+    x2 = x.copy()
+    x2[20] += 3.0                                          # causal: frames before 20 are unchanged
+    with torch.no_grad():
+        moved, _ = model(torch.from_numpy(x2.T))
+    np.testing.assert_array_equal(moved.numpy()[:, :20], whole.numpy()[:, :20])

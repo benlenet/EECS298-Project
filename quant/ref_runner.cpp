@@ -4,7 +4,7 @@
 //
 // Reads <dir>/weights_q.txt (raw weight words, from quant/export_hls.py) and <dir>/traces.bin:
 // int32 recording count, then per recording int32 T and T int32 raw data_t words. Each
-// recording starts from a zero hidden state. Writes <dir>/rates.bin: T int32 raw out_t words
+// recording starts from a zero hidden state (and, with the conv front end, zero past samples). Writes <dir>/rates.bin: T int32 raw out_t words
 // per recording, in the same order. Compiled against the generated headers in <dir>, so
 // the formats are exactly those the kernel is built with.
 
@@ -54,8 +54,15 @@ int main(int argc, char **argv) {
         if (std::fread(x.data(), 4, T, in) != (size_t)T) return 1;
         state_t h[H];
         for (int k = 0; k < H; k++) h[k] = 0;
+#if GRU_CONV_TAPS > 0
+        data_t xh[CONV_K - 1];
+        for (int k = 0; k < CONV_K - 1; k++) xh[k] = 0;
+        for (int t = 0; t < T; t++)
+            y[t] = to_word(gru_ref_step_conv(wt, from_word<data_t>(ap_int<32>(x[t])), xh, h)).to_int();
+#else
         for (int t = 0; t < T; t++)
             y[t] = to_word(gru_ref_step(wt, from_word<data_t>(ap_int<32>(x[t])), h)).to_int();
+#endif
         std::fwrite(y.data(), 4, T, out);
     }
     std::fclose(in);

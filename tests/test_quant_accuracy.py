@@ -49,7 +49,8 @@ def _toolchain():
 
 
 @pytest.mark.skipif(not _toolchain(), reason="needs g++ and the Vitis HLS headers")
-def test_reference_matches_float_and_writes_val_and_test_rows(tmp_path):
+@pytest.mark.parametrize("conv_taps", [0, 5])
+def test_reference_matches_float_and_writes_val_and_test_rows(tmp_path, conv_taps):
     rng = np.random.default_rng(0)
     n, T = 12, 300
     spikes = rng.random((n, T)) < 0.03
@@ -63,7 +64,8 @@ def test_reference_matches_float_and_writes_val_and_test_rows(tmp_path):
         noise_bin=np.array(["low", "medium", "high"] * 4), split=np.array(["train"] * 6 + ["val"] * 3 + ["test"] * 3))
     (d / "meta.json").write_text(json.dumps({"input_scale": float(dff.std())}))
     args = parser().parse_args(["--data", str(d / "cascade_30hz.npz"), "--out", str(tmp_path / "runs"), "--hidden", "4",
-                                "--epochs", "2", "--steps-per-epoch", "5", "--batch", "4", "--length", "32", "--warmup", "8"])
+                                "--epochs", "2", "--steps-per-epoch", "5", "--batch", "4", "--length", "32", "--warmup", "8",
+                                "--conv-taps", str(conv_taps)])
     run(args)
     folder = tmp_path / "runs" / run_name(args)
     # Plumbing: the C++ reference at 16 bits tracks the float model to within the LUT's resolution.

@@ -1,0 +1,454 @@
+%%
+%% This is file `sigconf.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% samples.dtx  (with options: `all,proceedings,sigconf')
+%%
+%% IMPORTANT NOTICE:
+%%
+%% For the copyright see the source file.
+%%
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from sigconf.tex.
+%%
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%%
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%% EECS298 final report, written into the proposal's copy of the ACM
+%% sigconf template. Upload this file together with refs.bib and the
+%% figures/ folder. Numbers come from kv260/report/DESIGN_REPORT.md and
+%% the result files it names.
+%%
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%% The first command in your LaTeX source must be the \documentclass
+%% command.
+%%
+%% For submission and review of your manuscript please change the
+%% command to \documentclass[manuscript, screen, review]{acmart}.
+%%
+%% When submitting camera ready or to TAPS, please change the command
+%% to \documentclass[sigconf]{acmart} or whichever template is required
+%% for your publication.
+%%
+%%
+\documentclass[sigconf, nonacm]{acmart}
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Rights management information. This is a class report, not an ACM
+%% publication, so the rights block, conference line and ACM reference
+%% format are switched off.
+\setcopyright{none}
+\copyrightyear{2026}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\settopmatter{printacmref=false}
+
+%%
+%% For managing citations, it is recommended to use bibliography
+%% files in BibTeX format. This paper uses BibTeX with the
+%% ACM-Reference-Format style and numbered citations.
+
+%%
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+\title{GRU-Based FPGA Acceleration for Calcium-Imaging Spike Inference}
+
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+\author{Aidan Fernandez}
+\affiliation{%
+  \institution{University of California, Irvine}
+  \city{Irvine}
+  \state{CA}
+  \country{USA}}
+\email{aidanf4@uci.edu}
+
+\author{Areeb Sheikh}
+\affiliation{%
+  \institution{University of California, Irvine}
+  \city{Irvine}
+  \state{CA}
+  \country{USA}}
+\email{areebms@uci.edu}
+
+\author{Ben Le}
+\affiliation{%
+  \institution{University of California, Irvine}
+  \city{Irvine}
+  \state{CA}
+  \country{USA}}
+\email{benl9@uci.edu}
+
+\author{Yue Yu}
+\affiliation{%
+  \institution{University of California, Irvine}
+  \city{Irvine}
+  \state{CA}
+  \country{USA}}
+\email{yyu78@uci.edu}
+
+%%
+%% By default, the full list of authors will be used in the page
+%% headers. This command defines a more concise list of authors'
+%% names for this purpose.
+\renewcommand{\shortauthors}{Fernandez et al.}
+
+%%
+%% The abstract is a short summary of the work to be presented in the
+%% article.
+\begin{abstract}
+Calcium imaging records the activity of thousands of neurons at once, but the fluorescence it measures is a slow and noisy proxy for spiking, so spike rates must be inferred from several time points. Closed-loop experiments need this inference for every neuron at the imaging frame rate. We present SA-GRU, a spike-inference accelerator for the AMD Kria KV260 built with high-level synthesis. A compact causal gated recurrent unit (GRU) with 16 hidden units reads one $\Delta F/F$ sample per neuron per frame and reports that neuron's spike rate 267\,ms later. All weights and every neuron's hidden state stay on chip, and neurons are interleaved through one pipeline that accepts a new neuron every two clock cycles at 250\,MHz. Trained and tested on the CASCADE ground-truth database, the 12-bit fixed-point model reaches a median correlation of 0.827 with ground truth on held-out cells at native noise, level with a non-causal CNN that sees four times further ahead (the CNN keeps more accuracy under heavy added noise). On the board, the accelerator processes 57,344 neurons per 30\,Hz frame in 0.61\,ms at the 99th percentile, under 2\% of the frame budget, and all 22.4 million test outputs on kernel v2 and 2.4 billion stress-test outputs on v3 matched the fixed-point reference bit for bit. At 10,000 neurons, an earlier kernel version with half the multipliers is already 54$\times$ faster than the board's four Arm cores and uses about 35$\times$ less energy per neuron-step. The neuron count is limited by on-chip state memory, not by compute. The same bitstream selects weights per neuron. A global bank switch takes 0.35\,$\mu$s, and updating the bank map for all 57,344 neurons takes 0.23\,ms. In floating-point simulation on 117 held-out GCaMP8 cell groups, a dedicated bank raises the median correlation from 0.782 to 0.912.
+\end{abstract}
+
+%%
+%% CCS concepts. The CCSXML block that the template places here is
+%% generated by the tool at http://dl.acm.org/ccs.cfm; it only carries
+%% metadata for the ACM Digital Library, so this report gives the
+%% printed concepts alone.
+\ccsdesc[500]{Hardware~Hardware accelerators}
+\ccsdesc[300]{Computer systems organization~Real-time systems}
+\ccsdesc[300]{Computing methodologies~Neural networks}
+\ccsdesc[100]{Applied computing~Computational biology}
+
+%%
+%% Keywords. The author(s) should pick words that accurately describe
+%% the work being presented. Separate the keywords with commas.
+\keywords{Hardware Accelerators, FPGAs, High-Level Synthesis, Gated Recurrent Unit, Recurrent Neural Networks, Fixed-Point Quantization, Calcium Imaging, Spike Inference}
+
+%%
+%% This command processes the author and affiliation and title
+%% information and builds the first part of the formatted document.
+\maketitle
+
+%% ---------------------------------------------------------------------
+\section{Introduction}
+
+\paragraph{Background.}
+Two-photon calcium imaging records the activity of hundreds to thousands of neurons at once. Each neuron's activity appears as a change in fluorescence relative to a baseline, $\Delta F/F$. The signal is an indirect, slow and noisy proxy for spiking: a spike raises the intracellular calcium concentration, the indicator protein's fluorescence follows within tens to hundreds of milliseconds, and the decay lasts far longer. Spike rates therefore have to be inferred, and a good estimate at one moment needs fluorescence samples from several moments around it. Supervised deep networks trained on recordings with simultaneous imaging and electrophysiology are the current state of the art for this inference~\cite{rupprecht2021cascade}.
+
+\paragraph{Motivation.}
+Closed-loop experiments act on neural activity while it is being recorded: brain--computer interfaces driven by imaged neurons~\cite{clancy2014cabmi,trautmann2021optbci}, artificial sensory feedback from a single neuron's rate~\cite{prsa2017feedback}, and all-optical clamping of activity~\cite{zhang2018closedloop}. These systems image at up to about 30\,Hz and act on $\Delta F/F$ or raw pixels rather than on inferred spikes. Total feedback delays of 200 to 500\,ms are typical of two-photon closed loops~\cite{hira2024closedloop}. Spike inference that is causal, keeps pace with the frame rate for every imaged neuron and adds a bounded delay would let such experiments act on spike rates directly. Existing real-time systems move image processing onto FPGAs~\cite{chen2023decalcion,chen2022fpgadecode}, but DeCalciOn's spike inference is a fixed threshold and the other system decodes directly from traces; neither uses a trained spike-inference model.
+
+\paragraph{Problem definition.}
+At each imaging frame $t$ (30\,Hz, 33.3\,ms), the system receives one $\Delta F/F$ sample $x_t^{(n)}$ for each of $N$ neurons and must emit a spike-rate estimate $\hat{y}^{(n)}_{t-d}$ for each neuron at a fixed output delay of $d$ frames. The goals are (i) accuracy close to non-causal offline inference, measured as the correlation between the estimated and the true spike rate on held-out cells; (ii) the largest possible $N$ whose 99th-percentile end-to-end frame latency stays under the 33.3\,ms frame period; and (iii) low power on an edge board that can sit next to a microscope. The target platform is the AMD Kria KV260, whose K26 system-on-module combines four Arm Cortex-A53 cores with Zynq UltraScale+ programmable logic.
+
+Section~\ref{sec:contrib} lists our contributions, Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} describes the model and the accelerator, Section~\ref{sec:results} reports accuracy, latency, resources, power and reconfiguration measured on the board, and Sections~\ref{sec:conclusion} and~\ref{sec:future} conclude and outline future work.
+
+%% ---------------------------------------------------------------------
+\section{Contribution}
+\label{sec:contrib}
+
+This project makes the following contributions:
+
+\begin{enumerate}
+  \item \textbf{A compact causal spike-inference model.} A single-layer GRU with 16 hidden units and a ReLU readout, trained on the CASCADE ground-truth database~\cite{rupprecht2021cascade}. With a 267\,ms output delay it matches a non-causal CNN reference at native noise (median $r$ 0.827 against 0.818 on held-out cells) with a quarter of that model's look-ahead, using 832 multiply--accumulates per neuron per frame.
+  \item \textbf{A bit-exact 12-bit fixed-point implementation.} An integer reference model that reproduces AMD's \texttt{ap\_fixed} arithmetic exactly, a format sweep showing that 12-bit weights and state lose at most 0.001 in median correlation in any seed, and golden vectors that tie software, C-simulation and the board together.
+  \item \textbf{An HLS kernel that streams tens of thousands of neurons through one pipeline.} Neurons are interleaved so each recurrence has a full frame to complete; the loop-carried accumulation is restructured to reach an initiation interval of one; hidden states live in UltraRAM and weights in LUT memory. On the KV260 at 250\,MHz it processes 57,344 neurons per frame in 0.61\,ms (p99, end to end), with every output checked against the reference; at 10,000 neurons the earlier $C = 4$ version is 54$\times$ faster than the four A53 cores.
+  \item \textbf{A measured account of what limits an on-chip recurrent accelerator.} We show by design-space exploration and post-implementation reports that on-chip state memory, not arithmetic, caps the neuron count, and we measure where the frame time actually goes on the board (host copies first, then the kernel).
+  \item \textbf{Weight-bank switching instead of reconfiguration.} The kernel holds several weight banks and selects one per neuron. We measure four levels of switching, from a register write (0.35\,$\mu$s) to a full bitstream reload (213\,ms), and show that banks for indicator and cell type, not for noise level, are what pays.
+\end{enumerate}
+
+\paragraph{Benefit to future researchers.}
+The kernel source, the block-design script, the board host program, the bit-exact integer reference and its golden vectors are in the project repository, together with the raw benchmark and power measurements. Every number we report carries the kind of evidence behind it (measured on the board, post-implementation report, HLS estimate, or simulation), so later work can tell measured results from estimates. The negative results are as reusable as the positive ones: noise-specialized networks do not justify switching, partial reconfiguration does not pay at this scale, and HLS overestimated the kernel's LUT use about threefold, which at first led us to set aside the design point that ended up on the board. Researchers building closed-loop imaging systems can use the kernel as a drop-in spike-inference stage after trace extraction, and accelerator designers can reuse the interleaved-recurrence pattern for any small recurrent model evaluated over many independent streams.
+
+%% ---------------------------------------------------------------------
+\section{Related Works}
+\label{sec:related}
+
+\paragraph{Spike inference from calcium imaging.}
+CASCADE is a deep learning framework that uses convolutional networks to estimate the spike rates from neuronal recordings. It was developed by Rupprecht et al.~\cite{rupprecht2021cascade}, and they paired the recordings with actual spike measurements from an electrode. We used their database to train our models, the GRU and a network similar to CASCADE's for comparison.
+
+The CASCADE network is limited by the amount of delay required to make a prediction. Our CASCADE-style network uses 31 future frames before making a prediction for a given frame. Using the 30\,Hz frame rate, that corresponds to about an entire second of delay. The GRU that we used only requires 8 frames of delay, about a quarter of a second (267\,ms).
+
+Friedrich et al.~\cite{friedrich2017oasis} used an autoregressive model in OASIS to do online deconvolution. Giovannucci et al.~\cite{giovannucci2017onacid} also used deconvolution for a real-time estimation pipeline. As a part of our tests, we tested offline OASIS on the held-out indicator datasets from the CASCADE database.
+
+\paragraph{Real-time calcium-imaging hardware.}
+Real-time processing of neuronal calcium images has been accomplished before on hardware accelerators. In DeCalciOn and a related system, Chen et al.~\cite{chen2023decalcion,chen2022fpgadecode} used FPGAs to extract traces and then decoded the animal's position from those traces. DeCalciOn detected spikes by comparing the difference in fluorescence between neighboring frames to a simple threshold. This project replaces a simple thresholding algorithm with our GRU, trained on the CASCADE dataset~\cite{rupprecht2021cascade}.
+
+\paragraph{Recurrent networks on FPGAs.}
+The GRU~\cite{cho2014gru} has been implemented on FPGAs many times. Khoda et al.\ added GRU and LSTM layers to hls4ml and studied how precision, reuse and parallelism trade latency against resources in physics applications~\cite{khoda2022hls4ml}; their findings informed our format and unrolling choices. EdgeDRNN~\cite{gao2020edgedrnn} exploits temporal sparsity for low-latency GRU inference at the edge, Li et al.\ mapped a bidirectional GRU with attention to an FPGA with HLS~\cite{li2019nmtgru}, Zaghloul and Elsayed described a direct hardware implementation of the GRU cell~\cite{zaghloul2021gru}, and Hameed and Zyarah proposed a GRU accelerator with fixed random recurrent weights for streaming data~\cite{hameed2026rgru}. Nurvitadhi et al.\ compared FPGAs with CPUs, GPUs and ASICs for recurrent networks~\cite{nurvitadhi2016rnn}. These designs accelerate one sequence, or a small batch, through a larger network. Our setting is the opposite: a tiny network evaluated over tens of thousands of independent sequences, one step per frame, which makes per-sequence state storage the dominant cost. Integer-only quantization~\cite{jacob2018quant} motivates our fixed-point approach.
+
+\paragraph{Reconfiguration on edge FPGAs.}
+PD-Swap~\cite{zhang2025pdswap} uses dynamic partial reconfiguration on the Kria KV260 to swap between hardware specialized for the prefill and decode phases of language-model inference. We measured partial and full reconfiguration on the same board and compare it with switching weight banks inside one static design.
+
+%% ---------------------------------------------------------------------
+\section{Approach and Method}
+\label{sec:method}
+
+\subsection{Data and Evaluation Protocol}
+
+To train our model, we used 18 datasets (DS03--DS20) from the CASCADE database~\cite{rupprecht2021cascade}, totaling about 17 hours of recordings from 202 neurons. We used the extracted fluorescence traces ($\Delta F/F$) as the input. We resampled them to 30\,Hz unless they were already within 5\% of that rate. The ground truth comes from the actual spikes recorded via an electrode. We smoothed the spike counts with a Gaussian kernel ($\sigma = 50$\,ms) to obtain the spike rate.
+
+For training, validation, and testing, we used a 70/15/15 split by cell group so that all recordings from the same cell stayed in one set. This gave us 132 cell groups for training, 28 for validation, and 28 for testing. The noise level in these recordings was low, with dataset medians ranging from 0.35 to 1.64 on CASCADE's noise scale $\nu$. To test our network at higher noise levels, we added white noise to reach $\nu = 2, 4, 6$ and $8$, using five random seeds per level.
+
+To measure our accuracy for this continuous task, we used the Pearson correlation $r$ between the predicted spike rate and the spike rate from the electrode measurements. After accounting for the output delay, we calculated $r$ for each cell group and took the median at each noise level. We averaged the five medians on the validation set to compare models. We chose the model before testing it.
+
+In a follow-up, we reused the test set to evaluate models already chosen on validation. One test measured how much accuracy we lost when we assigned a neuron the wrong weight bank. We kept the interneuron, spinal cord, GCaMP7f, GCaMP8, and XCaMP datasets out of the original training set for the weight bank experiments in Section~\ref{sec:banks}.
+
+\subsection{Model}
+
+In our project, we used a single-layer gated recurrent unit (GRU) network~\cite{cho2014gru}, a type of recurrent neural network, followed by a linear layer and a ReLU activation. The network processes one fluorescence sample per neuron per frame. The hidden state retains information from previous frames, so we don't have to store and reprocess those frames. We use a learned gain and offset to scale the input $x_t$. For a hidden state $\mathbf{h}_t \in \mathbb{R}^{H}$, the equations are
+\begin{align}
+  \mathbf{r}_t &= \sigma(\mathbf{W}_{ir} x_t + \mathbf{W}_{hr}\mathbf{h}_{t-1} + \mathbf{b}_r),\\
+  \mathbf{z}_t &= \sigma(\mathbf{W}_{iz} x_t + \mathbf{W}_{hz}\mathbf{h}_{t-1} + \mathbf{b}_z),\\
+  \mathbf{n}_t &= \tanh\!\big(\mathbf{W}_{in} x_t + \mathbf{b}_{in} + \mathbf{r}_t \odot (\mathbf{W}_{hn}\mathbf{h}_{t-1} + \mathbf{b}_{hn})\big),\\
+  \mathbf{h}_t &= (1 - \mathbf{z}_t)\odot \mathbf{n}_t + \mathbf{z}_t \odot \mathbf{h}_{t-1},\\
+  \hat{y}_{t-d} &= \mathrm{ReLU}(\mathbf{w}_o^{\top}\mathbf{h}_t + b_o).
+\end{align}
+At frame $t$, the network estimates the spike rate at frame $t-d$, where $d$ is the delay in frames.
+
+To train our GRU, we used the PyTorch framework in Python and experimented with the hidden size, delay, and different activation functions. We found that 16 hidden units gave us the best balance between prediction accuracy and memory usage (Table~\ref{tab:model}). For example, doubling the number of hidden units to 32 doubled the memory needed for the hidden state and only increased our validation score from 0.690 to 0.693. With 16 hidden units, we use 24 bytes per neuron for the 12-bit hidden state and perform 832 multiply--accumulates per neuron per frame.
+
+Additionally, we found that 8 frames of delay (about 267\,ms) and a ReLU output activation gave us sufficient accuracy for real-time prediction. In a pilot run with no delay, the validation score was 0.27. With no added noise, the GRU with 4 frames of delay actually performed slightly better than the one with 8 frames ($r = 0.803$ vs. $0.794$). At the highest noise level we tested ($\nu = 8$), the correlation dropped to 0.453 with 4 frames of delay and 0.568 with 8. We also tested a lightweight GRU~\cite{ravanelli2018ligru}, but it scored slightly lower for the same computational budget. The memory needed to store the hidden states limited how many neurons we could process, so reducing the number of computations alone would not let us process more neurons.
+
+\begin{table}
+  \caption{Model search on validation (float; three seeds for the GRU finalists, one for the CNN). MACs per neuron per frame; state at 16 bits per value. Score: mean over native and $\nu = 2$--8 of the median $r$. Four of 15 ReLU runs collapsed to zero output and were rerun with new seeds, so the ReLU rows are survivors.}
+  \label{tab:model}
+  \small
+  \begin{tabular}{lrrcc}
+    \toprule
+    Model & MACs & State & Score & $r$ native\\
+    \midrule
+    GRU $H{=}8$, $d{=}8$, softplus & 224 & 16\,B & 0.665 & 0.762\\
+    \textbf{GRU $H{=}16$, $d{=}8$, ReLU} & 832 & 32\,B & \textbf{0.690} & \textbf{0.794}\\
+    GRU $H{=}32$, $d{=}8$, ReLU & 3,200 & 64\,B & 0.693 & 0.808\\
+    GRU $H{=}16$, $d{=}4$, ReLU & 832 & 32\,B & 0.616 & 0.803\\
+    CNN, non-causal reference & -- & -- & 0.703 & 0.794\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Fixed-Point Quantization}
+
+We wrote an integer reference model of the GRU step that reproduces AMD's \texttt{ap\_fixed} semantics (convergent rounding, saturation, and exact accumulators whose width we bound at 9 integer bits). It matched \texttt{ap\_fixed} on 41,332 values in each of 11 formats with zero mismatches, and it rejects four deliberately wrong rounding and overflow modes. With it we swept formats post-training (Table~\ref{tab:quant}). We chose 12-bit weights and a 12-bit hidden state with 2 integer bits; inputs and outputs are 16-bit. The sigmoid and tanh use 1024-entry tables, of which 512 entries are stored by symmetry; tables and 8- or 16-segment piecewise-linear approximations all stay within 0.0023 of float, while hard sigmoid and tanh without retraining lose 0.36 to 0.52. No quantization-aware training was needed. On the test split the fixed-point model scores 0.695 against 0.697 in float.
+
+\begin{table}
+  \caption{Drop in median $r$ from float to fixed point (validation, mean over three seeds; negative means fixed point is better).}
+  \label{tab:quant}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Weights / state & Native & $\nu = 4$ & $\nu = 8$\\
+    \midrule
+    \textbf{12 / 12 bit (chosen)} & $-0.004$ & $-0.001$ & 0.000\\
+    10 / 10 bit & $-0.006$ & 0.002 & 0.001\\
+    8 / 12 bit & $-0.003$ & 0.002 & 0.005\\
+    10 / 8 bit & 0.007 & 0.016 & 0.018\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Accelerator Architecture}
+
+Figure~\ref{fig:system} shows the system. Per frame, the host on one A53 core writes the $N$ input samples into shared DDR memory, starts the kernel with one register write, and reads back $N$ outputs. The kernel streams inputs and outputs as 128-bit AXI bursts (eight samples per beat) through a dataflow region of a burst reader, the frame loop and a burst writer.
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/hw_system}
+  \caption{System data path for one frame at 57,344 neurons (times measured on the board, kernel v3, 250\,MHz).}
+  \Description{Block diagram with three columns: the Cortex-A53 host, shared DDR memory, and the FPGA kernel. The host writes the input array, starts the kernel by a register write, sleeps until shortly before the kernel is due, polls a done flag and reads the output array. In the kernel a burst reader feeds the frame loop, which feeds a burst writer. Steps take 51, 460 and 74 microseconds; together 586 microseconds median and 614 at the 99th percentile, once every 33,333 microseconds.}
+  \label{fig:system}
+\end{figure*}
+
+\paragraph{Interleaving neurons through one pipeline.}
+A GRU step depends on the previous step's hidden state, which serializes the recurrence of one sequence. Our workload contains $N$ independent sequences, each advancing one step per frame, so the kernel processes neuron after neuron: by the time a neuron's state is needed again, a whole frame has passed. The frame loop is a single flattened, pipelined loop over (neuron, column chunk) pairs (Figure~\ref{fig:datapath}). In each cycle a multiplier array computes $C$ columns of the recurrent products for all $3H = 48$ gate rows; in the deployed kernel an adder tree sums each row's $C$ products, and a variant that arranges them as systolic chains of DSP multiply--add blocks is discussed in Section~\ref{sec:future}. After $H/C$ cycles the gate sums go to the update stage, which evaluates the nonlinearities from tables, blends old and new state, computes the readout, and writes the new state back. The pipeline is about 44 stages deep (HLS estimate), so about 22 neurons are in flight at once and no dependence stalls it. The accumulation over column chunks is loop-carried; splitting it into a product sum followed by a single add reduced the initiation interval (II) from 4 to 1. A single \texttt{DEPENDENCE} pragma declares the state memory free of inter-iteration dependence. This holds because, within one call, each neuron's state is read exactly once (in its first column chunk) and written exactly once (in its last), different neurons use different addresses, and a neuron is read again only in the next call, after this one has finished; tests with $N = 1$, 2 and all neurons per call exercise it.
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/hw_kernel_datapath}
+  \caption{Inside the kernel. One multiplier array is shared by all neurons; hidden states live in UltraRAM, weight banks in LUT memory, and a per-neuron bank map selects each neuron's weights. Bottom: kernel v3 computes eight recurrent columns per cycle instead of four, halving the cycles per neuron.}
+  \Description{Block diagram of the kernel datapath. State memory of 57,344 by 192 bits in 42 URAM blocks feeds the hidden state into a multiplier array of 48 gate rows by 8 state columns, 384 multiplies per clock cycle, two cycles per neuron. Its 48 sums go to a gate update stage with sigmoid and tanh tables, blending and readout, which writes the 16-bit output to the burst writer and writes the new state back to state memory. A 3-bit per-neuron bank map selects one of 8 weight banks held in LUT memory. Below, a timeline shows four neurons per 16 cycles with four columns per cycle (919 microseconds per frame) against eight neurons with eight columns per cycle (460 microseconds per frame).}
+  \label{fig:datapath}
+\end{figure*}
+
+\paragraph{Memories.}
+Each neuron's 16 states of 12 bits are packed into 192 bits, three 72-bit UltraRAM columns. The KV260's 64 UltraRAM blocks of $4096 \times 72$ bits give 14 groups of three blocks within our 70\% resource budget, hence $14 \times 4096 = 57{,}344$ neurons in 42 blocks. The weights of one bank (832 weights of 12 bits plus 65 biases) are held in LUT RAM so that all 48 rows can be read in parallel; the kernel holds four banks (eight in v3), and a per-neuron bank map in block RAM selects one for each neuron.
+
+\paragraph{Commands.}
+Besides \texttt{RUN\_FRAME}, the kernel accepts \texttt{LOAD\_BANK} (load a weight bank into an unused slot while another is in use), \texttt{SET\_BANKMAP} (assign banks to neurons), \texttt{RESET\_STATE} (clear the state of a masked set of neurons, for example when a new cell is tracked), and exposes a status register. Kernel v3 adds a start offset so that any contiguous subset of neurons can be processed or remapped in one call, a 128-bit bank-map port and a completion interrupt.
+
+\paragraph{Design-space parameters.}
+The main parameter is $C$, the number of recurrent columns computed per cycle; it sets the cycles per neuron ($H/C$) and the number of DSP multipliers. We also synthesized and verified in C-simulation a variant with a runtime hidden size up to 32, a variant with one global bank, and an AXI4-Stream interface variant for use with an AXI DMA. Three kernel versions ran on the board: v1 with single-beat memory accesses, v2 with 128-bit bursts and $C = 4$, and v3 with $C = 8$, eight banks, a start offset, a wide bank-map port and an interrupt.
+
+\subsection{Board Integration and Verification}
+
+The block design places the kernel at 250\,MHz on the KV260's K26 SOM, with its control port on a high-performance master port of the processing system and its three memory-mapped ports through one SmartConnect to a 128-bit high-performance slave port. The application is loaded as a Kria app. The host runs on Kria Ubuntu without PYNQ: it maps a \texttt{u-dma-buf} buffer and the kernel's registers directly and runs on a dedicated core at real-time priority. The final host program writes each frame's inputs as one prepared block into a write-combining buffer, keeps the output buffer cacheable and invalidates it after each call, and sleeps until 40\,$\mu$s before the kernel's predicted finish time before polling.
+
+Verification rests on golden vectors produced by the integer reference: 900 frames of 24 neurons that exercise four banks, mid-stream bank switches, per-neuron resets, calls with $N = 24$, 1 and 2, and a decoy scenario that checks that loading a bank does not disturb one in use. C-simulation of every kernel variant matches these vectors with zero output and state mismatches, and the testbench catches 24 of 26 planted bugs (the other two are provably equivalent to the original) and all 17 added for kernel v3. Because RTL co-simulation of this kernel stopped at test-bench generation (COSIM 212-5) on two tool installations, register-level correctness is established on the board instead, by comparing every output of the benchmark and test runs with the reference.
+
+%% ---------------------------------------------------------------------
+\section{Experimental Results}
+\label{sec:results}
+
+Unless stated otherwise, results are measured on the KV260 with kernel v3 ($C = 8$) at 250\,MHz. CPU baselines run the same model on the same traces and are checked against a float64 reference before timing. Accuracy of the alternatives in Sections~\ref{sec:model-results} and~\ref{sec:banks} comes from float or fixed-point simulation, as noted.
+
+\subsection{Accuracy}
+\label{sec:model-results}
+
+On the 28 test cell groups, the deployed fixed-point model reaches a median $r$ of \textbf{0.827} at native noise (interquartile range 0.799 to 0.869) and 0.769, 0.682, 0.631 and 0.569 at $\nu = 2$, 4, 6 and 8 (Figure~\ref{fig:accuracy}). We streamed the entire test split, at all five noise levels and with all five noise seeds, through the FPGA (kernel v2, $C = 4$): all 22,384,652 board outputs are identical to the reference model's, so these figures are board results. Kernel v3 computes the same integer arithmetic and reproduces every golden vector bit for bit, so the figures hold for it too. The non-causal CNN reference, which looks 1.03\,s ahead against our 267\,ms, reaches 0.818 at native noise and keeps more accuracy at high noise (0.599 at $\nu = 8$); its noise-averaged score is 0.712 against our 0.695. Both models are scored on identical noise draws. A small causal GRU therefore matches the non-causal network at the noise levels typical of real recordings and trails it under heavy added noise.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\linewidth]{figures/algo_accuracy_noise}
+  \caption{Median correlation with ground truth on the test split as noise is added. Blue: the deployed 12-bit GRU, measured on the board; orange: the non-causal CNN reference. The band spans the middle half of the 28 cell groups.}
+  \Description{Line chart of median r against added noise level (native, 2, 4, 6, 8). The deployed GRU falls from 0.83 at native noise to 0.57 at noise 8. The CNN reference starts at 0.82 and falls to 0.60. The two lines nearly coincide at native and noise 2 and separate slowly at higher noise.}
+  \label{fig:accuracy}
+\end{figure}
+
+\subsection{Resources and Design Space}
+
+Table~\ref{tab:dse} shows the design space at 57,344 neurons. Every point keeps all neurons in real time with identical accuracy, so the trade-off is frame latency against logic. UltraRAM use is 42 blocks at every $C$: the neuron count is set by state memory, not by the multiplier array. Even $C = 1$ would leave the kernel idle for about 90\% of each frame, while a model with $H = 32$ would halve the number of neurons that fit. The HLS estimates overstate LUT use about threefold (86,411 LUTs estimated for the $C = 8$ kernel against 31,377 for the whole implemented design), which is why $C = 8$ was first set aside and only built later.
+
+\begin{table}
+  \caption{Design space at 57,344 neurons and 250\,MHz. Top: HLS estimates for the kernel; bottom: whole design after implementation.}
+  \label{tab:dse}
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Design & DSP & LUT & URAM & Frame (kernel)\\
+    \midrule
+    $C = 1$ (HLS est.) & 146 & 55,899 & 42 & 3.67\,ms\\
+    $C = 2$ (HLS est.) & 192 & 60,983 & 42 & 1.84\,ms\\
+    $C = 4$ (HLS est.) & 288 & 67,138 & 42 & 0.92\,ms\\
+    $C = 8$ (HLS est.) & 480 & 86,411 & 42 & 0.46\,ms\\
+    \midrule
+    v2, $C = 4$ (impl.) & 288 & 26,329 & 42 & 0.919\,ms\\
+    \textbf{v3, $C = 8$ (impl.)} & \textbf{480} & \textbf{31,377} & \textbf{42} & \textbf{0.460\,ms}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The implemented v3 design uses 26.8\% of the LUTs, 38.5\% of the DSPs, 14.6\% of the block RAM and 65.6\% of the UltraRAM, and meets timing at 4\,ns with a worst negative slack of +0.028\,ns. The frame times in the bottom rows are measured on the board and lie within 0.3\% of the II~=~1 prediction of $H/C$ cycles per neuron (0.918 and 0.459\,ms). A 300\,MHz build did not close timing.
+
+\subsection{Latency}
+
+Figure~\ref{fig:frametime} traces how the frame time at 57,344 neurons came down. The first board version took 32 cycles per neuron instead of 4, because its single 16-bit memory accesses could not be turned into bursts and each paid a DDR round trip; synthesis did not reveal this. Moving inputs and outputs as 128-bit bursts made the kernel match its prediction (0.919\,ms, 8$\times$ faster) and brought the end-to-end p99 to 2.3\,ms. Most of the remaining time was the host copying data through uncached memory; the new host data path cut the copies from 1.33\,ms to 0.13\,ms (p99 1.07\,ms), after which the kernel was 88\% of the frame. Kernel v3 with $C = 8$ then halved the kernel time. Paced at 30\,Hz, a frame now takes \textbf{0.586\,ms at the median and 0.614\,ms at the 99th percentile}, 1.8\% of the 33.3\,ms budget; back to back the board sustains 1,580 frames per second. Soak runs with every frame checked produced 2.4 billion outputs without a mismatch.
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/hw_frame_time}
+  \caption{Where one frame's time goes at 57,344 neurons (median of each phase, measured on the board). Top: kernel v2 with the original host program; middle: the new host data path on the same bitstream; bottom: kernel v3 with eight columns per cycle.}
+  \Description{Stacked horizontal bar chart. Top bar: write inputs 547, kernel 919, read outputs 782 microseconds, total 2,248 (p99 2,300). Middle bar: small write and read segments around the 919 microsecond kernel, total 1,045 (p99 1,068). Bottom bar: kernel 460, total 586 (p99 614).}
+  \label{fig:frametime}
+\end{figure*}
+
+\subsection{Comparison with CPU and GPU Baselines}
+
+Table~\ref{tab:cpu} compares frame latency with software running the same model. These comparisons used kernel v2 ($C = 4$). At 10,000 neurons the FPGA is 54$\times$ faster than C++ on all four A53 cores and 2.2$\times$ faster than PyTorch on a 12-thread laptop CPU. Interpolating the measured points, the A53 keeps up with 30\,Hz for about 2,500 neurons with NumPy, 4,000 with C++ on one core and 14,000 on four cores, against 57,344 for the FPGA, whose limit is memory rather than time (Figure~\ref{fig:capacity}). The laptop scales further only because its memory is not limited to 57,344 states.
+
+\begin{table}
+  \caption{Frame latency (p50 / p99, ms) for all $N$ neurons. FPGA: kernel v2 on the board; A53: on the board; laptop: 12 threads.}
+  \label{tab:cpu}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Platform & $N = 1{,}000$ & $N = 10{,}000$ & $N = 30{,}000$\\
+    \midrule
+    \textbf{FPGA} & \textbf{0.040 / 0.041} & \textbf{0.388 / 0.395} & \textbf{1.17 / 1.20}\\
+    A53 C++, 4 cores & 2.09 / 2.32 & 20.9 / 22.6 & 62.9 / 69.1\\
+    A53 C++, 1 core & 8.33 / 8.45 & 83.4 / 84.0 & 250 / 252\\
+    A53 NumPy & 13.1 / 13.3 & 131.8 / 132.6 & --\\
+    Laptop PyTorch & 0.300 / 0.626 & 0.837 / 1.37 & --\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\linewidth]{figures/hw_capacity}
+  \caption{Neurons processed at 30\,Hz with the 99th-percentile frame under 33.3\,ms, same model and traces on every platform.}
+  \Description{Horizontal bar chart: A53 with NumPy about 2,500 neurons, A53 C++ on one core about 4,000, A53 C++ on four cores about 14,000, FPGA kernel 57,344.}
+  \label{fig:capacity}
+\end{figure}
+
+Against a laptop GPU (RTX 5080 Laptop) running a tuned single fused CUDA kernel on mapped host memory, the answer depends on the metric. For this comparison the FPGA host overlaps its copies with the kernel by writing and reading in eight chunks. For whole frames delivered at once the GPU is faster at full capacity: 72\,$\mu$s median back to back against 488\,$\mu$s for the FPGA (kernel v3) at 57,344 neurons; the FPGA leads only below about 3,300 neurons back to back. When inputs arrive in chunks over the frame period, as they do from a scanning microscope, the FPGA answers 12.1\,$\mu$s after the last chunk against 44.7\,$\mu$s for the GPU (median; p99 13.4 against 351\,$\mu$s), because only the last chunk remains to compute. The FPGA's whole module also uses less energy per frame at 30\,Hz: about 125\,mJ with the clock fixed at 250\,MHz (measured in the same run as the GPU) against at least 461\,mJ for the GPU board alone.
+
+\subsection{Power and Energy}
+
+Power was measured for the whole SOM with its on-board current sensor. Paced at 30\,Hz with 57,344 neurons and the clock fixed at 250\,MHz, the SOM draws 3.78\,W. Because the kernel is busy for under 1\,ms of every 33.3\,ms frame, we raise the programmable-logic clock to 250\,MHz 0.6\,ms before each frame and drop it to 10\,MHz after the outputs are read; in this mode we measured a p99 frame latency of 0.620\,ms and mean SOM power of \textbf{3.291\,W}, 13\% less, over 9,000 checked frames on this bitstream without a mismatch (36,000 including the $C = 4$ build). Each clock change goes through the kernel's clock framework, so the host spends 0.98\,ms of CPU time per frame instead of 0.32\,ms. Per neuron-step at 10,000 neurons, back to back, the FPGA (kernel v2) uses about 25\,nJ above idle against 870\,nJ for the four A53 cores, about 35$\times$ less energy.
+
+\subsection{Weight Banks and Reconfiguration}
+\label{sec:banks}
+
+Table~\ref{tab:reconfig} lists the measured cost of changing the model at four levels. Selecting a bank (L0) and loading a new one into a spare slot (L1) take microseconds to milliseconds and fit between frames at every $N$. Partial reconfiguration (L2, measured with AMD's example partitions because our license tier does not allow building our own) and full bitstream reloads (L3) cost tens to hundreds of milliseconds and lose frames, and L3 also loses every hidden state. A partition cannot raise the neuron count either, since the state memory has to stay in the static region.
+
+\begin{table}
+  \caption{Cost of switching the model at $N = 10{,}000$ (board medians). One frame is 33.3\,ms.}
+  \label{tab:reconfig}
+  \small
+  \begin{tabular}{llrr}
+    \toprule
+    Level & Mechanism & Time & Frames lost\\
+    \midrule
+    L0 & global bank, one register write & 0.35\,$\mu$s & 0\\
+    L0 & per-neuron bank map (v3, $N{=}57{,}344$) & 0.23\,ms & 0\\
+    L1 & \texttt{LOAD\_BANK} into a spare slot & 5.5\,$\mu$s & 0\\
+    L2 & partial bitstream, 4.04\,MB & 89\,ms & 2\\
+    L3 & full bitstream, 7.80\,MB & 213\,ms & 6\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Which banks are worth switching? Our proposal planned networks specialized by noise level. In simulation, specialists gained only 0.01 to 0.02 at native and low noise and nothing at high noise, so one generalist suffices. Banks specialized for what changes the calcium response, the indicator and the cell type, do pay. Each was fine-tuned from the deployed model and evaluated leave-one-dataset-out on recordings outside the training set (float simulation): on 117 held-out GCaMP8 cell groups the GCaMP8 bank raises the median $r$ from 0.782 to \textbf{0.912} (median paired gain per cell group +0.135, 95\% CI [0.119, 0.144]) and removes the generalist's over-counting (bias +1.49 to +0.01); it also transfers to GCaMP7f (+0.144) and XCaMP-Gf (+0.246), which it never saw. Banks for cortical interneurons and spinal cord gain +0.021 and +0.046. Without a dedicated bank, the generalist trails offline OASIS on every held-out indicator (median $r$ 0.80 against 0.89 on GCaMP8, one noise seed). With it, the causal model comes within 0.01 of a CASCADE-style CNN fine-tuned on the same folds and beats offline OASIS by 0.037. All banks stay within 0.003 of float in the deployed formats and run on the existing bitstream: a stream in which different neurons use all four banks in the same frames matches the reference on all 21,600 board outputs. Applying the wrong bank to typical excitatory neurons costs 0.09 to 0.18, so banks are assigned from experiment metadata at session start; inferring the indicator or cell type from the traces alone did not generalize across laboratories.
+
+\subsection{Limitations}
+
+Added noise is white and synthetic, and most CASCADE recordings have low native noise. One median over 28 cell groups resolves differences of about 0.005 to 0.01, and model choices were made on a single validation split. The deployed fixed-point model counts isolated spikes correctly but under-counts spikes in bursts by about a third ($-32\%$; $-24\%$ in float), so absolute rates during high-frequency firing are biased low; correlation is robust to the number format, but absolute counts shift by about 15\% between float and fixed point. The indicator and cell-type datasets come from few laboratories. Power is measured for the whole SOM and includes the idle operating system. Allowing one 30\,Hz acquisition frame, the 267\,ms model delay and about 0.6\,ms of board processing gives an estimated delay of 300\,ms before an inferred rate is available. An end-to-end microscope measurement remains future work. Two-photon closed loops typically report 200 to 500\,ms~\cite{hira2024closedloop}. A GCaMP8 bank trained at a 133\,ms delay matches the 267\,ms bank at native noise in simulation. The deployed board uses the KV260 rather than the KR260 named in our proposal; both carry the same K26 SOM, so the programmable-logic results transfer.
+
+%% ---------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+We built and measured SA-GRU, a spike-inference accelerator for calcium imaging on the AMD Kria KV260. A 16-unit causal GRU, quantized to 12 bits without retraining, matches a non-causal CNN at native noise with a quarter of its look-ahead. Interleaving independent neurons through one pipelined HLS kernel, with every hidden state and weight on chip, lets the board infer spike rates for 57,344 neurons per 30\,Hz frame in 0.620\,ms at the 99th percentile with a mean SOM power of 3.291\,W under per-frame clock scaling. This measures processing after the frame is ready. The model estimates spike rates eight frames (267\,ms) in the past. At 10,000 neurons even the earlier $C = 4$ kernel is 54$\times$ faster and about 35$\times$ more energy-efficient than the board's Arm cores. The measurements point to three lessons for small recurrent models over many streams: on-chip state memory, not arithmetic, bounds the number of streams; the memory interface and the host data path must be measured on hardware, because synthesis estimates hid both the burst problem and a threefold overestimate of logic; and one static bitstream serves different indicators and cell types by switching weight banks between frames (0.35\,$\mu$s for the global selector or 0.23\,ms for the full bank map).
+
+%% ---------------------------------------------------------------------
+\section{Future Works}
+\label{sec:future}
+
+\begin{itemize}
+  \item \textbf{More neurons per device.} A 9-bit state fits two UltraRAM columns and would hold 86,016 neurons in the same 42 blocks. It preserves correlation but shifts count calibration, so it needs fine-tuning with the 9-bit state in the training loop.
+  \item \textbf{Lower latency.} A two-lane kernel that processes one neuron per cycle with systolic chains of DSP multiply--add blocks meets timing at 250\,MHz but has not run on the board; $C = 16$ would exceed our DSP budget. An on-chip variant that averages a three-delay ensemble per neuron needs registered memory reads to meet 250\,MHz.
+  \item \textbf{Integration with a microscope.} Connecting the kernel to a real trace-extraction pipeline (for example on the FPGA, as in DeCalciOn~\cite{chen2023decalcion}) through an AXI DMA stream, and running a closed-loop experiment end to end.
+  \item \textbf{Accuracy and calibration.} Per-variant GCaMP8 banks, a GCaMP7f bank once more ground truth exists, a fix for the burst under-count, and session-level calibration of the spike scale pooled across neurons. A delay ensemble that improved accuracy on held-out indicators should be confirmed on independent data.
+  \item \textbf{Reconfiguration.} Measuring partial reconfiguration with a partition sized for this design, should a future model need a different datapath rather than different weights.
+\end{itemize}
+
+\section{Use of AI Tools}
+We used generative AI tools to suggest ways to structure the project, divide tasks among team members, and schedule the work. During design, we used these tools to explore alternative approaches for the team to evaluate. We also used AI to generate portions of the code, draft and revise sections of this report, and cross-check reported results against the experimental logs.
+
+%%
+%% The next two lines define the bibliography style to be used, and
+%% the bibliography file.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}
+\endinput
+%%
+%% End of file `sigconf.tex'.

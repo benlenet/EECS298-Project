@@ -60,11 +60,11 @@ The score is the mean, over native and nu 2, 4, 6 and 8, of the median r (valida
   - Deployed model, fixed point: score 0.695, native 0.827.
   - Same model in float: 0.697 / 0.825.
   - Finalists (float, 3 seeds): 0.6955 +- 0.0038.
-  - CNN reference: 0.714 / 0.818.
+  - CNN reference: 0.712 / 0.818 on the same CPU-drawn noise as the deployed model (`results/final_test_rerun_cpu.json`; 0.714 on the CUDA-drawn noise in `results/final_test.json`, see `REPRODUCE.md` step 3).
 - Figures: `results/plots/phase2_pareto_macs.png`, `phase2_pareto_state.png`, `phase2_delay.png`; table `results/phase2_final_summary.csv`.
 - **H1 (a small causal GRU comes close to the non-causal CNN): supported** at native and low noise, and weakly at high noise.
   - On test, the GRU matches the CNN at native noise (0.827 vs 0.818, within the resolution of about 0.01) with a quarter of its look-ahead: 267 ms against 1.03 s (the CNN's 64-frame window reaches 31 frames ahead).
-  - It trails by 0.018 in the noise-averaged score; the CNN keeps more at nu 6 to 8 (0.615 vs 0.569 at nu 8).
+  - It trails by 0.017 in the noise-averaged score; the CNN keeps more at nu 4 to 8 (0.599 vs 0.569 at nu 8, same noise draws).
 - **Delay is the dominant design axis.** Without delay (d = 0), causal models are far worse (pilot score 0.27). d = 8 frames (267 ms) is the chosen trade-off (`phase2_delay.png`).
 - Light GRU (two matrix products) scored 0.671 against the GRU's 0.679 at equal budget. The GRU stays: state memory, not MACs, limits the neuron count (confirmed in section 5).
 - ReLU output is better calibrated than softplus (native error 0.81 vs 1.00, bias -0.05 vs +0.20 at H=32) and needs no table. However, 4 of 15 from-scratch ReLU runs died (all-zero output) and were restarted with new seeds, so the ReLU rows are survivors.

@@ -9,8 +9,8 @@ Models:
 Metrics as ml/eval.py: median r (and error, bias) per level, native + nu 2/4/6/8, five noise seeds per noisy level.
 
 usage: python ref/final_test.py -> results/final_test.json, results/logs/final_test.log
+       SAGRU_CKPT (default: this folder's ckpt/) and SAGRU_FINAL_OUT (default: results/final_test.json) override the paths.
 """
-import glob
 import json
 import os
 import sys
@@ -30,8 +30,13 @@ from fixed_gru import FixedGRU, Spec  # noqa: E402
 from fxp import Fmt  # noqa: E402
 from spec import SpecGRU  # noqa: E402
 
-CK3 = r"C:\Users\areeb\sagru-work\ckpt\phase3"
-CK2 = r"C:\Users\areeb\sagru-work\ckpt\phase2"
+CKPT = os.environ.get("SAGRU_CKPT", os.path.join(ROOT, "ckpt"))     # the repo's ckpt/ unless overridden
+CK3 = os.path.join(CKPT, "phase3")
+CK2 = os.path.join(CKPT, "phase2")
+# The Phase 2 CNN reference behind results/final_test.json. It used to be picked as the newest-mtime CNN checkpoint,
+# which a git checkout scrambles.
+CNN_REF = "903f0f0b8a35.pt"
+OUT = os.environ.get("SAGRU_FINAL_OUT", os.path.join(ROOT, "results", "final_test.json"))
 FINALISTS = ["331d76a5307b", "a525885bfa96", "86d3ff807f1f"]          # GRU H=16 d=8 relu, seeds 0, 1, 3
 
 
@@ -78,19 +83,16 @@ def main():
             mm, c = make(os.path.join(CK2, tag + ".pt"), dev)
             res["finalist_" + tag] = dict(seed=c["seed"], **evaluate(mm, store_d, c["kind"], c["delay"]))
             print("finalist %s seed %d score %.4f" % (tag, c["seed"], res["finalist_" + tag]["score"]), flush=True)
-        cnn = []
-        for p in glob.glob(os.path.join(CK2, "*.pt")):
-            c = torch.load(p, map_location="cpu", weights_only=False)["cfg"]
-            if c["family"] == "cnn" and c["kind"] == "gauss":          # the reference used in Phase 2 (Gaussian target)
-                cnn.append((os.path.getmtime(p), p, c))
-        for _, p, c in sorted(cnn)[-1:]:
-            mm, c = make(p, dev)
-            res["cnn"] = dict(file=os.path.basename(p), seed=c["seed"], delay=c["delay"], **evaluate(mm, store_d, c["kind"], c["delay"]))
-            print("cnn %s score %.4f" % (os.path.basename(p), res["cnn"]["score"]), flush=True)
+        p = os.path.join(CK2, CNN_REF)
+        c = torch.load(p, map_location="cpu", weights_only=False)["cfg"]
+        assert c["family"] == "cnn" and c["kind"] == "gauss", "CNN_REF is not the Gaussian-target CNN reference"
+        mm, c = make(p, dev)
+        res["cnn"] = dict(file=CNN_REF, seed=c["seed"], delay=c["delay"], **evaluate(mm, store_d, c["kind"], c["delay"]))
+        print("cnn %s score %.4f" % (CNN_REF, res["cnn"]["score"]), flush=True)
     res["seconds"] = round(time.time() - t0)
-    with open(os.path.join(ROOT, "results", "final_test.json"), "w") as f:
+    with open(OUT, "w") as f:
         json.dump(res, f, indent=1)
-    print("wrote results/final_test.json in %d s" % res["seconds"])
+    print("wrote %s in %d s" % (OUT, res["seconds"]))
 
 
 if __name__ == "__main__":

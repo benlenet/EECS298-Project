@@ -76,6 +76,8 @@ footer code,figcaption code{font-family:var(--mono);font-size:.92em}
 .fg .spk{stroke:var(--ink);stroke-width:1.5}
 .fg .l1{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .fg .l2{fill:none;stroke:var(--s2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .l3{fill:none;stroke:var(--s3);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fg .ln0{fill:none;stroke:var(--neutral);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .fg .w1{fill:var(--s1);opacity:.12;stroke:none}
 .fg .f1{fill:var(--s1)}
 .fg .f2{fill:var(--s2)}
@@ -405,28 +407,28 @@ footer code,figcaption code{font-family:var(--mono);font-size:.92em}
 <line x1="56.0" y1="76.0" x2="500.0" y2="76.0" class="grid"/>
 <text x="48.0" y="80.0" class="tm tn" text-anchor="end">0.9</text>
 <path d="M92.0,87.4 L185.0,98.7 L278.0,120.4 L371.0,141.3 L464.0,165.1 L464.0,259.7 L371.0,229.6 L278.0,205.8 L185.0,151.9 L92.0,113.0 Z" class="w1"/>
-<path d="M92.0,106.2 L185.0,121.8 L278.0,144.9 L371.0,167.9 L464.0,180.7" class="l2"/>
+<path d="M92.0,106.2 L185.0,119.9 L278.0,146.5 L371.0,165.1 L464.0,186.4" class="l2"/>
 <path d="M92.0,102.9 L185.0,124.1 L278.0,156.0 L371.0,174.7 L464.0,197.5" class="l1"/>
 <circle cx="92.0" cy="106.2" r="4.5" class="f2 ring" data-tip="CNN reference, native noise: 0.818"/>
 <circle cx="92.0" cy="102.9" r="4.5" class="f1 ring" data-tip="Deployed GRU, native noise: 0.827 (IQR 0.799 to 0.869)"/>
 <text x="92.0" y="316.0" class="tm tn" text-anchor="middle">native</text>
-<circle cx="185.0" cy="121.8" r="4.5" class="f2 ring" data-tip="CNN reference, ν = 2: 0.775"/>
+<circle cx="185.0" cy="119.9" r="4.5" class="f2 ring" data-tip="CNN reference, ν = 2: 0.780"/>
 <circle cx="185.0" cy="124.1" r="4.5" class="f1 ring" data-tip="Deployed GRU, ν = 2: 0.769 (IQR 0.693 to 0.838)"/>
 <text x="185.0" y="316.0" class="tm tn" text-anchor="middle">2</text>
-<circle cx="278.0" cy="144.9" r="4.5" class="f2 ring" data-tip="CNN reference, ν = 4: 0.712"/>
+<circle cx="278.0" cy="146.5" r="4.5" class="f2 ring" data-tip="CNN reference, ν = 4: 0.708"/>
 <circle cx="278.0" cy="156.0" r="4.5" class="f1 ring" data-tip="Deployed GRU, ν = 4: 0.682 (IQR 0.546 to 0.779)"/>
 <text x="278.0" y="316.0" class="tm tn" text-anchor="middle">4</text>
-<circle cx="371.0" cy="167.9" r="4.5" class="f2 ring" data-tip="CNN reference, ν = 6: 0.649"/>
+<circle cx="371.0" cy="165.1" r="4.5" class="f2 ring" data-tip="CNN reference, ν = 6: 0.657"/>
 <circle cx="371.0" cy="174.7" r="4.5" class="f1 ring" data-tip="Deployed GRU, ν = 6: 0.631 (IQR 0.481 to 0.722)"/>
 <text x="371.0" y="316.0" class="tm tn" text-anchor="middle">6</text>
-<circle cx="464.0" cy="180.7" r="4.5" class="f2 ring" data-tip="CNN reference, ν = 8: 0.615"/>
+<circle cx="464.0" cy="186.4" r="4.5" class="f2 ring" data-tip="CNN reference, ν = 8: 0.599"/>
 <circle cx="464.0" cy="197.5" r="4.5" class="f1 ring" data-tip="Deployed GRU, ν = 8: 0.569 (IQR 0.399 to 0.657)"/>
 <text x="464.0" y="316.0" class="tm tn" text-anchor="middle">8</text>
 <text x="82.0" y="92.9" class="tb tn lbl" text-anchor="end">0.83</text>
-<text x="474.0" y="178.7" class="t2 tn">0.61</text>
+<text x="474.0" y="184.4" class="t2 tn">0.60</text>
 <text x="474.0" y="209.5" class="tb tn">0.57</text>
 <text x="278.0" y="338.0" class="tm" text-anchor="middle">added noise level ν (native: as recorded)</text>
-<text x="56.0" y="64.0" class="tm">median r over 28 cell groups; band: middle half of the groups</text></svg></div><figcaption>Test split, run once after every choice was fixed. The deployed model&#x27;s numbers were streamed through the FPGA (22.4 million outputs, all identical to the fixed-point model). The CNN sees four times further ahead and keeps 0.05 more at the highest noise.</figcaption><details><summary>Data table</summary><div class="tbl"><table><tr><th>Noise level</th><th>Deployed GRU</th><th>Middle half of the groups</th><th>CNN reference</th></tr><tr><td>native</td><td>0.827</td><td>0.799 to 0.869</td><td>0.818</td></tr><tr><td>ν = 2</td><td>0.769</td><td>0.693 to 0.838</td><td>0.775</td></tr><tr><td>ν = 4</td><td>0.682</td><td>0.546 to 0.779</td><td>0.712</td></tr><tr><td>ν = 6</td><td>0.631</td><td>0.481 to 0.722</td><td>0.649</td></tr><tr><td>ν = 8</td><td>0.569</td><td>0.399 to 0.657</td><td>0.615</td></tr></table></div></details><div class="meta"><span class="ev" title="measured on the KV260">board</span><span class="ev" title="floating-point model">float-sim</span><span class="src">results/board_test.json, results/final_test.json</span></div></figure><figure id="algo-bank-gain"><span class="num">A5</span><h3>A weight bank trained for an indicator or a cell type helps where the generalist is miscalibrated</h3><div class="scroll"><svg class="fg" viewBox="0 0 540 372" role="img" aria-label="Median correlation on held-out recordings with the generalist weights and with the specialist weight bank, for three groups of cells." style="min-width:324px"><defs><marker id="algo_bank_gain-ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto"><path d="M0,0.5 L9,4 L0,7.5 Z" class="ah"/></marker></defs><circle cx="30" cy="20" r="4.5" class="fn"/>
+<text x="56.0" y="64.0" class="tm">median r over 28 cell groups; band: middle half of the groups</text></svg></div><figcaption>Test split, run once after every choice was fixed. The deployed model&#x27;s numbers were streamed through the FPGA (22.4 million outputs, all identical to the fixed-point model). The CNN sees four times further ahead and keeps 0.03 more at the highest noise (same noise draws for both).</figcaption><details><summary>Data table</summary><div class="tbl"><table><tr><th>Noise level</th><th>Deployed GRU</th><th>Middle half of the groups</th><th>CNN reference</th></tr><tr><td>native</td><td>0.827</td><td>0.799 to 0.869</td><td>0.818</td></tr><tr><td>ν = 2</td><td>0.769</td><td>0.693 to 0.838</td><td>0.780</td></tr><tr><td>ν = 4</td><td>0.682</td><td>0.546 to 0.779</td><td>0.708</td></tr><tr><td>ν = 6</td><td>0.631</td><td>0.481 to 0.722</td><td>0.657</td></tr><tr><td>ν = 8</td><td>0.569</td><td>0.399 to 0.657</td><td>0.599</td></tr></table></div></details><div class="meta"><span class="ev" title="measured on the KV260">board</span><span class="ev" title="floating-point model">float-sim</span><span class="src">results/board_test.json, results/final_test_rerun_cpu.json</span></div></figure><figure id="algo-bank-gain"><span class="num">A5</span><h3>A weight bank trained for an indicator or a cell type helps where the generalist is miscalibrated</h3><div class="scroll"><svg class="fg" viewBox="0 0 540 372" role="img" aria-label="Median correlation on held-out recordings with the generalist weights and with the specialist weight bank, for three groups of cells." style="min-width:324px"><defs><marker id="algo_bank_gain-ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto"><path d="M0,0.5 L9,4 L0,7.5 Z" class="ah"/></marker></defs><circle cx="30" cy="20" r="4.5" class="fn"/>
 <text x="42.0" y="24.0" class="t2">generalist weights</text>
 <circle cx="184" cy="20" r="4.5" class="f1"/>
 <text x="196.0" y="24.0" class="t2">specialist bank for that group</text>

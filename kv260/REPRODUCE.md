@@ -16,7 +16,9 @@ Re-running step 3 uses the EXC test split again. That only reproduces the number
 - **Paths.** The scripts were written for a local work folder `C:/Users/areeb/sagru-work` that holds the processed data, the checkpoints and build outputs. Adjust these:
   - `SAGRU_DATA`: the processed data folder (`ml/datasets.py`).
   - `SAGRU_WORK`: the work folder (`ml/sweep.py`, `ml/spec_run.py` and scripts built on them).
-  - Constants with no variable to set: `CK2` and `CK3` in `ref/final_test.py`, `WORK` in `ref/board_test.py`, `CK` in `ref/export_v3.py`, `AP_INC` in `hls/scripts/board_csim.py`.
+  - `SAGRU_BOARD_TEST_WORK`: the working folder of `ref/board_test.py`.
+  - `SAGRU_AP_INC`: the `HLS_arbitrary_Precision_Types/include` folder (`hls/scripts/board_csim.py`, also used by `board_mutants.py`).
+  - Constants with no variable to set: `CK2` and `CK3` in `ref/final_test.py`, `CK` in `ref/export_v3.py`.
 - **Checkpoints:** copy `ckpt/` to `<work>/ckpt/`. It holds the float checkpoints behind every deployed bank: `phase3/S0_s0.pt` (bank 0, the generalist), `phase3/S2b_{low,mid,high}_s0.pt`, `n2/sep{2,4,6}_s0.pt` and `n1/*_all_*_s0.pt`. It also holds all Phase 2 and Phase 3 checkpoints that selection and `ref/final_test.py` compare against.
 
 ## 1. Data: CASCADE ground truth to 30 Hz inputs and σ = 50 ms targets
@@ -43,6 +45,9 @@ Re-running step 3 uses the EXC test split again. That only reproduces the number
 - **[fixed-sim]** `python ref/final_test.py` -> `results/final_test.json`.
   - It evaluates the deployed model, bank 0, in float and through the bit-exact integer model on the test split: native noise and ν = 2, 4, 6, 8 with five noise seeds each (`ml/eval.py`, `ml/metrics.py`).
   - It asserts that the integer model's parameters equal the kernel's bank-0 payload in `ref/golden/`.
+  - **Rerun on Dec 9, 2026** (desktop, CPU only, CASCADE `5c5ccef`, `SAGRU_CKPT` = this folder's `ckpt/`): `results/final_test_rerun_cpu.json`. The deployed model, float and fixed point, matches `results/final_test.json` exactly in every field, so r = 0.827 is reproduced.
+  - **The added noise depends on the device.** `ml/metrics.py` draws it with `torch.Generator(device=...)`, and CUDA and CPU generators give different numbers for the same seed. The deployed model always runs on the CPU. The finalists and the CNN run on CUDA when it is present, as in the recorded file. On a CPU-only machine their native-noise results agree within 0.00001, but their ν = 2–8 results move by up to 0.016 (the CNN at ν = 8: 0.615 recorded on CUDA, 0.599 on the CPU noise the deployed model also sees). Compare models at ν > 0 only on the same device.
+  - `ref/final_test.py` now names the CNN reference (`CNN_REF = 903f0f0b8a35.pt`). It used to take the newest CNN checkpoint by file time, which a git checkout changes.
 - **[board]** `python ref/board_test.py export`, then `run-board` (needs `KRIA_PW` and a loaded bitstream), then `score` -> `results/board_test.json`.
   - `export` records every evaluation batch as int16.
   - `run-board` streams the batches through the FPGA with `sagru_host stream`.
@@ -87,7 +92,7 @@ sudo taskset -c 3 chrt -f 50 ./sagru_host2 prof 0xA0000000 golden h16d8relu_w12h
 - **Checking:** every output of the first pass over the traces is checked against the golden outputs (`mismatches` must be 0).
 - **The other rows** of `o2_board_c8.csv` and `o1_host.csv` use the same program with the options named in their labels (`sagru_host2.cpp`, usage comment).
 
-**2.32 ms, first board version** (burst C = 4 bitstream loaded): `KRIA_PW=... python sw/board/run_board_bench.py --label 250mhz_burst --rt` -> `results/board_bench_250mhz_burst.csv`.
+**2.32 ms, kernel v2** (burst C = 4 bitstream loaded): `KRIA_PW=... python sw/board/run_board_bench.py --label 250mhz_burst --rt` -> `results/board_bench_250mhz_burst.csv`.
 
 ## 6. Retraining the deployed model
 

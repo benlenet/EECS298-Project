@@ -10,6 +10,7 @@ Labels: csim [fixed-sim], synth numbers [HLS-est], impl numbers [post-impl].
 import argparse
 import csv
 import datetime as dt
+import os
 import re
 import shutil
 import subprocess
@@ -18,7 +19,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BUILD = Path(r"C:\Users\areeb\sagru-work\build")
+BUILD = Path(os.environ.get("SAGRU_BUILD", str(Path.home() / "sagru-work" / "build")))   # same default as hlsrun.py
 TOPS = {"top": ("sagru_top.cpp", "sagru_top"), "axis": ("sagru_axis.cpp", "sagru_axis"),
         "lanes": ("sagru_lanes.cpp", "sagru_top")}
 
